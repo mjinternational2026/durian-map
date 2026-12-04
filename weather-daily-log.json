@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T22:14:51.837Z",
+  "generated_at": "2026-12-04T11:38:11.425Z",
   "source": "Daily snapshots accumulated from Open-Meteo forecast runs",
   "points": {
     "thailand-yala-betong": {
@@ -1629,13 +1629,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 7.5,
-          "rain_probability_pct": 95,
+          "rain_probability_pct": 94,
           "tmax_c": 31.4,
           "tmin_c": 22.8,
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -3272,7 +3272,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -4909,7 +4909,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -6546,7 +6546,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -8183,7 +8183,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -9820,7 +9820,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -11457,7 +11457,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -13094,7 +13094,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -14731,7 +14731,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -16368,7 +16368,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -18005,7 +18005,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -19642,7 +19642,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -21279,7 +21279,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -22916,7 +22916,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -24553,7 +24553,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -26190,7 +26190,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -27827,7 +27827,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -29464,7 +29464,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -31101,7 +31101,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -32738,7 +32738,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -34375,7 +34375,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -36012,7 +36012,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -37649,7 +37649,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -39286,7 +39286,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -40923,7 +40923,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -42560,7 +42560,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -44197,7 +44197,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -45834,7 +45834,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -47471,7 +47471,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -49108,7 +49108,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -50745,7 +50745,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -52382,7 +52382,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -54019,7 +54019,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -55656,7 +55656,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -57293,7 +57293,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -58930,7 +58930,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -60567,7 +60567,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -62204,7 +62204,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -63841,7 +63841,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -65478,7 +65478,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -67104,7 +67104,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -68730,7 +68730,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -70356,7 +70356,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -71982,7 +71982,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -73608,7 +73608,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -75234,7 +75234,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -76860,7 +76860,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -78486,7 +78486,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -80112,7 +80112,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -81738,7 +81738,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -83364,7 +83364,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -84990,7 +84990,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -86616,7 +86616,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -88242,7 +88242,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -89868,7 +89868,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -91494,7 +91494,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -93120,7 +93120,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -94746,7 +94746,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -96372,7 +96372,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -97998,7 +97998,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -99624,7 +99624,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -101250,7 +101250,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -102876,7 +102876,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -104502,7 +104502,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -106128,7 +106128,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -107754,7 +107754,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -109380,7 +109380,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -111006,7 +111006,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -112632,7 +112632,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -114258,7 +114258,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -115884,7 +115884,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -117510,7 +117510,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -119136,7 +119136,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -120762,7 +120762,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -122388,7 +122388,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -124014,7 +124014,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -125640,7 +125640,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -127266,7 +127266,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -128892,7 +128892,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -130512,13 +130512,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 4.7,
-          "rain_probability_pct": 98,
+          "rain_probability_pct": 96,
           "tmax_c": 31.9,
           "tmin_c": 24.4,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -132155,7 +132155,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -133786,13 +133786,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 5.8,
-          "rain_probability_pct": 95,
+          "rain_probability_pct": 96,
           "tmax_c": 31.5,
           "tmin_c": 24,
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -135429,7 +135429,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -137066,7 +137066,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -138703,7 +138703,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -140340,7 +140340,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -141977,7 +141977,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -143614,7 +143614,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -145251,7 +145251,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -146888,7 +146888,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -148525,7 +148525,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -150162,7 +150162,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -151793,13 +151793,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 4.1,
-          "rain_probability_pct": 95,
+          "rain_probability_pct": 94,
           "tmax_c": 33.8,
           "tmin_c": 26.1,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -153430,13 +153430,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 11.5,
-          "rain_probability_pct": 95,
+          "rain_probability_pct": 94,
           "tmax_c": 31.7,
           "tmin_c": 25.7,
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -155073,7 +155073,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -156710,7 +156710,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -158347,7 +158347,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -159984,7 +159984,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -161621,7 +161621,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -163258,7 +163258,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -164895,7 +164895,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -166532,7 +166532,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -168169,7 +168169,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -169806,7 +169806,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -171443,7 +171443,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -173080,7 +173080,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -174717,7 +174717,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -176348,13 +176348,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 5.7,
-          "rain_probability_pct": 100,
+          "rain_probability_pct": 99,
           "tmax_c": 33.4,
           "tmin_c": 25.1,
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -177991,7 +177991,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -179622,13 +179622,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 0.1,
-          "rain_probability_pct": 6,
+          "rain_probability_pct": 41,
           "tmax_c": 32.2,
           "tmin_c": 24.7,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -181265,7 +181265,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -182902,7 +182902,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -184539,7 +184539,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -186170,13 +186170,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 3.9,
-          "rain_probability_pct": 89,
+          "rain_probability_pct": 100,
           "tmax_c": 31.5,
           "tmin_c": 24.5,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -187807,13 +187807,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 3.9,
-          "rain_probability_pct": 89,
+          "rain_probability_pct": 100,
           "tmax_c": 31.4,
           "tmin_c": 24.5,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -189450,7 +189450,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -191087,7 +191087,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -192724,7 +192724,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -194355,13 +194355,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 0,
-          "rain_probability_pct": 12,
+          "rain_probability_pct": 20,
           "tmax_c": 27.8,
           "tmin_c": 21.5,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -195992,13 +195992,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 0.9,
-          "rain_probability_pct": 68,
+          "rain_probability_pct": 98,
           "tmax_c": 31.4,
           "tmin_c": 24.4,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -197640,13 +197640,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 1.2,
-          "rain_probability_pct": 59,
+          "rain_probability_pct": 96,
           "tmax_c": 31.9,
           "tmin_c": 24.8,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -199288,13 +199288,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 2.4,
-          "rain_probability_pct": 59,
+          "rain_probability_pct": 96,
           "tmax_c": 32.4,
           "tmin_c": 24.7,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -200936,13 +200936,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 2.2,
-          "rain_probability_pct": 89,
+          "rain_probability_pct": 100,
           "tmax_c": 32,
           "tmin_c": 24.7,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -202590,7 +202590,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -204238,7 +204238,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -205886,7 +205886,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -207534,7 +207534,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -209182,7 +209182,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -210830,7 +210830,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -212478,7 +212478,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -214126,7 +214126,7 @@
           "risk": "中高",
           "risk_level": "中高",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -215774,7 +215774,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -217422,7 +217422,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -219070,7 +219070,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -220718,7 +220718,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -222366,7 +222366,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -224014,7 +224014,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -225662,7 +225662,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -227310,7 +227310,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -228958,7 +228958,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -230606,7 +230606,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -232254,7 +232254,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -233902,7 +233902,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -235550,7 +235550,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -237198,7 +237198,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -238846,7 +238846,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -240494,7 +240494,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -242142,7 +242142,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -243790,7 +243790,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -245438,7 +245438,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -247086,7 +247086,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -248734,7 +248734,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -250382,7 +250382,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -252030,7 +252030,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -253678,7 +253678,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -255326,7 +255326,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -256974,7 +256974,7 @@
           "risk": "中高",
           "risk_level": "中高",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -258622,7 +258622,7 @@
           "risk": "中高",
           "risk_level": "中高",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -260270,7 +260270,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -261918,7 +261918,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -263566,7 +263566,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -265214,7 +265214,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -266862,7 +266862,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -268510,7 +268510,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -270158,7 +270158,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -271806,7 +271806,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -273454,7 +273454,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -275102,7 +275102,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -276750,7 +276750,7 @@
           "risk": "中高",
           "risk_level": "中高",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -278398,7 +278398,7 @@
           "risk": "中高",
           "risk_level": "中高",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -280046,7 +280046,7 @@
           "risk": "中高",
           "risk_level": "中高",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -281694,7 +281694,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -283342,7 +283342,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -284990,7 +284990,7 @@
           "risk": "中高",
           "risk_level": "中高",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -286638,7 +286638,7 @@
           "risk": "中高",
           "risk_level": "中高",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -288286,7 +288286,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -289934,7 +289934,7 @@
           "risk": "中高",
           "risk_level": "中高",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -291582,7 +291582,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -293230,7 +293230,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -294878,7 +294878,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -296526,7 +296526,7 @@
           "risk": "中高",
           "risk_level": "中高",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -298174,7 +298174,7 @@
           "risk": "中高",
           "risk_level": "中高",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -299822,7 +299822,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -301470,7 +301470,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -303118,7 +303118,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -304766,7 +304766,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -306414,7 +306414,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -308062,7 +308062,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -309710,7 +309710,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -311358,7 +311358,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -313006,7 +313006,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -314654,7 +314654,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -316302,7 +316302,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -317950,7 +317950,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -319598,7 +319598,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -321246,7 +321246,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -322894,7 +322894,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -324542,7 +324542,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -326168,7 +326168,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -327788,13 +327788,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 0,
-          "rain_probability_pct": 6,
+          "rain_probability_pct": 4,
           "tmax_c": 30.5,
           "tmin_c": 20.1,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -329420,7 +329420,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -331046,7 +331046,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -332672,7 +332672,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -334298,7 +334298,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -335924,7 +335924,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -337544,13 +337544,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 0,
-          "rain_probability_pct": 0,
+          "rain_probability_pct": 2,
           "tmax_c": 18.9,
           "tmin_c": 9.4,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -339176,7 +339176,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -340802,7 +340802,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -342428,7 +342428,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -344054,7 +344054,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -345680,7 +345680,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -347295,7 +347295,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -348910,7 +348910,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -350525,7 +350525,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -352140,7 +352140,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -353755,7 +353755,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -355370,7 +355370,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -356985,7 +356985,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -358600,7 +358600,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -360215,7 +360215,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -361830,7 +361830,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -363439,13 +363439,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 0,
-          "rain_probability_pct": 42,
+          "rain_probability_pct": 37,
           "tmax_c": 32,
           "tmin_c": 23.4,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -365060,7 +365060,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -366675,7 +366675,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -368290,7 +368290,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -369905,7 +369905,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -371514,13 +371514,13 @@
         {
           "date": "2026-12-03",
           "rain_mm": 0,
-          "rain_probability_pct": 42,
+          "rain_probability_pct": 37,
           "tmax_c": 32,
           "tmin_c": 23.3,
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -373135,7 +373135,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -374750,7 +374750,7 @@
           "risk": "中",
           "risk_level": "中",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -376365,7 +376365,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -377980,7 +377980,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -379595,7 +379595,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -381210,7 +381210,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -382825,7 +382825,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -384440,7 +384440,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     },
@@ -386055,7 +386055,7 @@
           "risk": "低",
           "risk_level": "低",
           "source": "Open-Meteo past_days=1",
-          "recorded_at": "2026-12-03T22:14:51.837Z"
+          "recorded_at": "2026-12-04T11:38:11.425Z"
         }
       ]
     }
