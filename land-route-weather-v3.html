@@ -1,641 +1,147 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>泰国到中国陆运线路天气互动地图</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <style>
-    :root{
-      --bg:#f6f8fb;
-      --panel:#ffffff;
-      --ink:#111827;
-      --muted:#64748b;
-      --line:#dbe3ee;
-      --low:#1f9d55;
-      --mid:#d97706;
-      --high:#dc2626;
-      --blue:#2563eb;
-      --teal:#0f766e;
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      background:var(--bg);
-      color:var(--ink);
-      font-family:PingFang SC,Microsoft YaHei,Arial,sans-serif;
-    }
-    header{
-      padding:18px 22px 14px;
-      border-bottom:1px solid var(--line);
-      background:#fff;
-    }
-    h1{margin:0;font-size:24px;line-height:1.25}
-    .sub{margin:6px 0 0;color:var(--muted);font-size:14px}
-    .app{
-      display:grid;
-      grid-template-columns:minmax(0,1fr) 390px;
-      gap:14px;
-      padding:14px;
-      height:calc(100vh - 82px);
-      min-height:680px;
-    }
-    #map{
-      width:100%;
-      min-height:560px;
-      border:1px solid var(--line);
-      border-radius:8px;
-      overflow:hidden;
-      background:#dbeafe;
-    }
-    aside{
-      display:flex;
-      flex-direction:column;
-      gap:12px;
-      min-width:0;
-      overflow:auto;
-    }
-    .panel{
-      background:var(--panel);
-      border:1px solid var(--line);
-      border-radius:8px;
-      padding:14px;
-    }
-    .panel h2{
-      margin:0 0 10px;
-      font-size:16px;
-      line-height:1.35;
-    }
-    .control-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
-    .date-label{font-weight:700;font-size:18px}
-    input[type="range"]{width:100%;accent-color:#2563eb}
-    input[type="datetime-local"],select{
-      width:100%;
-      border:1px solid var(--line);
-      border-radius:8px;
-      padding:9px 10px;
-      background:#fff;
-      color:var(--ink);
-      font:inherit;
-      min-height:40px;
-    }
-    .field{display:grid;gap:6px;margin:10px 0}
-    .field span{font-size:13px;color:var(--muted)}
-    .toggles{display:grid;grid-template-columns:1fr;gap:8px}
-    label.toggle{
-      display:flex;
-      align-items:center;
-      gap:9px;
-      border:1px solid var(--line);
-      border-radius:8px;
-      padding:10px;
-      cursor:pointer;
-      background:#fbfdff;
-    }
-    label.toggle span{font-size:13px;color:var(--muted)}
-    input[type="checkbox"]{width:18px;height:18px;accent-color:#2563eb}
-    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    .metric{
-      border:1px solid var(--line);
-      border-radius:8px;
-      padding:10px;
-      min-width:0;
-    }
-    .metric span{display:block;color:var(--muted);font-size:12px}
-    .metric b{display:block;margin-top:4px;font-size:19px}
-    .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-    .chip{
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      border:1px solid var(--line);
-      border-radius:999px;
-      padding:5px 9px;
-      font-size:12px;
-      background:#fff;
-    }
-    .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-    .risk-low{color:var(--low)}
-    .risk-mid{color:var(--mid)}
-    .risk-high{color:var(--high)}
-    .risk-list{display:grid;gap:8px}
-    .node{
-      border:1px solid var(--line);
-      border-radius:8px;
-      padding:10px;
-      background:#fff;
-    }
-    .node-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-    .node-name{font-weight:700;line-height:1.35}
-    .badge{
-      flex:0 0 auto;
-      border-radius:999px;
-      padding:3px 8px;
-      font-size:12px;
-      color:#fff;
-      white-space:nowrap;
-    }
-    .badge.low{background:var(--low)}
-    .badge.mid{background:var(--mid)}
-    .badge.high{background:var(--high)}
-    .node-meta{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.55}
-    .eta-list{display:grid;gap:8px}
-    .eta-card{
-      border:1px solid var(--line);
-      border-radius:8px;
-      padding:10px;
-      background:#fff;
-    }
-    .eta-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-weight:700}
-    .eta-route{white-space:nowrap}
-    .eta-time{margin-top:8px;font-size:18px;font-weight:700;line-height:1.35}
-    .eta-meta{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.6}
-    .advice{
-      margin:0;
-      padding-left:18px;
-      color:#334155;
-      line-height:1.7;
-      font-size:14px;
-    }
-    .leaflet-popup-content{font-family:PingFang SC,Microsoft YaHei,Arial,sans-serif;min-width:360px}
-    .popup-title{font-weight:700;font-size:15px;margin-bottom:6px}
-    .popup-line{font-size:13px;line-height:1.55;color:#334155}
-    .forecast-table{
-      width:100%;
-      border-collapse:collapse;
-      margin-top:8px;
-      font-size:12px;
-    }
-    .forecast-table th,
-    .forecast-table td{
-      border-bottom:1px solid #e5e7eb;
-      padding:5px 4px;
-      text-align:left;
-      white-space:nowrap;
-    }
-    .forecast-table th{color:#64748b;font-weight:700;background:#f8fafc}
-    .forecast-table tr.active{background:#eff6ff}
-    .forecast-risk{
-      display:inline-block;
-      min-width:18px;
-      border-radius:999px;
-      padding:2px 6px;
-      color:#fff;
-      font-size:11px;
-      text-align:center;
-    }
-    .route-label{
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:999px;
-      padding:4px 8px;
-      font-weight:700;
-      color:#111827;
-      box-shadow:0 4px 14px rgba(15,23,42,.12);
-    }
-    .source{font-size:12px;color:var(--muted);line-height:1.6}
-    @media (max-width: 980px){
-      .app{grid-template-columns:1fr;height:auto;min-height:0}
-      aside{overflow:visible}
-      #map{height:62vh;min-height:430px}
-    }
-    @media (max-width: 560px){
-      header{padding:14px}
-      h1{font-size:20px}
-      .app{padding:10px}
-      .metrics{grid-template-columns:1fr}
-      #map{height:58vh;min-height:360px}
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>泰国到中国陆运线路天气互动地图</h1>
-    <p class="sub">预测区间：2026-12-16 至 2026-12-22。起点为春蓬府 Lang Suan，线路采用 OSRM/OpenStreetMap 真实道路路由。</p>
-  </header>
-  <main class="app">
-    <div id="map" aria-label="泰国到中国陆运天气风险地图"></div>
-    <aside>
-      <section class="panel">
-        <h2>日期与线路</h2>
-        <div class="control-row">
-          <span>当前日期</span>
-          <span class="date-label" id="dateLabel">2026-12-16</span>
-        </div>
-        <input id="dateRange" type="range" min="0" max="6" value="0" step="1" aria-label="选择预报日期">
-        <div class="toggles">
-          <label class="toggle">
-            <input id="routeYunnan" type="checkbox" checked>
-            <div><b>云南线</b><br><span>Lang Suan-曼谷-呵叻-廊开-万象-老挝北部-磨憨/勐腊-昆明</span></div>
-          </label>
-          <label class="toggle">
-            <input id="routeR9" type="checkbox" checked>
-            <div><b>R9 线</b><br><span>Lang Suan-曼谷-呵叻-穆达汉/沙湾拿吉-Lao Bao-河内-友谊关/凭祥-南宁</span></div>
-          </label>
-          <label class="toggle">
-            <input id="routeR12" type="checkbox" checked>
-            <div><b>R12 线</b><br><span>Lang Suan-曼谷-呵叻-那空帕农/他曲-Na Phao/Cha Lo-河内-友谊关/凭祥-南宁</span></div>
-          </label>
-        </div>
-        <div class="legend">
-          <span class="chip"><i class="dot" style="background:var(--low)"></i>低风险</span>
-          <span class="chip"><i class="dot" style="background:var(--mid)"></i>中风险</span>
-          <span class="chip"><i class="dot" style="background:var(--high)"></i>高风险</span>
-        </div>
-      </section>
-      <section class="panel">
-        <h2>时效预测</h2>
-        <label class="field">
-          <span>发车时间</span>
-          <input id="departTime" type="datetime-local" value="2026-12-16T08:00">
-        </label>
-        <label class="field">
-          <span>驾驶方案</span>
-          <select id="drivePlan">
-            <option value="1.35">标准冷链车：含休息/限速</option>
-            <option value="1.18">双司机赶时效</option>
-            <option value="1.55">保守方案：更多休息/慢速</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>口岸状态</span>
-          <select id="borderMode">
-            <option value="1">正常排队：1天</option>
-            <option value="2">拥堵：2天</option>
-            <option value="3">拥堵：3天</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>查验状态</span>
-          <select id="inspectionMode">
-            <option value="0">无查验：0天</option>
-            <option value="1">查验：1天</option>
-            <option value="2">查验：2天</option>
-            <option value="3">查验：3天</option>
-          </select>
-        </label>
-        <div class="eta-list" id="etaList"></div>
-      </section>
-      <section class="panel">
-        <h2>当天总览</h2>
-        <div class="metrics">
-          <div class="metric"><span>最高风险</span><b id="maxRisk">高</b></div>
-          <div class="metric"><span>最大降雨</span><b id="maxRain">--</b></div>
-          <div class="metric"><span>高风险节点</span><b id="highCount">--</b></div>
-        </div>
-      </section>
-      <section class="panel">
-        <h2>风险节点</h2>
-        <div class="risk-list" id="riskList"></div>
-      </section>
-      <section class="panel">
-        <h2>运输建议</h2>
-        <ul class="advice" id="adviceList"></ul>
-      </section>
-      <section class="panel source">
-        天气数据：Open-Meteo Forecast API；道路线路：OSRM/OpenStreetMap 路由结果。天气更新时间：<span id="forecastUpdatedAt">--</span>。实际发车前建议再次刷新天气、道路和口岸通行信息。
-      </section>
-    </aside>
-  </main>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script>
-    // WEATHER_DATA_START
-    const forecastUpdatedAt = "2026-12-16T18:53:46+07:00";
-    const dates = ["2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22"];
-    const nodes = [
-      { id:"langsuan", name:"Lang Suan 春蓬", lat:9.95, lng:99.08, routes:["yunnan","r9","r12"], sensitive:"果源出发/泰南主干道入口", rain:[2.6,3.2,3.1,0.0,0.0,4.4,7.6], pop:[97,88,70,43,25,100,79], tempMax:[30.7,30.5,29.6,30.7,31.4,28.7,28.5], tempMin:[24.8,23.8,24.3,24.0,23.7,23.6,23.0], weatherCode:[53,53,53,3,45,53,53], windMax:[15.0,14.4,14.0,12.4,10.3,15.8,17.6], base:0 },
-      { id:"bangkok", name:"曼谷", lat:13.75, lng:100.50, routes:["yunnan","r9","r12"], sensitive:"泰国中部绕城/北上分流", rain:[1.1,1.2,1.1,0.8,3.9,0.0,0.0], pop:[77,56,47,29,61,10,0], tempMax:[32.7,33.4,34.0,34.0,32.8,30.7,31.5], tempMin:[26.0,25.8,25.8,26.0,26.0,23.5,21.4], weatherCode:[51,51,53,51,53,3,3], windMax:[5.8,6.7,7.1,7.5,6.8,8.2,6.5], base:0 },
-      { id:"korat", name:"呵叻", lat:14.97, lng:102.10, routes:["yunnan","r9","r12"], sensitive:"泰国东北干线", rain:[4.2,5.3,1.2,3.1,0.6,0.0,0.0], pop:[76,51,22,29,22,0,0], tempMax:[32.1,31.4,31.7,31.5,29.1,24.8,27.1], tempMin:[23.3,22.3,23.9,22.4,20.3,17.8,17.2], weatherCode:[55,81,53,80,51,3,0], windMax:[14.8,9.2,8.3,8.5,17.5,18.8,9.3], base:0 },
-      { id:"nongkhai", name:"廊开口岸", lat:17.88, lng:102.74, routes:["yunnan"], sensitive:"口岸/桥梁通行", rain:[0.3,0.1,0.0,0.0,0.0,0.0,0.0], pop:[43,31,4,20,14,0,0], tempMax:[30.6,30.1,30.5,30.7,26.6,23.5,24.7], tempMin:[23.0,22.8,21.9,22.1,16.9,15.8,15.2], weatherCode:[51,51,3,3,3,3,1], windMax:[13.8,7.8,10.5,7.2,19.9,16.9,8.6], base:1 },
-      { id:"vientiane", name:"万象", lat:17.97, lng:102.60, routes:["yunnan"], sensitive:"老挝入境/城市段", rain:[0.2,0.3,0.0,0.0,0.3,0.0,0.0], pop:[22,37,6,6,16,1,0], tempMax:[30.4,29.7,30.0,30.4,26.6,23.5,24.8], tempMin:[23.4,23.0,22.4,22.3,16.9,15.9,15.4], weatherCode:[51,51,3,3,51,3,1], windMax:[14.2,8.3,9.2,8.4,17.8,14.8,6.4], base:1 },
-      { id:"luangprabang", name:"琅勃拉邦", lat:19.89, lng:102.14, routes:["yunnan"], sensitive:"老挝北部山路", rain:[4.3,2.4,0.4,0.3,1.5,0.0,0.0], pop:[100,59,45,2,25,20,0], tempMax:[27.7,28.4,28.7,28.4,24.8,21.5,26.2], tempMin:[19.9,20.5,19.1,19.3,19.2,16.8,14.7], weatherCode:[80,55,51,51,51,3,45], windMax:[12.2,6.4,7.2,3.2,8.7,9.7,2.9], base:2 },
-      { id:"mengla", name:"磨憨/勐腊", lat:21.48, lng:101.56, routes:["yunnan"], sensitive:"口岸+山地道路", rain:[2.4,0.7,0.7,0.0,0.0,2.4,0.0], pop:[83,6,76,2,49,55,4], tempMax:[25.2,25.6,25.4,25.0,20.9,17.8,22.7], tempMin:[15.2,15.6,14.2,12.5,11.7,11.8,10.9], weatherCode:[80,53,51,45,3,51,3], windMax:[6.2,5.7,10.8,7.0,13.1,10.9,6.7], base:2 },
-      { id:"kunming", name:"昆明", lat:25.04, lng:102.72, routes:["yunnan"], sensitive:"云南集散/高原路段", rain:[0.0,0.0,0.8,1.1,0.0,0.0,0.0], pop:[1,16,33,30,4,6,0], tempMax:[18.3,18.2,17.7,17.2,16.0,15.1,17.9], tempMin:[5.5,7.3,7.2,3.8,1.8,5.4,6.4], weatherCode:[0,1,51,51,3,3,45], windMax:[16.8,21.7,22.0,16.2,13.2,13.7,15.2], base:1 },
-      { id:"savannakhet", name:"沙湾拿吉", lat:16.55, lng:104.75, routes:["r9"], sensitive:"中老/越方向通道", rain:[0.0,0.1,0.1,0.2,0.0,0.0,0.0], pop:[0,2,2,9,10,2,0], tempMax:[31.6,31.0,31.1,31.1,24.9,23.1,27.1], tempMin:[23.8,23.1,21.9,23.2,15.9,15.7,16.1], weatherCode:[2,51,51,51,2,2,0], windMax:[16.3,16.2,10.2,19.5,23.2,24.5,12.8], base:1 },
-      { id:"nakhonphanom", name:"那空帕农口岸", lat:17.39, lng:104.78, routes:["r12"], sensitive:"R12 泰老口岸/湄公河桥", rain:[0.0,0.0,0.0,1.5,0.0,0.0,0.0], pop:[22,20,3,10,6,0,0], tempMax:[32.0,31.5,31.8,31.2,24.6,24.9,27.4], tempMin:[23.5,22.3,21.6,22.5,16.7,16.1,15.2], weatherCode:[3,3,1,53,3,1,0], windMax:[15.2,15.5,13.7,13.2,17.4,17.1,5.7], base:1 },
-      { id:"thakhek", name:"他曲", lat:17.41, lng:104.83, routes:["r12"], sensitive:"R12 老挝城市段", rain:[0.1,0.1,0.0,1.1,0.0,0.0,0.0], pop:[22,20,3,10,6,0,0], tempMax:[31.9,31.4,32.1,31.0,24.1,24.3,27.6], tempMin:[23.6,22.2,21.3,22.3,16.7,15.7,14.9], weatherCode:[51,51,3,53,3,1,0], windMax:[16.2,15.5,12.0,15.8,18.0,17.8,6.8], base:1 },
-      { id:"naphao", name:"Na Phao/Cha Lo", lat:17.70, lng:105.75, routes:["r12"], sensitive:"R12 老越山地口岸", rain:[1.6,0.0,0.0,4.8,0.3,0.0,0.0], pop:[94,48,8,100,100,10,2], tempMax:[21.3,21.1,22.8,26.9,12.9,12.2,19.1], tempMin:[17.6,16.2,16.3,13.0,9.0,9.3,9.4], weatherCode:[51,45,45,55,51,3,2], windMax:[14.2,14.6,12.1,21.3,24.4,23.8,17.5], base:2 },
-      { id:"hanoi", name:"河内", lat:21.03, lng:105.85, routes:["r9","r12"], sensitive:"越南北部城市段", rain:[3.8,1.4,0.1,2.3,0.0,0.0,0.0], pop:[99,58,9,29,7,0,0], tempMax:[17.2,17.9,21.3,19.7,16.2,16.8,20.0], tempMin:[14.7,13.9,16.2,14.3,11.6,10.3,9.9], weatherCode:[53,51,51,53,3,2,2], windMax:[15.5,11.9,7.2,22.4,17.4,12.6,6.2], base:1 },
-      { id:"pingxiang", name:"友谊关/凭祥", lat:22.10, lng:106.75, routes:["r9","r12"], sensitive:"中越口岸", rain:[9.4,2.6,2.7,7.6,0.0,0.0,0.0], pop:[100,80,44,97,1,0,0], tempMax:[11.0,13.3,17.3,15.1,13.6,14.8,20.4], tempMin:[9.9,9.8,11.6,10.0,5.9,5.6,6.4], weatherCode:[61,53,55,81,3,3,3], windMax:[14.7,12.3,9.1,20.4,19.8,16.3,6.8], base:1 },
-      { id:"nanning", name:"南宁", lat:22.82, lng:108.32, routes:["r9","r12"], sensitive:"广西集散/城市配送", rain:[14.9,11.6,6.0,21.8,0.0,0.0,0.0], pop:[100,76,62,98,2,0,0], tempMax:[11.3,12.8,18.9,14.9,14.2,14.3,17.9], tempMin:[9.2,9.8,12.2,7.7,4.5,4.2,6.8], weatherCode:[81,81,81,82,2,3,3], windMax:[13.0,9.3,9.1,15.5,13.4,6.7,8.9], base:1 }
-    ];
-    // WEATHER_DATA_END
-    const riskRank = { low: 1, mid: 2, high: 3 };
-    const riskText = { low: "低", mid: "中", high: "高" };
-    const riskColor = { low: "#1f9d55", mid: "#d97706", high: "#dc2626" };
-    const routes = {
-      yunnan: {
-        name: "云南线",
-        color: "#2563eb",
-        distanceKm: 2480,
-        osrmHours: 30.3,
-        nodes: ["langsuan","bangkok","korat","nongkhai","vientiane","luangprabang","mengla","kunming"],
-        labelPoint: [18.65, 102.15],
-        roadPoints: [
-          [9.950179,99.080013],[10.586045,99.113688],[12.0614,99.859025],[13.075854,99.948111],
-          [13.339695,99.828926],[13.74994,100.49999],[14.520093,100.915071],[14.969843,102.100008],
-          [15.262204,102.417559],[16.375978,102.810154],[17.161308,102.951748],[17.88003,102.740066],
-          [17.970058,102.600028],[18.577328,102.327197],[19.076403,102.430443],[19.132122,102.22152],
-          [19.524253,101.980904],[19.889721,102.139309],[20.293301,102.424202],[20.576291,102.411013],
-          [20.610295,102.000084],[20.999045,101.662249],[21.479735,101.560014],[21.913895,101.255534],
-          [22.099862,100.894825],[22.474852,101.085519],[22.824463,100.955941],[23.256197,101.155246],
-          [23.363232,101.580941],[24.210083,102.473504],[24.84485,102.817217],[25.039658,102.720141]
-        ]
-      },
-      r9: {
-        name: "R9 线",
-        color: "#0f766e",
-        distanceKm: 2283,
-        osrmHours: 28.7,
-        nodes: ["langsuan","bangkok","korat","savannakhet","hanoi","pingxiang","nanning"],
-        labelPoint: [16.70, 104.45],
-        roadPoints: [
-          [9.950179,99.080013],[10.586045,99.113688],[11.756946,99.766904],[12.0614,99.859025],
-          [13.075854,99.948111],[13.166398,99.841662],[13.339695,99.828926],[13.59373,100.360992],
-          [13.74994,100.49999],[13.954379,100.620492],[14.178579,100.619],[14.280583,100.81237],
-          [14.520093,100.915071],[14.637013,101.116383],[14.670596,101.45183],[14.850431,101.571683],
-          [14.969843,102.100008],[15.256521,102.414569],[16.041741,102.714281],[16.044911,103.123862],
-          [16.184844,103.302538],[16.405882,103.381711],[16.507804,104.332731],[16.617338,104.463354],
-          [16.543066,104.686718],[16.598122,104.775769],[16.550092,104.750008],[17.029928,104.996165],
-          [17.272846,104.986831],[17.415559,104.832638],[17.473806,105.169907],[18.195337,104.971046],
-          [18.446643,105.22642],[18.520133,105.585678],[18.64752,105.628548],[19.06303,105.582111],
-          [19.268342,105.716189],[19.739634,105.665058],[20.145746,105.837877],[20.266647,106.021739],
-          [21.030052,105.850078],[21.621864,106.560051],[21.862939,106.519366],[21.881011,106.655123],
-          [22.099771,106.74965],[22.153418,107.016812],[22.519527,107.669079],[22.629659,108.180718],
-          [22.819835,108.319645]
-        ]
-      },
-      r12: {
-        name: "R12 线",
-        color: "#9333ea",
-        distanceKm: 2293,
-        osrmHours: 29.6,
-        nodes: ["langsuan","bangkok","korat","nakhonphanom","thakhek","naphao","hanoi","pingxiang","nanning"],
-        labelPoint: [17.75, 105.00],
-        roadPoints: [
-          [9.950179,99.080013],[10.586045,99.113688],[11.756946,99.766904],[12.0614,99.859025],
-          [13.075854,99.948111],[13.166398,99.841662],[13.339695,99.828926],[13.59373,100.360992],
-          [13.74994,100.49999],[13.954379,100.620492],[14.178579,100.619],[14.280583,100.81237],
-          [14.520093,100.915071],[14.637013,101.116383],[14.670596,101.45183],[14.850431,101.571683],
-          [14.969843,102.100008],[15.256521,102.414569],[16.041741,102.714281],[16.044911,103.123862],
-          [16.184844,103.302538],[16.405882,103.381711],[16.507804,104.332731],[16.617255,104.462638],
-          [16.579967,104.611756],[17.390322,104.779745],[17.480637,104.716453],[17.410276,104.829773],
-          [17.439715,105.139867],[17.573308,105.22441],[17.491013,105.408076],[17.587767,105.465486],
-          [17.56708,105.716509],[17.700455,105.764945],[18.026883,105.861597],[18.234007,105.650079],
-          [18.339193,105.755506],[19.052325,105.559538],[19.287837,105.697984],[19.831047,105.695964],
-          [20.145746,105.837877],[20.265513,106.02161],[21.030052,105.850078],[21.621864,106.560051],
-          [21.862939,106.519366],[21.881011,106.655123],[22.099771,106.74965],[22.153418,107.016812],
-          [22.519527,107.669079],[22.629659,108.180718],[22.819835,108.319645]
-        ]
-      }
-    };
-    const map = L.map("map", { scrollWheelZoom:true }).setView([17.4,103.2], 5);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 10,
-      attribution: "&copy; OpenStreetMap contributors"
-    }).addTo(map);
-    const nodeById = Object.fromEntries(nodes.map(node => [node.id, node]));
-    const markers = new Map();
-    const routeLines = new Map();
-    const routeLabels = new Map();
-    const dateRange = document.getElementById("dateRange");
-    const dateLabel = document.getElementById("dateLabel");
-    const routeYunnan = document.getElementById("routeYunnan");
-    const routeR9 = document.getElementById("routeR9");
-    const routeR12 = document.getElementById("routeR12");
-    const riskList = document.getElementById("riskList");
-    const maxRisk = document.getElementById("maxRisk");
-    const maxRain = document.getElementById("maxRain");
-    const highCount = document.getElementById("highCount");
-    const adviceList = document.getElementById("adviceList");
-    const departTime = document.getElementById("departTime");
-    const drivePlan = document.getElementById("drivePlan");
-    const borderMode = document.getElementById("borderMode");
-    const inspectionMode = document.getElementById("inspectionMode");
-    const etaList = document.getElementById("etaList");
-    const forecastUpdatedAtLabel = document.getElementById("forecastUpdatedAt");
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MJ · 泰中陆运天气 V4.2</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><style>
+*{box-sizing:border-box}body{background:#f2f5f5;color:#15353c;margin:0;font:15px/1.6 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:3vw}header,section{border-radius:18px;padding:22px;background:white;margin-bottom:16px}header{background:#103f46;color:white}h1,h2,p{margin:5px 0}h1{font-size:clamp(23px,3vw,34px)}h2{font-size:18px}small,footer{font-size:13px;color:#516972}header small{color:#9de4d7;letter-spacing:2px}button,select{font:inherit;color:inherit;border:0;border-radius:9px;padding:7px 12px;cursor:pointer;background:#ecf2f3}header button,header select{background:#ccf3df;color:#124b42}.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.scroll{overflow:auto}table{width:100%;border-spacing:5px;text-align:center;white-space:nowrap}th:first-child{position:sticky;left:0;background:white;text-align:left;min-width:105px}td,th{padding:0}td button,th button{width:100%;min-width:93px}td button{padding:10px 5px;background:#edf5f0}td span{display:block;font-size:13px}b{font-size:17px}.cold{background:#e1eeff;color:#194b89}.rain{background:#ffefd3;color:#814700}.snow{background:#ece3ff;color:#5e3691}.on{outline:2px solid #177b70;outline-offset:-2px}th .on{background:#145d58;color:white}button:hover{filter:brightness(.94)}#alert{color:#c4f4e1;margin-top:14px}#note{padding:12px 14px;border-left:4px solid #1a8876;background:#f1f8f6}a{color:#16675b}#bars{display:flex;gap:10px;align-items:end;height:132px;margin:12px 0}#bars button{flex:1;padding:3px 0;background:none;font-size:13px}i{display:block;margin:auto;width:60%;background:#6296c4;border-radius:5px 5px 0 0}footer{padding:0 8px} @media(max-width:620px){section,header{padding:14px}th:first-child{min-width:88px;font-size:13px}#bars{gap:2px}#bars button{font-size:11px}}
+main{max-width:1480px}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.split section{min-width:0}#map{height:390px;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(110deg,#e0eddf,#d7e8f3);margin-top:12px}#map img{position:absolute;width:256px;height:256px}#map button{position:absolute;transform:translate(-50%,-50%);font-size:12px;padding:5px 9px;box-shadow:0 2px 8px #14383f22;white-space:nowrap;border:1px solid white}#map button:before{content:'● ';color:currentColor}input{font:inherit;padding:6px;border:1px solid #cadada;border-radius:6px;max-width:100%}#plan{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px auto}label>*{max-width:100%}#plan input,#plan select{display:block;width:100%}#eta{background:#e6f4ee;border-radius:10px;padding:10px;margin-bottom:10px}#apply{background:#155c57;color:white}button:disabled{opacity:.45}td button,th button{min-width:72px;padding:10px 3px}td b{font-size:14px}td span{font-size:12px}#bars{overflow:auto}#bars button{min-width:40px}#sales{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));margin:14px 0}article{padding:12px;background:#f3f7f7;border-radius:9px}meter{width:100%;display:block}#grid td button.pick{box-shadow:inset 0 0 0 3px #123a3b}#grid th:first-child{z-index:1}#grid th:last-child{padding-right:0} @media(max-width:820px){.split{display:block}#plan{font-size:13px}#grid th button{font-size:13px}#day{margin-left:0}}
+#map button{width:106px;line-height:1.45;padding:6px 2px}#map button:before{display:none}#map button strong{font-size:13px}#grid th small{display:block;font-weight:400;font-size:11px}#grid th:first-child{min-width:112px}#map{min-width:462px}.geo{overflow:auto}#map button:not(.cold,.rain,.snow){background:#edfaf1}#grid th button{font-size:14px}.regionNote{margin:8px 0;font-size:13px;color:#496061} #alert{line-height:1.9} @media(max-width:1120px){.split{display:block}}@media(max-width:540px){#map{min-width:0}#map button{width:88px;font-size:11px}#map button strong{font-size:11px}#grid th:first-child{min-width:94px}} header a{color:white}#inputs,#compare{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}#inputs label{font-size:13px;color:#506770}#inputs input,#inputs select{display:block;width:100%;height:40px;color:#183e45;background:#f1f5f6;border:none;margin-top:4px}#compare{grid-template-columns:repeat(4,1fr);margin-top:15px}#compare button{text-align:left;padding:13px;line-height:1.8}#compare .active,#focusMarket{background:#125c55;color:white}#compare b{display:block}#summary,#detail{margin:12px 0;background:#e6f3ef;border-radius:9px;padding:11px}#roadwrap{max-height:650px}#road th:first-child{min-width:156px}#road th small{display:block;font-weight:400}#road td button{min-width:65px;font-size:13px}#road thead th{position:sticky;top:0;background:white;z-index:3}#road thead th:first-child{z-index:4}.lv0{background:#e5f3ec;color:#195342}.lv1{background:#ffefc8;color:#835000}.lv2{background:#ffdfdc;color:#9f2926}.lv3{background:#e7e8ed;color:#535564}#road .hit{box-shadow:inset 0 0 0 2px #103f46}#road .sel{outline:2px solid #3092cb}#diagram svg,#history svg{display:block;width:100%;max-height:470px}#diagram g{cursor:pointer}#arrival{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#arrival button{font-size:13px}details{margin:10px 0 18px;padding:15px;background:white;border-radius:12px}summary{cursor:pointer}#links a{display:inline-block;margin-right:15px}#status{font-size:13px}#markets{scroll-margin-top:16px} @media(max-width:950px){#inputs{grid-template-columns:repeat(3,1fr)}#compare{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){#inputs{grid-template-columns:repeat(2,minmax(0,1fr))}#compare button{font-size:12px;padding:8px}#compare b{font-size:14px}#road th:first-child{min-width:117px;font-size:12px}#road th small{font-size:10px}#roadwrap{max-height:520px}}.gps{height:clamp(460px,65vh,750px);width:100%;border-radius:12px;background:#eaf0ed;margin:14px 0;isolation:isolate}.gpsDot span{display:block;border-radius:50%;width:24px;height:24px;text-align:center;font:bold 12px/20px system-ui;color:white;border:2px solid white;box-shadow:0 1px 5px #0005}.cityTag{font-size:12px;font-weight:600;color:#15353c}.gps .leaflet-control-layers input{width:auto;padding:0}.actions,.key{display:flex;flex-wrap:wrap;gap:7px}.key{gap:15px;font-size:13px}.actions button{font-size:14px}.gps a{color:#056176}#roadInfo,#roadTile,#cityTile{font-size:13px}#where{background:#ecf6f2;padding:10px;border-radius:10px}#routesmap details{padding:8px 0;margin-bottom:0}#routesmap summary{color:#14635c}@media(max-width:600px){.gps{height:460px}.actions button{padding:7px;font-size:12px}}</style><main><header><div class=flex><small>MJ INTERNATIONAL　 /　跨境冷链　 V4.2</small><a href="#markets">十大市场 ↓</a></div><div class=flex><h1>泰中陆运天气与到货推算</h1><button id=refresh>刷新全部天气</button></div><div id=status></div></header>
+<section><div id=inputs>
+<label>发车地<select id=origin><option value=langsuan>春蓬 · Lang Suan</option><option value=chan>尖竹汶</option><option value=ray>罗勇</option></select></label>
+<label>发车时间 · 泰国<input type=datetime-local id=start value="2026-12-17T08:00"></label>
+<label>目的市场<select id=market></select></label>
+<label>行驶时间系数<select id=factor><option value="1.35">标准 ×1.35</option><option value="1.18">双司机 ×1.18</option><option value="1.55">保守 ×1.55</option></select></label>
+<label>泰老等候 h<input id=thai type=number value=4 min=0 max=240></label>
+<label>老越等候 h<input id=viet type=number value=4 min=0 max=240></label>
+<label>入华排队 h<input id=queue type=number value=16 min=0 max=240></label>
+<label>入华查验 h<input id=inspect type=number value=0 min=0 max=240></label>
+<label>国内续程 h<input id=extra type=number min=0 max=500 placeholder="按路线估算"></label>
+<label>到货余量 h<input id=margin type=number min=0 max=96 value=8></label></div>
+<p><small>默认等候为试算值，云南两线不计老越。口岸等待统一记在离境侧，入华等待记在中国侧。国内续程留空时按各自枢纽估算，手填时同时适用四线。余量只加在到货窗口末端。点击下方线路切换。</small></p>
+<div id=compare></div><div id=summary></div></section>
+<section id=routesmap><div class=flex><h2>全程道路地图</h2><div class=actions><button id=allroad>全程</button><button id=borderfit>跨境段</button><button id=chinafit>国内段</button><button id=refine>加载详细道路</button></div></div>
+<div id=roadGPS class=gps></div>
+<div class=key><span style="color:#245aba">━━ 泰国及跨境段</span><span style="color:#007963">━━ 中国枢纽至销地</span><span style="color:#9c31aa">━━ 已导入 GPS</span></div>
+<div id=roadInfo role=status></div><small id=roadTile></small><p id=where></p>
+<small>点选编号查看经纬度和预计经过时间。底图右上角可切换街道与卫星。节点使用 WGS84 参考坐标，默认线为简化道路规划，放大查看细节请加载详细道路。规划未核对货车限行或实时通关。</small>
+<details><summary>叠加实际 GPS 轨迹（GPX）</summary><p>选择 WGS84 轨迹文件。仅在当前页面解析，不上传文件。地图服务仍会收到视野内的底图请求。导入后只叠加对比，不修改时效估算。</p><input id=gpx type=file accept=".gpx"><button id=clearTrack>移除轨迹</button><p id=trackMsg>未接入车辆实时定位</p></details></section><section><div class=flex><h2 id=roadTitle></h2><div><select id=mode><option>综合提醒</option><option>降水量 mm</option><option>最低温 °C</option><option>最大风速 km/h</option></select> <select id=filter><option>全部节点</option><option>途经时需关注</option><option>只看口岸</option></select></div></div>
+<p><small>深框为预计经过日，含口岸等待跨日。节点按当地时间显示，泰老越 UTC+7，中国 UTC+8。红色重点复核，黄色关注，绿色常规，灰色缺报。点击日期格查看详情。</small></p>
+<div id=detail></div><div class=scroll id=roadwrap><table id=road></table></div></section>
+<div class=split><section><h2 id=histTitle></h2><div id=history></div><small>Open-Meteo 过去 14 天模型数据，非站点实测。蓝柱为日降水量，橙线为日最低温。</small></section><section><h2>到货及随后两天</h2><div id=arrival></div><button id=focusMarket>定位市场天气 ↓</button></section></div>
+<details><summary>路线依据、原站修正与算法</summary><p>2026-12-16 核对原版。R9 原折线经沙湾拿吉后向北，现强制经过丹沙湾、老保、东河。R12 强制经过他曲、那泡／查罗。云南方向分别经廊开或清孔，两线在磨丁会合。东部两地不再绕春蓬，按选线在呵叻或大城会合。节点为周边参考点，含城市中心，可能产生绕行。</p>
+<p>里程与时长为 OSRM driving 分段估算 × 行驶时间系数（仅时长乘系数），另加各口岸输入值。未计实时封路、车种限制、换柜和天气延误。非承运商承诺。显示到分钟仅为核算日期。C 级情景估计。</p>
+<p>内部提示规则，任一项触发。重点复核为日降水 ≥30 mm、最高风速 ≥50 km/h、冻雨、降雪或雷暴。关注为日降水 ≥6 mm、降水概率 ≥80%、最低温 ≤0°C、风速 ≥35 km/h 或雾。只用于安排复核，不代表道路封闭或官方预警。天气为 B 级模型参考，原始日期按各地时区。</p><div id=links></div></details><header id=markets><small>MJ INTERNATIONAL　 /　中国销地</small><div class=flex><h1>十市场到货天气</h1><label>预计到货日　<select id=day></select></label></div><div id=alert></div></header>
+<div><section><div class=flex><h2>销地分布 · <span id=md></span></h2><small>点击城市查看 · 日最低温 °C</small></div><button id=cityFit>查看全部市场</button><div id=cityGPS class=gps></div><small id=cityTile></small><div class=regionNote>东北、华北、西北、华东、华中、华南、西南各选代表城市。市区预报无法代表全省及山区，未纳入新疆、西藏。</div><small id=legend></small> <small>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 贡献者</small></section>
+</div><section><div class=flex><h2>14 天到货热力图</h2></div><div class=flex><select id=metric><option>综合天气</option><option>最低温</option><option>最高温</option><option>雨雪分布</option></select><small>综合视图为最低 / 最高温（°C）　蓝色 ≤ 0°C　橙色有雨　紫色有雪或冻雨　·　点击格子查看详情</small></div><div class=scroll id=wrap><table id=grid></table></div><p id=note></p></section>
+<section><div class=flex><h2 id=title></h2><small>柱高表示低于 0°C 的度数</small></div><div id=bars></div></section>
+<section><h2>原五市场成交快照 · 2026/10/29</h2><div id=sales></div><small>新增五市场暂无同口径成交记录，不计为零。MJ 五市场柜量表 · B− 截图转录，成交率沿用原报取整。在市含新旧柜。缺少同日历史天气及连续样本，暂不估算天气对成交的影响。</small></section><footer>城市级预报 · 北京时间 · B 级参考（第三方预报，非市场实测）。内置数据为 Open-Meteo 模型快照，原五市场取自 MJ 2026-10-29 柜量表。新增沈阳八家子、兰州国际高原夏菜副食品采购中心、成都白家、武汉新华南国际果品全球交易中心、昆明金马正昌作为区域观察点。手动刷新使用 <a href="https://open-meteo.com/en/docs">Open-Meteo</a> 城市近似坐标，成功后仅替换本次浏览数据。雨雪标色优先于温度，低温提示用于安排卸货，不能据此判定货温、损耗或销量。<br><a href="#">返回路线 ↑</a>　 ·　 <a href="https://mjinternational2026.github.io/durian-map/">产区天气 ↗</a></footer>
+<script>
+const config={"P":{"langsuan":["Lang Suan 春蓬",9.95,99.08,0],"bangkok":["曼谷",13.75,100.5,0],"korat":["呵叻",14.97,102.1,0],"nongkhai":["廊开口岸",17.88,102.74,1],"vientiane":["万象",17.97,102.6,1],"luangprabang":["琅勃拉邦",19.89,102.14,2],"mengla":["勐腊",21.48,101.56,2],"kunming":["昆明",25.04,102.72,1],"savannakhet":["沙湾拿吉",16.55,104.75,1],"nakhonphanom":["那空帕农口岸",17.39,104.78,1],"thakhek":["他曲",17.41,104.83,1],"naphao":["那泡／查罗",17.7,105.75,2],"hanoi":["河内",21.03,105.85,1],"pingxiang":["凭祥",22.1,106.75,1],"nanning":["南宁",22.82,108.32,1],"ray":["罗勇",12.68,101.28],"chan":["尖竹汶",12.61,102.1],"kab":["甲民武里",13.99,101.72],"pak":["呵叻南",14.72,102.03],"chum":["春蓬市",10.49,99.18],"hua":["华欣",12.57,99.96],"phet":["碧武里",13.11,99.95],"sar":["北标",14.53,100.91],"khon":["孔敬",16.44,102.83],"udon":["乌隆",17.41,102.79],"vang":["万荣",18.92,102.45],"oud":["孟赛",20.69,101.99],"bot":["磨丁",21.19,101.68],"jing":["景洪",22,100.8],"pu":["普洱",22.78,100.97],"yu":["玉溪",24.35,102.54],"roi":["黎逸",16.05,103.65],"muk":["穆达汉",16.54,104.72],"seno":["色诺",16.68,105.02],"xe":["沙湾拿吉东段",16.68,106.24],"bao":["老保 Lao Bảo",16.62,106.61],"dong":["东河",16.82,107.1],"hoi":["洞海",17.47,106.6],"vinh":["荣市",18.68,105.68],"hat":["河静",18.34,105.9],"thanh":["清化",19.81,105.78],"ninh":["宁平",20.25,105.97],"lang":["谅山",21.85,106.76],"sakh":["沙功那空",17.16,104.15],"mah":["马哈赛",17.42,105.2],"chong":["崇左",22.4,107.36],"c0":["广州江南",23.13,113.26],"c1":["嘉兴海广兴",30.75,120.76],"c2":["高碑店首衡",39.33,115.87],"c3":["郑州万邦",34.75,113.63],"c4":["青岛东方鼎信",36.07,120.38],"c5":["沈阳八家子",41.8,123.43],"c6":["兰州高原夏菜",36.06,103.83],"c7":["成都白家",30.57,104.07],"c8":["武汉新华南",30.59,114.31],"mohan":["磨憨",21.2,101.68],"youyi":["友谊关",21.976,106.718],"dan":["丹沙湾",16.62,106.58],"khue":["越南广平西段",17.82,105.99],"nakhon":["那空沙旺",15.7,100.14],"phit":["彭世洛",16.82,100.26],"utt":["程逸",17.62,100.1],"phrae":["帕府",18.14,100.14],"phay":["帕尧",19.17,99.9],"chiang":["清孔",20.26,100.41],"huay":["会晒",20.28,100.42],"luang":["琅南塔",20.95,101.4],"ay":["大城",14.35,100.58],"chach":["北柳",13.69,101.08],"chon":["春武里",13.36,100.98]},"R":{"langsuan":{"ids":["langsuan","chum","hua","phet","bangkok","sar","korat"],"url":"https://router.project-osrm.org/route/v1/driving/99.08,9.95;99.18,10.49;99.96,12.57;99.95,13.11;100.5,13.75;100.91,14.53;102.1,14.97?overview=false&steps=false","legs":[[3371.6,71000.7],[11811.9,268353.2],[3041.4,67118.7],[5914,126349.3],[5023.2,110134.8],[7025.9,150803.3]]},"chan":{"ids":["chan","kab","pak","korat"],"url":"https://router.project-osrm.org/route/v1/driving/102.1,12.61;101.72,13.99;102.03,14.72;102.1,14.97?overview=false&steps=false","legs":[[10749.3,201749.9],[5064.4,112456.9],[2021.5,35535.5]]},"ray":{"ids":["ray","kab","pak","korat"],"url":"https://router.project-osrm.org/route/v1/driving/101.28,12.68;101.72,13.99;102.03,14.72;102.1,14.97?overview=false&steps=false","legs":[[8864.6,198619.1],[5064.4,112456.9],[2021.5,35535.5]]},"r12":{"ids":["korat","sakh","nakhonphanom","thakhek","mah","naphao","khue","hat","vinh","thanh","ninh","hanoi","lang","youyi","pingxiang","chong","nanning"],"url":"https://router.project-osrm.org/route/v1/driving/102.1,14.97;104.15,17.16;104.78,17.39;104.83,17.41;105.2,17.42;105.75,17.7;105.99,17.82;105.9,18.34;105.68,18.68;105.78,19.81;105.97,20.25;105.85,21.03;106.76,21.85;106.718,21.976;106.75,22.1;107.36,22.4;108.32,22.82?overview=false&steps=false","legs":[[19081.2,390156.5],[4256.6,94108.5],[1392.9,31088.3],[2157.3,46890.3],[5082.2,116138.6],[4684,67107.1],[7346.1,122090.9],[2416.8,50166.5],[6682.7,138149.5],[3683.4,63826.3],[4850.8,95089.7],[7736.1,155462.5],[1024.8,18057.5],[781.6,17233.7],[4186.8,81686.9],[5308.5,128707.3]]},"r9":{"ids":["korat","roi","muk","savannakhet","seno","xe","dan","bao","dong","hoi","hat","vinh","thanh","ninh","hanoi","lang","youyi","pingxiang","chong","nanning"],"url":"https://router.project-osrm.org/route/v1/driving/102.1,14.97;103.65,16.05;104.72,16.54;104.75,16.55;105.02,16.68;106.24,16.68;106.58,16.62;106.61,16.62;107.1,16.82;106.6,17.47;105.9,18.34;105.68,18.68;105.78,19.81;105.97,20.25;105.85,21.03;106.76,21.85;106.718,21.976;106.75,22.1;107.36,22.4;108.32,22.82?overview=false&steps=false","legs":[[11151.8,254805.6],[8219.6,152573.3],[1115.1,22876.5],[1727.4,38644.2],[7048.5,163549.5],[3140.5,41913.4],[504.2,5125.6],[3741.7,81412.8],[5058.4,98729.3],[8078.7,150190.4],[2416.8,50166.5],[6682.7,138149.5],[3683.4,63826.3],[4850.8,95089.7],[7736.1,155462.5],[1024.8,18057.5],[781.6,17233.7],[4186.8,81686.9],[5308.5,128707.3]]},"yunnan":{"ids":["korat","khon","udon","nongkhai","vientiane","vang","luangprabang","oud","bot","mohan","mengla","jing","pu","yu","kunming"],"url":"https://router.project-osrm.org/route/v1/driving/102.1,14.97;102.83,16.44;102.79,17.41;102.74,17.88;102.6,17.97;102.45,18.92;102.14,19.89;101.99,20.69;101.68,21.19;101.68,21.2;101.56,21.48;100.8,22;100.97,22.78;102.54,24.35;102.72,25.04?overview=false&steps=false","legs":[[8591.5,191810.3],[5426.2,118342.7],[3042.9,56196.9],[1850.5,30678.4],[6286,122889.3],[8348.6,187126.3],[8806.4,194954],[4401.2,99419.2],[319.2,5100.8],[2162.2,47473.4],[6120.1,143601.1],[5113.8,122376.5],[13556.4,325118.7],[4020.7,94105.9]]},"langsuan3":{"ids":["langsuan","chum","hua","phet","bangkok","ay"],"url":"https://router.project-osrm.org/route/v1/driving/99.08,9.95;99.18,10.49;99.96,12.57;99.95,13.11;100.5,13.75;100.58,14.35?overview=false&steps=false","legs":[[3371.6,71000.7],[11811.9,268353.2],[3041.4,67118.7],[5914,126349.3],[3700.4,77959.1]]},"chan3":{"ids":["chan","chon","chach","ay"],"url":"https://router.project-osrm.org/route/v1/driving/102.1,12.61;100.98,13.36;101.08,13.69;100.58,14.35?overview=false&steps=false","legs":[[7324.8,165525.7],[2387.5,44562.2],[5377.9,120175.5]]},"ray3":{"ids":["ray","chon","chach","ay"],"url":"https://router.project-osrm.org/route/v1/driving/101.28,12.68;100.98,13.36;101.08,13.69;100.58,14.35?overview=false&steps=false","legs":[[4335.9,93456.6],[2387.5,44562.2],[5377.9,120175.5]]},"r3a":{"ids":["ay","nakhon","phit","utt","phrae","phay","chiang","huay","luang","bot","mohan","mengla","jing","pu","yu","kunming"],"url":"https://router.project-osrm.org/route/v1/driving/100.58,14.35;100.14,15.7;100.26,16.82;100.1,17.62;100.14,18.14;99.9,19.17;100.41,20.26;100.42,20.28;101.4,20.95;101.68,21.19;101.68,21.2;101.56,21.48;100.8,22;100.97,22.78;102.54,24.35;102.72,25.04?overview=false&steps=false","legs":[[7326.7,168858.2],[6615.9,134722.2],[5444,108982.8],[4447.9,75064.5],[7619,146546.3],[8913.8,189798.5],[1506.9,23188.9],[7849.1,173209.4],[2687,59160.3],[319.2,5100.8],[2162.2,47473.4],[6120.1,143601.1],[5113.8,122376.5],[13556.4,325118.7],[4020.7,94105.9]]}},"cn":["mengla","kunming","pingxiang","nanning","jing","pu","yu","chong","c0","c1","c2","c3","c4","c5","c6","c7","c8","mohan","youyi"],"fields":["temperature_2m_min","temperature_2m_max","weather_code","precipitation_sum","precipitation_probability_max","wind_speed_10m_max"],"matrix":{"durations":[[22933.8,71255.9,90150.5,66498.5,89541.8,118105.2,75945,47651.6,48438.3,30987],[53840.4,89697.9,99707.4,77045.2,102154.8,128651.9,67344.7,33116,62833.9,0]],"distances":[[561475.6,1750847.8,2235727.5,1647176.4,2217680.3,2927101.8,1861945.1,1172580.1,1190620,766906.8],[1330718.5,2216030.5,2454794.5,1918138.4,2537884.5,3198063.8,1654505.8,809159,1538692,0]]}};
+let db={"asof":"2026-12-16","start":"2026-12-02","series":{"langsuan":[[24.6,30.9,53,3.6,98,16.2],[24,30.2,80,5.4,90,17.2],[23.9,30.5,53,2.7,100,14.1],[25.5,31.3,51,0.2,29,12],[24.5,32.2,53,1.9,76,10.5],[24,31.3,51,0.1,80,10.2],[24.2,32.3,51,0.4,61,10.2],[24.2,32.1,51,0.1,35,10.1],[25.3,31.9,53,2.6,83,11.4],[25.8,31.6,51,0.2,67,13.5],[25.6,31.2,51,1.2,89,16.3],[24.7,31.6,53,3.1,88,16.1],[25.5,29.5,81,8.5,100,13],[24.5,30.9,51,2.1,100,17.8],[26,31.5,53,1.4,97,15],[24.5,30,53,2.6,88,14.8],[25.2,30.4,51,1.3,70,13],[23.9,30.9,51,0.4,43,11.1],[23.7,31.2,51,0.8,25,10.7],[23.4,29.3,80,5.7,100,15.7],[23.5,29.3,80,7.9,79,17.6],[22.3,30.4,51,0.6,38,16.1],[22.3,30.5,51,1,42,17.1],[23.1,29.9,53,8.4,68,19.6],[23.6,29.8,51,3.6,88,20.8],[24.5,29.9,51,1.4,80,15.9],[22.9,30,51,3.8,76,19.4],[24.6,28.2,80,15.4,59,15.7]],"bangkok":[[25.9,34.4,51,1.1,86,9.3],[26.3,35.1,51,0.9,55,10.5],[26.7,34.6,51,0.7,83,10],[26,35,51,1.3,49,6.4],[26.2,34.7,51,0.8,96,6.3],[26.2,33.6,51,0.3,82,6],[26.9,34.2,51,1.3,96,5.2],[26.7,35.8,51,0.5,69,6.3],[24.2,31.7,95,19.3,100,8.5],[26.6,32.9,80,2.5,94,8],[26.5,34.8,51,1,67,8.9],[26.4,33.9,51,0.7,55,6.2],[27.4,34.8,3,0,16,9.2],[25,33.2,80,3.7,67,7.9],[26,33.6,51,0.6,77,6.2],[26.3,34.3,51,1.5,56,5.9],[25.4,34.2,55,2.9,47,8.2],[26,34.1,51,0.9,29,7.3],[26.2,33,53,3.9,61,7.6],[23.8,30.6,3,0,10,7.9],[21.1,31.5,3,0,0,6.5],[22.2,32.9,2,0,2,7.3],[22.8,33.8,3,0,0,9],[24.1,34.3,3,0,4,9.5],[23.4,34.2,1,0,6,6.9],[23,35.1,0,0,2,5],[25,33.6,1,0,4,13.2],[22.5,31.9,0,0,1,8.3]],"korat":[[24.2,33.2,51,0.5,29,11.8],[24.3,32.9,51,0.1,6,17.2],[23.6,32.5,3,0,4,12.7],[23.7,32.9,51,0.1,4,7.6],[23.4,33.5,3,0,33,9],[24,32.8,2,0,16,8.2],[24.8,33.7,1,0,16,12.6],[24.7,34.3,3,0,4,8.3],[25.2,33.5,53,0.9,84,9.7],[24.7,34,53,2.4,48,17.6],[23.5,33.4,51,1,74,12.2],[24.8,33.5,51,0.9,43,7.7],[24.6,33.8,51,0.1,8,13],[24.6,33.3,3,0,49,13],[24.7,32.6,53,1.6,76,11.3],[24.4,32.1,51,0.4,51,9.7],[23.9,32.3,51,0.2,22,8.3],[24.1,32.1,51,1,29,7.9],[21.1,29.5,51,0.4,22,17.6],[18.1,25.7,3,0,0,17.4],[17.6,27.1,0,0,0,10.7],[18.8,29.7,3,0,0,6.8],[19.5,30.8,3,0,0,12.6],[20.9,29.8,2,0,0,18.7],[18.2,29,2,0,2,11.6],[19.1,30.5,2,0,0,7.3],[19.6,30.7,1,0,2,25.1],[17.4,27.5,0,0,0,18.2]],"nongkhai":[[23.5,31.6,51,0.2,59,8.5],[23.3,32,3,0,37,13.2],[23.1,31.9,51,0.3,23,5.4],[23.3,31.9,51,0.2,35,7.4],[23.1,32.5,3,0,2,8.7],[22.2,32.1,3,0,0,9],[21.7,32.8,3,0,0,10],[21.7,32.8,3,0,0,8.8],[21.7,32.6,2,0,24,12.5],[23.1,32,53,3.3,90,16.6],[22.1,30.3,53,1.3,82,15.3],[21.9,31.9,1,0,2,6.7],[21.9,32.4,0,0,0,11.1],[22.7,31.7,3,0,3,14.5],[23,31.6,51,0.1,43,13.8],[22.4,29.9,53,2.1,31,12.7],[21.6,30.2,1,0,4,11.2],[22.3,30.4,2,0,20,7.6],[17.6,26.2,3,0,14,21.6],[16.4,23.4,3,0,0,15.7],[15.3,24.7,3,0,0,7.5],[16.7,27.3,3,0,0,3.7],[18,28.3,3,0,0,11.3],[18.1,27.8,0,0,0,17.7],[15.2,25.6,0,0,0,9.8],[16.5,27.1,0,0,0,7.8],[16,26.6,0,0,0,24],[14.5,24.2,0,0,0,13]],"vientiane":[[23.1,31.2,51,0.2,23,9.4],[23.5,31.6,51,0.1,24,10.3],[23.4,31.6,3,0,26,7.6],[23.3,31.3,3,0,2,6.7],[23.2,32.2,3,0,2,9.7],[22.1,31.7,3,0,0,8.4],[21.8,32.4,3,0,0,10.4],[21.4,32.5,3,0,0,9.5],[21.9,32.4,51,0.4,29,10.6],[23.3,31.7,51,1.1,63,15.1],[22.5,29.8,53,0.8,59,13.5],[22.4,31.9,0,0,4,8.4],[22.5,32.3,0,0,0,10.5],[23,31.2,2,0,0,15],[23.4,31.3,51,0.2,22,14.2],[22.6,29.7,51,0.5,37,9.4],[21.9,29.8,1,0,6,10.2],[22.3,30.3,2,0,6,7.1],[17.5,26.1,51,0.9,16,20.2],[16.5,23.4,3,0,1,14],[15.7,24.8,3,0,0,6.3],[18,27.1,3,0,0,4.8],[18.6,28.1,3,0,0,11.6],[18.5,27.8,0,0,0,16.1],[15.8,25.4,0,0,0,9.3],[17.7,27,0,0,0,7],[16,26.6,0,0,0,22],[14.6,23.7,0,0,0,6.9]],"luangprabang":[[19.1,28.4,51,0.1,2,2.7],[18.8,28.5,45,0,0,8.7],[20,29.5,45,0,0,4],[18.7,30.6,45,0,0,3.9],[18,30.9,45,0,0,8.5],[18.2,30.1,45,0,0,3.9],[17.3,29.7,45,0,0,4.6],[17.3,29.9,45,0,0,3.4],[16.6,29.5,45,0,0,3.2],[18.1,28.9,51,0.2,14,3.5],[18.7,30.3,45,0,0,7.8],[18.9,30.5,45,0,0,8.4],[18.3,31,0,0,9,5.3],[20.4,29.5,51,1.1,36,11.2],[19.9,29,80,4.1,100,12.2],[19.9,28,81,6.6,59,7.8],[19.6,28.5,51,0.5,45,8.8],[19.5,28.4,51,0.4,2,3.1],[19.1,24.1,51,0.7,25,8.5],[17.2,21.1,3,0,20,10.3],[15,26.2,1,0,0,2.7],[15.3,26.8,45,0,0,2.7],[15.9,26.5,45,0,0,3],[16.6,25,45,0,0,8],[15.9,25.4,0,0,0,0.9],[15.8,27.7,45,0,0,2.9],[16.7,25.4,45,0,0,9.4],[14,23.3,0,0,0,5.2]],"savannakhet":[[23.1,32.3,3,0,10,17.3],[23.2,31.3,53,1.5,67,21],[22.9,31.4,51,0.5,10,19.4],[22.3,32.1,3,0,0,9.9],[23.4,32.9,3,0,0,7.7],[23.9,32.8,3,0,0,5.4],[24.3,33.5,2,0,0,5.4],[24.4,34.1,3,0,1,5.4],[24.7,32.4,53,1.3,84,13.5],[24.6,32.4,53,1.1,78,15.8],[23.8,31.5,51,0.4,88,13.7],[23.6,32.8,51,0.1,37,6.6],[23.3,32.9,3,0,0,17.6],[24,32.6,1,0,12,17.5],[23.8,32.6,2,0,0,17],[23.1,31.1,2,0,2,16.5],[21.7,31.1,3,0,2,13.8],[22.8,31.7,2,0,9,19.6],[15.8,24.6,2,0,10,25.4],[15.8,23.8,1,0,2,25.4],[16.2,27.1,2,0,0,14.4],[17.9,29.3,3,0,0,8.6],[20.4,31.1,3,0,0,20.5],[17.7,25.7,3,0,0,24.9],[16.9,27.7,3,0,0,14.3],[16.7,28.7,0,0,0,10.2],[16.1,26.2,0,0,0,33],[15.4,25.6,0,0,0,18.9]],"nakhonphanom":[[22.4,32.8,1,0,12,15],[22.6,32.6,51,0.8,63,14.1],[21.8,31.9,51,0.3,24,11.7],[22.3,32.5,3,0,2,10.1],[22.8,32.9,3,0,0,11.1],[23,32.6,2,0,0,9],[22.6,33.2,1,0,0,7.2],[23,33.9,3,0,0,7.1],[23.4,33.7,80,2.5,32,20.2],[24.5,32.5,51,1.4,86,11.8],[22.4,32,81,4.3,100,8.6],[23.2,33.4,1,0,8,8.4],[22.1,33.6,3,0,0,15.6],[22.9,33.1,51,0.1,12,14.7],[23.5,32.6,3,0,22,16.2],[22,31.7,2,0,20,17.3],[20.8,31.4,0,0,3,8.3],[21.7,31.8,3,0,10,14.5],[16.9,24.6,3,0,6,16.5],[16.2,25.2,2,0,0,15.8],[15.4,27.4,2,0,0,5.8],[17.2,29.5,3,0,0,6],[18.7,31.2,3,0,0,14.3],[16.6,27.5,0,0,0,12],[15.4,28.2,0,0,0,8.2],[15.7,29.1,45,0,0,5.6],[15.2,26.1,0,0,0,14.5],[13.9,26.3,0,0,2,14.5]],"thakhek":[[22.3,33,2,0,12,16.6],[22.3,32.6,51,0.5,63,14.2],[21.8,32.2,51,0.5,24,12],[22,32.3,3,0,2,8.3],[23.1,32.8,3,0,0,10.8],[22.3,32.6,3,0,0,10.4],[22.9,33.2,1,0,0,9.4],[22.2,33.8,3,0,0,8.1],[23,33.7,80,2.9,32,14.5],[24.1,32.5,51,0.6,86,11.9],[22.5,32,80,4.3,100,9.9],[22.4,33.2,0,0,8,8.8],[22.2,33.6,3,0,0,15.9],[23,33.2,51,0.1,12,15.5],[23.7,32.6,3,0,22,16],[21.9,31.6,51,0.1,20,17.2],[20.9,31.4,0,0,3,10],[21.6,31.7,3,0,10,17.5],[16.9,24.1,3,0,6,18.5],[15.9,24.7,2,0,0,16.5],[15.1,27.6,2,0,0,6.7],[16.7,29.6,3,0,0,5.8],[19,31.4,3,0,0,16.1],[16.6,27.3,1,0,0,15.1],[15.1,28.4,0,0,0,11.8],[15.4,29,0,0,0,7],[15.4,25.9,0,0,0,17.3],[14.1,26.1,0,0,2,14.8]],"naphao":[[18.4,25.8,51,1.3,96,13],[17.9,22.9,53,2.9,100,18.9],[17.5,24.2,45,0,27,16.6],[17.1,27.7,51,0.2,22,9],[18.1,28.7,3,0,0,13.4],[17.8,29.3,3,0,4,12.1],[17.8,29.5,1,0,2,12.8],[18.6,30.1,45,0,31,10],[19.1,24.7,53,2.6,100,12.6],[18.6,23.5,51,0.5,82,14.9],[17.7,24.3,53,1.3,100,13.4],[18.6,27.6,53,3.1,100,9.1],[18.9,25.7,51,0.7,84,14.1],[19,24.4,51,3.1,99,15.1],[18.1,22.5,51,2.1,94,14.3],[16.3,20.6,51,0.2,48,14.1],[16.3,22.4,45,0,8,12.6],[12.5,26.1,80,7.4,100,21.4],[9.3,12.4,51,0.1,100,23.9],[9.4,12.9,45,0,10,23.2],[9.8,19.1,3,0,2,16.5],[12.5,24.5,51,1,26,11.2],[15.7,20.7,53,5.4,61,17.7],[11,16.5,53,6.8,49,22.8],[10.7,18.2,3,0,33,18.2],[11.6,23.6,51,2.2,37,17.8],[9,16.7,61,14.6,40,24.9],[9,14.4,3,0,35,21.3]],"hanoi":[[21.2,27.8,51,1.1,55,9.9],[22.2,27.7,53,2.1,76,10],[21.1,28,3,0,12,13.8],[22,29.5,51,0.1,2,19.3],[22.4,30.6,3,0,0,17.4],[23.5,30.2,3,0,0,17.3],[21.9,30.1,3,0,0,13.7],[22.9,29.7,51,0.8,85,15.2],[17.9,24.1,53,2.6,94,17.8],[17.5,19.6,53,2.9,78,11.2],[16.9,23.6,51,0.7,88,11.7],[20,26.4,51,0.3,22,9.2],[18.3,22.7,80,3.6,82,16.2],[16.6,18.4,53,3.9,82,9.7],[14.3,17.8,53,3.8,99,15.5],[13.4,17.1,51,0.9,58,10.7],[15.9,20.8,51,0.8,9,10.1],[13.7,19.3,51,2,29,21.7],[11.4,16.5,3,0,7,17.5],[9.7,16.9,3,0,0,11.5],[10,20,3,0,0,6.2],[14.3,20.8,3,0,15,6.1],[16.6,21.6,53,3.6,45,13.6],[12.2,19.2,3,0,4,13.7],[11.2,19.8,0,0,6,8.9],[13.7,19.9,51,0.4,14,11.3],[12.2,19.3,51,0.2,16,15.4],[9.8,17.8,0,0,18,7.4]],"ray":[[25.2,34,51,0.3,31,16.6],[26,33.4,55,1.6,63,17.3],[26.2,32.5,53,1.3,69,14.3],[25,33.3,3,0,22,12.7],[25.3,32.7,51,0.1,45,12.4],[26.2,31.8,51,0.3,35,11.6],[27.3,32.5,55,2,98,8.9],[26.5,33.4,51,0.8,76,11.9],[24.2,30.3,95,7.1,100,11.8],[25.9,31,80,3.6,100,9.7],[25.9,33.1,53,1.4,64,11.6],[25.8,32.1,53,2.5,96,6.7],[25.9,34.3,51,1,75,13.5],[25,33,81,6.4,93,10.4],[25.6,33.4,51,1,86,12.1],[25.4,32.8,3,0,59,9],[25.3,32.2,3,0,41,11.2],[25.4,32.1,51,1.3,51,7.1],[25.6,32.2,51,1.2,55,10.7],[23.3,30.2,2,0,16,15],[21.9,30.5,2,0,0,15.7],[22.3,32,3,0,2,11.5],[23,32.6,3,0,0,14.8],[24.4,32.3,3,0,0,18.1],[22.6,32.4,3,0,2,17.2],[23.5,32.6,3,0,4,13.5],[24.5,32.9,0,0,1,18.9],[21.9,31.2,0,0,0,23]],"chan":[[25.2,33.1,3,0,8,15.8],[25.6,33.2,51,0.7,33,15.5],[25.1,32.9,3,0,0,14.6],[24,33.8,3,0,10,9.9],[23.5,33.9,3,0,2,10.7],[23.7,33,51,0.4,24,9.3],[24.9,33.1,80,2.8,87,6.1],[25.8,33.1,95,3.7,93,9.1],[24.7,31.1,55,7.1,98,10.4],[25.2,32.5,95,6.4,98,13],[24.2,33.7,51,0.5,37,10.1],[24.4,34.1,53,1.2,66,8.8],[24.4,33.7,55,1.9,41,12.3],[24,33.4,81,7.1,73,11.4],[24.2,33.5,51,0.8,20,13],[23.9,33.2,3,0,20,11.1],[23.8,33,51,0.1,35,7.7],[24.5,33.4,51,0.1,33,6.9],[24.5,32.1,53,2.7,39,17],[22.1,28.4,3,0,4,25.4],[21.4,29.1,3,0,0,19.9],[22.9,31.1,3,0,0,14.9],[23.6,31.5,3,0,2,16.9],[24.3,31.2,3,0,2,22.9],[22,30.2,1,0,0,20.4],[23.2,31.4,3,0,4,14.7],[23.9,31.8,0,0,1,19.1],[20.8,29.3,1,0,0,26.9]],"kab":[[25.7,34.5,51,0.4,65,14.9],[24.8,34.5,51,0.3,16,17.5],[25.5,33.3,51,0.6,20,13.6],[23.8,34.5,3,0,14,12.7],[24.4,34.6,3,0,0,7.2],[23.9,33.8,51,0.3,37,6.7],[24.4,34.5,51,0.2,24,5.1],[25.3,34.9,3,0,20,7.1],[24.3,32.4,95,10.1,100,9],[25.3,33.9,80,2.5,78,12.6],[25.3,34.4,51,0.5,45,15.8],[25.2,33.9,51,0.2,16,11.3],[24.6,34.2,51,0.4,33,13.9],[25.3,33.8,51,0.8,45,18.3],[25.9,33.7,3,0,20,16.3],[24.7,33.8,51,0.2,31,9.9],[25,33.8,3,0,6,11.2],[25.3,33.9,51,0.9,24,10.7],[24.5,32.3,51,0.8,25,15],[20.9,28.8,0,0,2,23.2],[20.5,30.4,2,0,0,16.8],[20.6,32.5,3,0,0,8.5],[21.1,33.3,3,0,0,13.8],[23.8,32.1,3,0,0,18.9],[21.3,31.9,3,0,2,16],[22.4,32.8,2,0,2,12.5],[22.2,33,1,0,2,24.1],[20,30.3,1,0,0,29.8]],"pak":[[23.7,32.3,51,0.3,63,11.3],[23.8,32.3,51,0.2,8,16.5],[23.1,31.7,3,0,4,13.4],[22.7,32.6,51,0.2,12,6],[22.2,32.8,3,0,2,7.6],[22.8,32.5,51,0.1,14,6.1],[23.3,33.4,51,0.2,20,8.4],[23.6,34,3,0,8,7.1],[24.5,33.7,53,1.2,76,12.3],[24.1,33.4,53,1.5,55,10.9],[24,33.3,51,0.7,67,13.7],[23.7,32.8,51,0.6,53,9.8],[23.9,33.5,51,0.3,25,15.1],[24.5,33.7,51,0.4,41,14.2],[24.5,32.8,51,1,80,12.1],[23.5,32,51,1,48,10.6],[23.3,32.5,3,0,27,9.9],[23.9,32.1,51,0.9,27,8],[21.2,29.6,51,0.5,31,17.5],[17.9,25.7,2,0,0,16.6],[17.3,26.9,0,0,0,10.4],[18,29.4,3,0,0,8.4],[18.6,30.5,3,0,0,13],[20.6,29.4,2,0,0,20.2],[17.8,28.4,2,0,1,11.8],[18.7,29.8,2,0,2,8.5],[19.2,30.4,1,0,2,26.9],[16.8,27,0,0,0,15.7]],"chum":[[23.9,30.8,53,1.9,97,17.7],[23.8,30.3,53,2.7,97,19.7],[23.4,30.4,53,2.5,100,15.8],[23.5,31.6,3,0,16,13.6],[23.2,32.3,51,1,92,10.3],[23.9,31.6,51,0.1,29,9.4],[23.2,32.7,45,0,71,10.4],[23.7,32.4,51,0.1,22,10.3],[24.6,32,51,1.3,80,11.9],[25.1,31.7,1,0,61,14.9],[25,31.9,51,0.8,59,16.5],[24.4,31.8,51,1,98,15.9],[24.5,30,55,3.2,100,16.7],[24.4,30.8,55,2.8,100,18],[25.1,32.2,3,0,33,14.1],[23.8,30.3,51,0.9,71,13],[23.7,30.7,51,0.2,59,12.1],[23.7,31.2,51,0.1,27,11.3],[23.3,31.7,51,0.7,35,10.6],[24,29.5,51,3.5,100,20.6],[23.9,29.4,51,0.6,33,21.8],[23.2,30.2,3,0,12,17],[22.4,30.8,3,0,24,18.6],[23.7,29.8,51,3,43,24.1],[25,29.9,51,0.6,47,24.6],[23.7,30,51,0.6,55,20.1],[22.6,30.6,51,1.8,30,22],[24.8,28.7,53,3,35,29.9]],"hua":[[25.8,32.1,51,0.2,76,21.2],[26.1,32.1,51,0.1,86,22.6],[26.3,30.7,53,1.4,98,19.9],[24.8,32.7,3,0,6,11.8],[24.3,33,3,0,4,10.6],[23.5,32.4,45,0,8,11.1],[24.2,33,3,0,73,10.4],[25.4,33,3,0,63,10],[25.3,31.8,95,3.2,92,12.3],[25.1,32.2,51,0.7,98,11.1],[25.3,32.5,51,0.6,67,12.1],[25.3,33.4,95,0.8,22,16.2],[26,33.8,3,0,25,14.2],[26.3,32.9,51,0.7,84,13.9],[25.9,33,51,0.2,43,11.8],[26.2,32.5,3,0,35,12],[25.4,31.8,3,0,47,11.7],[25,32.2,51,0.3,49,12.6],[25.6,31.5,80,4.9,63,13.5],[24.4,29.1,51,0.8,20,24.4],[22.7,29.9,3,0,0,19],[23,30.9,3,0,0,15.9],[23.5,31.5,3,0,0,15.9],[23.7,30.9,3,0,0,21.7],[23.3,30.6,3,0,2,18.5],[23.3,31.2,1,0,2,14.5],[23.8,30.7,1,0,6,23.7],[24.5,29.8,1,0,2,22.6]],"phet":[[25.2,33,51,0.3,10,13.8],[25.4,32.7,51,0.4,20,16.3],[25.3,32.4,53,1.7,53,12.5],[24.5,33.6,3,0,0,11],[23.1,33.9,51,0.9,10,8.3],[23.8,33.4,51,0.3,2,9.3],[23.6,34.4,51,0.4,2,9.2],[24.7,34.3,51,0.3,26,9.8],[25.3,33.4,80,4.5,100,8.2],[24.8,33.1,53,2.6,90,10],[24.4,33.8,51,0.4,51,10.2],[24.2,34.7,51,0.1,12,11.8],[25.4,34.9,51,0.1,20,14.9],[24.6,34.1,51,1.4,69,13.2],[24.7,34.3,51,0.3,29,10.7],[25.4,33.7,51,0.3,18,10.6],[24.7,33.6,51,0.1,25,10.8],[24.3,33.6,51,0.3,31,8.3],[24.9,32.4,55,3.8,57,9.5],[23.1,30.2,51,0.7,51,12.7],[21.4,30.4,2,0,0,13.9],[21.5,31.9,2,0,0,10.3],[22.1,32.7,3,0,0,11.1],[22.3,32.5,3,0,0,13],[22,31.9,1,0,1,13],[22.1,32.3,1,0,2,10.7],[22.5,32,1,0,2,17.9],[21.8,30.7,1,0,2,14.7]],"sar":[[25.7,33.7,51,0.5,85,12],[25.6,34.8,51,0.1,14,20],[25.8,33.9,51,0.2,80,15.2],[24.9,34.4,51,0.9,37,8.5],[24.7,34.3,53,2,47,7.6],[24.6,33.6,51,0.3,16,4.6],[25,34.4,51,0.4,25,6.9],[24.8,35,51,0.2,43,10.2],[24.3,32.9,53,2,82,16.4],[25,34.3,80,5.2,82,11.6],[23.5,33.8,95,6.5,80,10.7],[25.3,33.8,51,0.4,59,8.8],[25.2,35.1,51,0.5,41,8],[24.6,33.9,55,2.6,55,11.3],[24.6,34.8,51,0.2,63,6.5],[25.2,33.8,51,0.3,65,12.4],[24.4,34.3,3,0,22,7],[24.8,33.5,51,0.3,14,9.9],[23.8,32.8,51,0.6,45,17.5],[21.8,30.5,1,0,8,18.6],[21,31,0,0,0,14.2],[21.1,32.8,3,0,0,12.3],[22.2,33.3,3,0,0,14.3],[24,33.1,3,0,0,23.9],[23,32.4,0,0,1,20.2],[22.1,32.7,0,0,2,11.5],[23.6,33.1,0,0,0,23.7],[20.8,31.5,0,0,0,28.6]],"khon":[[23.5,32.7,2,0,1,10.5],[23.8,32.7,53,0.7,16,15.6],[22.8,32.9,55,1.3,8,10.9],[23.4,32.8,3,0,6,7.9],[23.8,33.6,3,0,4,7.2],[23.4,33,2,0,0,6.7],[22.8,33.4,1,0,0,8],[23.2,33.9,3,0,0,8.2],[24.1,33,55,3.4,90,16.5],[23.2,32.7,55,6.8,80,13.7],[23.5,32.1,80,4,76,14.3],[23.3,33.5,1,0,2,7.2],[22.6,33.6,3,0,2,10.6],[23.5,32.9,2,0,10,12.1],[23.9,32.2,51,0.1,41,9.5],[23.2,31.2,51,0.3,10,12.6],[22.1,31.1,1,0,8,10.1],[23.1,31.1,61,2.5,27,15.8],[18.3,26.5,51,0.6,27,18.9],[16.8,24.4,2,0,2,13.2],[16.2,26.4,1,0,0,10.2],[17.1,29.1,3,0,0,6],[18.6,29.9,3,0,0,10.2],[19,28.3,0,0,0,14.1],[16.4,27.6,0,0,0,10.1],[16.5,29.1,0,0,0,7.3],[18,28.8,2,0,0,23.4],[14.7,25.9,0,0,0,12]],"udon":[[23.4,31.9,51,0.4,65,10.5],[23.3,31.5,51,0.4,53,15.5],[22.8,31.8,3,0,22,5.9],[22.7,32,51,0.3,25,6.7],[22.6,32.9,3,0,2,7],[22.3,32.3,3,0,0,6.5],[20.9,32.7,2,0,0,5.6],[20.8,32.9,3,0,0,6.5],[21.6,33,51,0.1,55,19.2],[22.7,31.4,53,2.4,96,16.2],[22.6,30.3,55,2.2,84,12.4],[21.8,32.3,1,0,2,6.2],[21.6,33,1,0,0,9.1],[22.7,32.2,51,0.2,4,13],[23.3,31.9,51,0.1,30,14.1],[22.8,30.6,3,0,12,12.2],[21.7,30.4,1,0,12,10],[22.1,31.2,3,0,8,5],[18.1,26.3,51,0.1,28,20.1],[16.6,22.8,3,0,0,13.3],[15.2,25.3,3,0,0,7.7],[16,28,3,0,0,3.7],[17,28.9,3,0,0,11.4],[18,27.7,1,0,0,13.2],[15.4,26.4,0,0,0,8.7],[16,28,0,0,0,6.2],[15.4,27.3,0,0,0,17.9],[13.6,24.7,0,0,0,8.6]],"vang":[[20.2,30.3,51,0.7,41,6.5],[20.2,30.5,3,0,46,9.6],[20.8,31.2,51,0.1,21,6.8],[20.8,30.6,51,0.1,84,6.7],[19.5,30.5,3,0,0,7.9],[19.4,30.3,3,0,0,6.7],[18.1,30.8,2,0,0,7.5],[17.2,30.9,2,0,0,5.5],[17.2,31.8,1,0,0,7],[20.4,30.1,80,4,64,8.3],[20.7,29.1,51,0.7,55,6.3],[18.5,30.3,0,0,10,7.2],[18.6,31.2,0,0,0,7],[20.8,29.7,2,0,10,6.2],[20.3,30.1,81,7.1,82,10.1],[19.9,28.3,51,0.9,71,8.3],[19.8,28.2,53,0.5,53,9],[19.5,28.6,51,1,35,7.5],[19.2,25.8,80,3.5,61,9.6],[16.7,22.5,3,0,22,5.8],[14.7,24.3,45,0,0,4.4],[13.9,26,45,0,0,4.9],[15.6,27,3,0,0,4.2],[16.9,26.7,1,0,0,6.7],[16.1,24.9,1,0,0,6.8],[15.1,26.5,45,0,3,5.4],[16.6,26.8,45,0,4,5.7],[14.6,23.8,1,0,4,6.2]],"oud":[[17.8,26.2,45,0,10,5.2],[16.6,26.3,3,0,0,10.2],[17.1,27,3,0,10,5.2],[16.7,27.3,3,0,0,9.5],[16.7,27.1,3,0,0,13.8],[16.3,26.5,3,0,0,10],[14.8,26.6,3,0,0,7.8],[14.7,26.8,3,0,0,6.8],[14.5,27,1,0,0,6.8],[15.3,27.5,53,0.8,44,12.3],[17,27.5,1,0,8,14.9],[16.1,27.5,45,0,10,14.8],[15.4,28.2,0,0,0,11.7],[17.3,26.5,53,2.8,98,14.3],[17,26.8,80,3.9,85,11.8],[16.7,26.4,51,1,96,12.5],[17.1,25.8,53,2.2,76,12.5],[16.5,25.6,51,0.2,29,10.8],[15.1,22.5,3,0,31,10.9],[12.3,17.1,51,0.3,10,8.7],[11.7,23.2,1,0,2,9.2],[12.9,24.7,3,0,0,9.6],[14.3,25.4,3,0,0,3.6],[13.1,22.5,45,0,0,12.1],[12.7,24.6,45,0,0,5.3],[14.3,26.1,2,0,0,7.2],[12.6,22,45,0,0,10.1],[10.6,22.1,0,0,2,6.8]],"bot":[[14.8,24.7,45,0,2,7.1],[13.4,25.1,3,0,0,7.8],[14.8,24.9,51,0.9,33,7.4],[15.6,25.5,3,0,2,10.9],[15.8,25.2,3,0,0,13.5],[14.7,24.6,3,0,0,8.5],[13.9,25.3,1,0,0,5.8],[14.2,25.5,2,0,0,7.3],[14.7,25.2,0,0,0,9.2],[15.2,24.8,51,0.1,16,12.7],[15.2,25.6,45,0,16,13.8],[16,25.8,0,0,0,14.3],[16,25.6,0,0,0,11.9],[15.7,24.1,51,1.4,100,13.8],[14.2,24.3,53,1.6,83,13.1],[15.6,24.3,53,1.2,43,11],[15.7,23.2,53,1.9,82,15.4],[15.5,23.9,51,0.2,24,8.9],[12.6,20.1,51,0.3,32,10.1],[10.9,15.8,53,3.6,39,8.8],[10.2,20.9,3,0,6,9.7],[11.8,23,45,0,2,8.1],[13.9,23.2,2,0,6,8.4],[12.1,19.9,3,0,2,5.8],[11.6,22.7,1,0,0,6.9],[12.2,24.5,45,0,0,5.5],[10.8,19.7,3,0,2,9.8],[9.1,21.4,3,0,2,5.4]],"roi":[[23.4,33,51,0.1,7,13.4],[23.4,32.4,51,0.9,45,20.5],[23.2,32.4,51,0.2,18,16.9],[22.6,33.1,3,0,0,10],[23.5,33.5,3,0,0,11.5],[23.8,33.5,2,0,0,5.7],[23.5,34.1,3,0,0,8],[23.5,34.4,3,0,14,6.9],[25,33.5,80,4.2,96,10.9],[22.7,32.5,95,42.1,96,15],[23.8,32.1,81,4.4,65,12.9],[23.7,33.3,51,0.4,22,6.5],[23.5,34,3,0,0,13.1],[23.7,32.7,51,0.3,47,12],[23.8,32.9,51,0.3,39,13.2],[23.1,31.6,2,0,4,15.3],[22.1,31.5,1,0,4,12],[23.5,32,51,0.1,25,9.8],[17.2,26.9,51,0.7,14,25.7],[16.3,25.5,1,0,0,22.5],[16.3,27.5,1,0,0,13.7],[17.9,29.5,3,0,0,7.4],[19.6,30.9,3,0,0,14.7],[18.5,28.5,2,0,0,18.3],[17.4,28.2,2,0,0,14.3],[16.8,29.3,0,0,0,12.1],[17,28.4,0,0,0,29.7],[15.6,26.5,0,0,0,16.2]],"muk":[[23.1,32.3,3,0,10,17.3],[23.2,31.3,53,1.5,67,21],[22.9,31.4,51,0.5,10,19.4],[22.3,32.1,3,0,0,9.9],[23.4,32.9,3,0,0,7.7],[23.9,32.8,3,0,0,5.4],[24.3,33.5,2,0,0,5.4],[24.4,34.1,3,0,1,5.4],[24.7,32.4,53,1.3,84,13.5],[24.6,32.4,53,1.1,78,15.8],[23.8,31.5,51,0.4,88,13.7],[23.6,32.8,51,0.1,37,6.6],[23.3,32.9,3,0,0,17.6],[24,32.6,1,0,12,17.5],[23.8,32.6,2,0,0,17],[23.1,31.1,2,0,2,16.5],[21.7,31.1,3,0,2,13.8],[22.8,31.7,2,0,9,19.6],[15.8,24.6,2,0,10,25.4],[15.8,23.8,1,0,2,25.4],[16.2,27.1,2,0,0,14.4],[17.9,29.3,3,0,0,8.6],[20.4,31.1,3,0,0,20.5],[17.7,25.7,3,0,0,24.9],[16.9,27.7,3,0,0,14.3],[16.7,28.7,0,0,0,10.2],[16.1,26.2,0,0,0,33],[15.4,25.6,0,0,0,18.9]],"seno":[[22.7,32.4,3,0,6,20],[22.9,31.4,51,0.3,47,23.4],[23,31.2,51,0.3,25,21.4],[22.2,32.1,3,0,4,12.4],[22,32.8,3,0,0,9.6],[23.3,32.8,3,0,0,8.3],[22.9,33.4,2,0,0,7.7],[23.2,33.6,3,0,0,6.7],[24.4,32.2,53,2.1,92,12.8],[24.2,31.8,53,2.4,78,18],[23.5,31.4,51,0.8,94,15.1],[22.7,32.7,51,0.1,12,11.2],[22.6,32.6,51,0.2,0,18.6],[23.6,32.2,51,0.1,8,19.6],[23.6,32,3,0,4,18.9],[22.3,31,2,0,6,19.2],[21.3,30.8,51,0.1,8,14.6],[22,31.4,51,0.1,14,23.5],[15.2,23.5,2,0,4,32.3],[15.2,23,2,0,2,27.8],[15.6,27.5,2,0,0,16.6],[17.7,29.4,3,0,0,9.7],[20.4,30.9,3,0,0,23.9],[17,24.7,3,0,0,27.6],[16.3,27.7,3,0,0,17.7],[16,28.9,0,0,0,11.9],[15.3,25.3,1,0,0,35.2],[14.7,25.1,0,0,0,22.1]],"xe":[[22.6,32.4,3,0,6,20.5],[22.8,29.6,51,0.2,12,23.5],[23.5,30.8,51,0.3,16,19.6],[22.4,32.6,51,0.5,29,11.5],[22.6,33.6,45,0,0,12.8],[22.5,34.6,3,0,0,14.2],[23.3,35,45,0,14,11.5],[24,35.3,3,0,6,7.7],[25.2,33.2,95,4.3,100,12.2],[25,31.6,53,1.3,84,16.1],[24.4,32.3,51,0.9,63,15.5],[23.2,33.5,51,0.3,39,13.9],[23,32.2,51,0.8,51,18.2],[23.8,31.6,80,2.3,79,16.3],[23.6,32.1,51,0.4,37,18.6],[22.7,31.2,3,0,8,19.8],[22.4,31.2,3,0,2,16.4],[22.7,33.4,51,0.2,37,19.4],[16.6,23.2,3,0,4,24.1],[16.4,22,3,0,8,26.8],[17.1,27,3,0,0,20.7],[19.3,31.6,3,0,2,15],[22.2,28.5,3,0,2,21.6],[17.7,23.4,3,0,0,22],[17.7,25.5,3,0,0,21.6],[18,31,1,0,0,18],[16.6,24.6,3,0,2,30],[15.9,22.5,3,0,2,26.2]],"bao":[[22.4,29.2,45,0,2,23],[22.2,27.1,51,1.9,14,22],[22.8,28.4,51,1.2,4,19.6],[22.1,30.4,51,0.1,41,13.3],[21.9,32.6,45,0,0,12.6],[22.7,32.7,3,0,0,10.7],[22.9,33.2,3,0,2,11.2],[24,33.3,3,0,16,15.6],[23.9,31.2,80,2,96,13.1],[24.2,29.6,53,1,55,17.1],[23.4,29.5,51,0.3,51,18.9],[22,31.1,51,1,51,13],[22.9,29.8,51,0.1,36,20],[23.1,29.6,55,1.4,69,21.5],[22.9,30.2,45,0,24,21.1],[22.3,28.4,3,0,0,17.7],[22.1,27.4,3,0,0,18.8],[22.8,30.5,55,1.9,51,16.7],[16.8,22.8,3,0,4,22.7],[16.3,20.9,3,0,4,22.5],[17.7,23,3,0,0,20.3],[19.4,27.9,3,0,0,15.6],[21.7,28.2,45,0,10,17.2],[17.9,22.6,51,1.2,2,22.1],[17.9,23.4,3,0,6,18.5],[18.5,27.8,1,0,4,16.4],[16.5,23,51,1.8,2,18.5],[16,21.4,3,0,2,21.7]],"dong":[[23.2,29.1,51,0.3,71,19.4],[23.6,27.6,53,5.7,100,14.1],[24.1,28.4,55,8.8,100,16.9],[22.8,28.9,51,0.9,45,12.7],[23,30.6,51,0.2,14,16.4],[23.5,31.4,45,0,0,17.1],[22.7,31.7,53,1.4,2,16.3],[23.6,31.6,3,0,61,14.1],[25.2,30.4,95,8.5,98,14.6],[24.5,28.8,80,11,99,16.3],[24.4,29.7,55,2.6,99,16.7],[24.2,30,51,0.6,57,14.2],[24.6,28.6,55,5.1,100,16.9],[24.3,28.3,51,2.3,100,19.1],[24.5,29.5,51,0.4,92,19.9],[22.9,27.1,53,2.6,85,17.8],[22.5,26.5,51,0.5,33,13.6],[23.3,28.2,51,1.3,97,23.4],[17.5,23.4,80,23.1,98,28.1],[14.8,20.1,55,16.2,90,20.7],[16.7,23.1,53,1.6,23,15.2],[19.6,26.2,51,0.4,30,11.8],[22.2,26.1,53,7,84,18.2],[19.6,22.8,80,24.8,82,25.5],[17.5,22,53,7.4,73,15.2],[17.8,26,51,0.8,73,12.4],[19.2,22.9,80,19.4,78,30.3],[14.8,20.9,55,6,64,21.4]],"hoi":[[23.1,28.1,51,2,100,16.4],[23.4,27.4,53,5.1,92,17.7],[23.5,28,53,4.6,90,14.2],[23.6,27.6,51,0.2,45,10.9],[22.6,29.2,45,0,8,16.2],[22.1,29.3,3,0,24,15.5],[23.2,30.1,51,0.2,43,16.8],[23.5,28.7,51,0.1,7,11],[24.7,27.9,55,8,100,13.1],[23.5,27.4,80,7.3,86,14.4],[22.6,26.9,55,2,90,13],[23.4,28.3,51,0.4,90,13.9],[23.7,27.7,53,4.6,100,15.7],[24.2,26.8,80,9.1,100,13.4],[23.9,27.4,55,8.5,100,15.4],[21.7,26.1,53,2.7,50,20.9],[21.6,27,3,0,0,15.6],[21,26.4,81,6.6,100,28.9],[13.9,20.8,80,10.9,100,31.7],[13.1,18.7,53,6.7,74,26],[15.9,22.4,3,0,8,15.5],[19.5,24.7,51,0.8,12,9.7],[21.6,25.1,80,8,71,20.4],[18.2,22.5,80,21.2,61,30.2],[17.5,23.1,3,0,47,17.9],[19,24.4,51,1.6,51,11.2],[16.4,22.2,80,24.8,51,32.8],[13.8,19.7,53,5.4,51,25.5]],"vinh":[[21.8,26.7,53,1.6,78,13.7],[22.6,27.1,51,1,96,16.6],[22.4,26.9,51,0.2,21,10.7],[22.3,29.1,45,0,0,11.5],[22.4,29.1,45,0,0,11.7],[22.2,28.8,45,0,0,11],[21.9,28.6,45,0,0,8.8],[22.6,29.1,51,0.4,16,11.9],[23,26.6,81,17,99,19.4],[21,23.8,81,40.2,100,19],[20.2,26.2,53,3.2,97,13.9],[21.8,28,51,0.1,13,11.4],[23.3,27.3,53,3.5,98,19.7],[22.8,25.9,61,8.9,100,18.6],[19.5,23.1,81,20.1,100,18.7],[18.9,21.9,53,1.1,96,15.9],[19.7,24.7,3,0,41,9.3],[14.7,25.6,80,5.1,100,28.1],[13.5,17.1,51,0.2,74,17],[14,17.5,3,0,25,14.6],[13.3,21.9,3,0,13,10.4],[15.1,24,51,0.4,47,8.5],[20.3,22,53,7.2,80,24.1],[14.3,21.5,53,3.8,42,25.1],[14.1,22,3,0,30,8.3],[14.2,23.7,51,0.4,37,20.5],[14.5,21.9,80,20,37,22.4],[12.4,18.3,3,0,27,16.1]],"hat":[[21,27.7,53,3.2,100,14.9],[22.1,27.7,53,1.2,82,16.4],[22.1,27.2,51,2,83,13.9],[21.5,29.6,45,0,2,16.7],[22.8,29.9,45,0,0,14.5],[20.7,29.4,45,0,0,15.9],[22,28.7,45,0,0,15],[23.1,28.7,45,0,22,16.2],[23.7,27.4,53,5.7,94,16.1],[21.5,25.8,81,39.3,98,20.8],[20.6,26.4,53,1.7,91,19.2],[21.8,28.4,51,0.1,0,13.2],[23.9,27.7,80,6.9,97,19.5],[22.8,27.6,53,5,94,13.2],[20.4,26.1,80,6.1,98,20.6],[19.6,22.5,51,0.6,91,21.7],[19.5,25.3,3,0,17,13],[15,26.5,81,13.6,100,26.8],[13.4,17.8,51,0.3,100,22.9],[13.2,18,51,3.3,93,21.7],[13.8,21.9,3,0,3,13.9],[16.2,24.2,3,0,32,14.1],[20.2,23.8,55,11.2,80,21.8],[15.2,21.7,80,13.4,76,19.7],[14.7,22.6,3,0,50,15.5],[13.7,23.8,51,2.2,53,17.8],[14.4,22.1,80,18.8,50,24.5],[13.6,19.4,51,0.4,51,18.7]],"thanh":[[21.7,29,53,1.8,68,11],[22.1,27.9,53,2.1,97,16.9],[21.1,29.4,45,0,29,12.8],[22,30.7,51,0.2,4,15.9],[22.7,31.9,45,0,0,15.1],[23.6,31.6,45,0,0,12.8],[22.8,30.8,45,0,0,11.9],[23.6,31.5,51,0.1,35,13.3],[20.5,25,80,12.9,97,15.9],[19.7,23.1,51,0.4,88,15],[18,26.4,81,8.1,94,11.9],[20.3,29.8,51,0.1,2,12.6],[22.5,26.2,51,1.8,96,20.3],[19.1,23,53,5.3,93,15.7],[17.4,21,51,1.7,73,15.7],[15.9,20.4,51,0.2,36,13.5],[17.5,25.5,51,0.4,4,11.6],[13.2,25.5,53,3.2,71,22.7],[13.2,15.7,3,0,31,19.6],[9.9,18.2,3,0,0,16.2],[9.7,22.3,3,0,0,10.6],[14.7,26.1,3,0,9,9.8],[17.6,22.2,51,1.2,25,13.4],[12.5,21.1,3,0,4,17.7],[11.6,21.1,3,0,2,9.2],[12.4,24.9,51,0.8,12,16.4],[13.3,20.8,51,1,18,19.2],[11.2,19.5,3,0,16,9.8]],"ninh":[[22,28.8,53,1.6,90,12.3],[22.4,28.5,51,1.2,100,15.2],[21.8,28.4,51,0.3,29,13.7],[22.2,30.7,3,0,2,15.6],[23,31.7,3,0,0,14.6],[24,32,3,0,0,12.9],[22.8,31.5,45,0,0,14.1],[23.9,32.1,51,0.6,33,16.8],[19.9,24.9,53,1.9,82,17.6],[18.8,21.8,81,10.3,98,13.5],[17.3,24.9,82,28.4,98,12.8],[20.4,30,51,0.1,0,12.7],[21.7,27,51,0.3,35,17.5],[18.9,21.6,53,2.2,92,16.5],[15.1,19.6,53,1.5,67,15.8],[14.4,18.5,53,1.4,45,14],[16.9,22.5,51,0.4,8,9.4],[12.2,21.7,53,2.4,80,23.7],[12.2,15.9,61,1.8,31,22.2],[11.9,17.5,3,0,0,18.4],[10.3,21.7,3,0,0,10.5],[16.1,24.1,3,0,9,9.6],[17.4,22.5,3,0,35,18.5],[12.8,20.5,3,0,4,19.8],[11.3,22.5,2,0,4,9.6],[13.6,23.8,51,0.4,10,15.9],[13,20.4,51,0.8,16,22.3],[10.9,19.5,1,0,17,11.2]],"lang":[[20.2,27.4,51,2.1,90,13.8],[20.1,28.7,45,0,51,11],[18.6,27.5,51,1,92,13.6],[19.7,27.5,51,0.4,16,18.7],[21.4,29.1,51,0.2,0,20.8],[21.8,29.3,3,0,2,16.4],[19.8,29.3,51,0.2,2,14.4],[15.7,29.6,51,0.1,22,19.4],[12.6,17.2,51,1.6,43,19.6],[12.8,16.2,53,2.8,57,19],[13.2,19.5,51,1.2,95,11.5],[16,26.2,51,0.4,33,13.6],[12.5,16.4,51,0.5,69,17.7],[10.8,13.5,53,4,82,16.3],[9.7,11.6,80,7.5,96,18.9],[9.4,13.6,53,3.5,82,15.8],[12.1,17.5,51,1.7,37,9.4],[9.6,15.5,81,8.1,86,27.2],[6.2,13.5,3,0,2,25.2],[6.2,15.5,3,0,0,19.6],[5.5,19.6,3,0,0,11.9],[14.7,18.8,51,1.8,41,11.5],[13.2,17.5,51,0.6,31,20.3],[9.4,17.4,2,0,4,21.6],[7.6,19.7,0,0,3,7.3],[9.6,17.8,3,0,16,22.6],[8.4,15.1,3,0,16,24.8],[6,17.6,0,0,17,9.8]],"sakh":[[23,32.3,2,0,0,15.2],[22.7,32,51,0.2,71,18.9],[22.4,32.1,3,0,4,12.7],[22.5,32.4,3,0,1,11.7],[22.4,33.5,3,0,2,9.9],[23.8,32.6,3,0,0,6.8],[23.9,33.4,2,0,0,12.9],[24,34.1,2,0,0,3.5],[23.6,32.9,53,1.9,82,19],[23.3,31.8,80,4.1,100,17.6],[22.8,31.3,80,3.9,100,11.2],[23,33.1,45,0,0,5.7],[21.9,33.3,3,0,0,16],[23,32.7,2,0,2,18.2],[23.6,32.8,3,0,4,18.3],[22.7,31.1,2,0,0,15.6],[20.9,30.3,1,0,0,13.8],[22.2,31.1,51,0.2,16,16.4],[16.8,24.9,3,0,14,20.4],[16,25.3,2,0,0,18.8],[15.2,25.9,2,0,0,11.7],[17.4,28.5,3,0,0,6],[19.1,30.1,3,0,0,15.3],[17.1,27.5,0,0,0,19],[15.1,26.8,0,0,0,12.7],[16,27.9,0,0,0,6],[15.4,27.2,1,0,2,19.3],[14,25.3,0,0,0,16.5]],"mah":[[21.3,32.8,2,0,2,14.8],[21.1,32.3,51,0.6,51,16.2],[21.2,31.7,51,0.7,80,12.5],[20.5,32.6,3,0,2,10.7],[20.8,33,3,0,0,11.7],[21.3,33.1,3,0,2,11.4],[21.4,33.6,1,0,0,10.9],[21.3,34.3,3,0,0,10.1],[22.3,33.6,53,1.5,90,12.3],[23,31.8,51,0.9,98,15.5],[22.2,32,55,2.4,94,8.6],[21.6,33.9,45,0,4,9.5],[20.8,33.9,45,0,2,15.9],[21.9,33.1,51,0.5,67,14.6],[22.7,32.1,3,0,49,13.5],[20.8,31.1,2,0,27,15.7],[19.3,31.7,2,0,10,10.5],[20,32.2,3,0,39,14],[15.7,24.1,2,0,4,11.9],[14.8,24.5,2,0,0,10.4],[14,27.9,2,0,0,12.9],[15.5,30.2,3,0,0,7.8],[18,31.5,3,0,0,9.2],[15.4,26,2,0,0,10.3],[13.5,27.9,2,0,0,11.9],[14,30.2,1,0,0,14.8],[14.6,23.9,1,0,0,14.5],[13.2,26,0,0,0,10.2]],"dan":[[22.8,29.7,45,0,2,23],[22.7,27.5,51,1.9,14,22],[23.3,28.8,51,1.2,4,19.6],[22.6,30.9,51,0.1,41,13.3],[22.4,33.1,45,0,0,12.6],[23.2,33.2,3,0,0,10.7],[23.4,33.6,3,0,2,11.2],[24.4,33.8,3,0,16,15.6],[24.4,31.7,80,2,96,13.1],[24.6,30,53,1,55,17.1],[23.9,30,51,0.3,51,18.9],[22.5,31.5,51,1,51,13],[23.3,30.2,51,0.1,36,20],[23.6,30.1,55,1.4,69,21.5],[23.3,30.6,45,0,24,21.1],[22.8,28.8,3,0,0,17.7],[22.5,27.9,3,0,0,18.8],[23.2,31,55,1.9,51,16.7],[17.3,23.2,3,0,4,22.7],[16.8,21.3,3,0,4,22.5],[18.2,23.5,3,0,0,20.3],[19.9,28.3,3,0,0,15.6],[22.1,28.7,45,0,10,17.2],[18.4,23,51,1.2,2,22.1],[18.4,23.8,3,0,6,18.5],[18.9,28.3,1,0,4,16.4],[16.9,23.4,51,1.8,2,18.5],[16.5,21.9,3,0,2,21.7]],"khue":[[21.2,29.6,51,1.5,100,13],[21.1,27.7,51,0.7,100,13.5],[21.1,27.4,51,2.9,87,11],[20.1,31.3,45,0,2,11.3],[19.9,34.4,45,0,0,9.4],[20.3,34.3,51,0.3,14,14],[19.3,34.1,51,0.3,2,9.8],[18.6,33.7,51,0.1,25,12.4],[22.9,28.8,80,4.7,100,8.4],[20.8,25.9,53,3.1,75,14.4],[20,26.7,51,0.8,92,12.1],[20.6,30.9,51,0.2,35,11.8],[22,29.8,53,3.1,99,10.4],[21.9,28,80,15.8,100,10.5],[20,25.1,80,12.1,96,13.2],[18.9,22.2,51,0.7,50,13.1],[19.4,25.3,3,0,6,8],[15.1,28.5,81,14.2,99,20.8],[12.8,16.6,3,0,97,18.6],[13.1,16.7,51,0.3,14,17.1],[13.3,22.7,3,0,0,8.2],[15.7,27.3,51,0.4,15,6.9],[19.1,23.3,53,7.6,58,14.3],[15,20,53,7,44,18.6],[14.1,22.2,3,0,34,7.9],[13.4,27.1,51,0.6,35,10.6],[12.7,20.3,80,14.4,39,17.8],[12.6,19.2,3,0,38,14.5]],"nakhon":[[24.2,31.8,51,0.2,49,9.7],[24.5,32.5,51,0.6,29,10.7],[24.3,33.1,51,0.1,24,8.4],[24.3,33.1,51,0.2,13,6.2],[24.7,33.5,3,0,2,7],[24.9,32.5,2,0,2,6.2],[23.6,32.9,3,0,2,6.7],[23.1,32.9,3,0,0,8],[23.9,33.3,1,0,3,9.5],[25,33.7,53,1.4,87,12],[25.1,33.4,55,1.6,84,9.4],[25.9,33.3,51,0.7,31,4.9],[26.1,33.5,51,0.1,25,6.9],[25.7,34,51,0.6,25,9.7],[24.6,32.4,80,2.5,73,8.6],[25.7,32.7,51,0.1,39,7.8],[24.9,32.7,81,4,24,12.7],[24.1,32.3,53,1.4,20,12.3],[24,31.2,51,0.6,25,15.5],[21.4,27.9,3,0,0,14.4],[20.1,28.6,0,0,0,9.8],[20.1,29.4,2,0,0,6.6],[20.5,30.2,3,0,0,6.3],[20.8,30.6,1,0,0,12.1],[20.4,29.5,0,0,0,6.6],[20.2,29.9,45,0,0,7.6],[20.2,30.5,0,0,0,17.3],[20.2,28.8,0,0,0,11.4]],"phit":[[23.7,32,51,0.4,43,9.9],[23.9,32.3,51,0.3,31,11],[23.3,32.2,51,0.2,6,8.2],[24.1,32.8,3,0,2,6.3],[23.3,33,3,0,0,7],[22.1,31.9,2,0,0,7.2],[20.9,32,3,0,0,8.5],[19.7,32,3,0,0,8],[20.7,32.6,1,0,1,9.1],[24,33.4,51,0.1,18,8.7],[23.5,33.2,53,1.2,35,7.4],[24.3,33.1,53,1,10,13.4],[24.4,33,1,0,20,6.6],[23.5,33.5,81,9.9,82,14],[23,32.5,80,4.2,82,11.2],[24.2,31.7,3,0,18,6],[24.2,31.6,51,0.1,8,6.6],[23.1,31.3,53,1,8,15.3],[22,30.9,3,0,20,11],[21.4,27.4,3,0,0,9],[19.4,27.3,1,0,0,6],[19.2,28.7,3,0,0,3.6],[19.2,30,3,0,0,7],[18.9,30.1,0,0,0,6.9],[18.3,28.5,0,0,0,5.2],[18,29.1,0,0,0,4],[18.5,30.7,0,0,0,6.9],[17.5,27.8,0,0,0,7]],"utt":[[23.5,32,51,0.2,10,9.6],[23.6,32.4,3,0,2,12.5],[23.7,32.5,51,0.1,2,9.6],[23.1,32.9,3,0,2,4.6],[22.3,32.6,3,0,0,6.9],[20.8,32.4,3,0,0,6.2],[20.6,32.3,3,0,0,6.1],[19.4,32.3,3,0,0,5],[19.3,32.9,1,0,0,5.4],[22.2,32.9,1,0,8,4],[22.8,33.4,1,0,0,5.7],[23.8,33.6,51,0.2,22,6.9],[23.2,34,53,0.8,17,5.4],[22.7,32.4,95,9.2,96,7.4],[22.8,32.9,80,2.2,91,8.9],[23.6,32.1,2,0,16,5.8],[22.9,31.4,53,2.1,47,8.5],[22.9,31.5,51,0.3,1,4.9],[22.5,31.9,51,0.6,22,10.6],[20.3,27.8,3,0,6,10.5],[18.2,27.5,3,0,0,7.3],[18.8,29,2,0,0,4.5],[18.8,30.4,3,0,0,3.6],[18.2,30.1,0,0,0,5.8],[18.4,29.7,0,0,0,3.2],[17.8,29.6,1,0,0,3.6],[19.1,30,0,0,0,12],[18.1,28.7,0,0,0,6.5]],"phrae":[[21.9,31.4,51,0.1,2,11.3],[21.8,31.2,3,0,0,12.9],[21.7,31.8,3,0,2,8.6],[21.3,32.5,3,0,0,6.2],[21,32.8,3,0,0,9.5],[21.1,31.5,3,0,0,6.5],[19.4,31.8,3,0,0,7.1],[18.3,31.7,2,0,0,5.2],[17.6,32.3,1,0,0,4.8],[18.3,32.4,0,0,4,6.3],[21.7,33.2,1,0,0,8.8],[21.9,33,51,0.1,0,9],[21.2,33,0,0,33,5.7],[22,32,51,1.7,96,9.8],[21.7,32.2,53,1.9,69,9.4],[22.1,32.1,51,0.2,2,8.8],[22.1,31.5,51,1,45,15.6],[21.7,32,51,0.1,0,8.3],[20.3,30.7,51,1.5,26,8.3],[18.8,28,2,0,6,10.2],[17.4,27.4,2,0,0,6.1],[17.7,29.5,0,0,0,7.4],[17.5,30.4,3,0,0,5.9],[17.4,30.6,0,0,0,7.1],[17.7,29.8,0,0,0,3.3],[17.5,30.3,0,0,0,4.5],[17.7,30.1,0,0,0,9.6],[16.4,29.2,0,0,0,6.7]],"phay":[[20.1,27.6,3,0,0,11.4],[19.1,27.3,3,0,0,12.7],[20,27.8,3,0,0,7.6],[20,28.7,3,0,0,9.6],[20,30.7,45,0,0,4.2],[20.1,28.8,45,0,0,9],[19.3,28.3,45,0,0,7.6],[19.1,28.6,45,0,0,4.7],[18.5,28.3,45,0,0,8.9],[18.2,30.1,45,0,0,8],[20.1,31.3,45,0,0,7.7],[20.4,31.5,45,0,0,8],[19.9,30.4,53,1.4,47,8.7],[20.4,29.8,51,0.8,80,16.1],[21,30.1,51,0.9,73,8.1],[21.3,30.4,51,0.4,6,8.3],[21.1,30.3,51,0.4,6,14],[19.7,27.8,51,0.4,0,10.2],[19.1,28.3,51,0.1,20,15.5],[18.7,25,51,0.8,42,12.5],[17.4,25.8,45,0,1,9.8],[17.9,27.3,45,0,0,8.2],[18.2,27.1,45,0,0,3.4],[18.4,26.8,1,0,0,1.9],[18.1,26.9,45,0,0,7.1],[17.8,28,45,0,0,6.2],[18.4,27.2,45,0,0,9],[17.3,25.8,0,0,0,3.8]],"chiang":[[17.9,28.1,3,0,0,5],[16.2,27.8,3,0,0,8.6],[17.4,28.5,3,0,0,4.9],[17.6,28.9,45,0,0,5.7],[18,28.8,45,0,0,8.8],[17.4,28,45,0,0,6.2],[15.8,28.2,2,0,0,5.1],[15.9,28.4,3,0,0,4.7],[15.1,28.5,45,0,0,5.2],[14.9,28.5,0,0,0,8.4],[16.9,29,0,0,0,9.2],[17.3,29,0,0,0,9.3],[16.6,29.1,0,0,0,8],[19.2,29.1,80,4.6,76,10.8],[18.9,28.7,51,0.4,90,9.6],[18.3,28.5,51,0.7,65,10.1],[18.9,28.5,53,2.2,13,14.3],[17.1,27.5,45,0,2,5.3],[14.4,26.9,51,0.6,23,6.2],[18.2,21.9,51,0.9,31,9.5],[16.8,24.8,3,0,2,6.3],[14.7,26.4,3,0,0,7.3],[14.8,27.3,45,0,0,3.8],[15.5,26.5,2,0,0,6.1],[14.8,27.1,1,0,0,5.1],[15.6,27.6,0,0,0,5.1],[16,26.5,2,0,0,10.9],[16.8,25.4,1,0,0,5]],"huay":[[17.5,27.7,3,0,0,5],[15.8,27.4,3,0,0,8.6],[17,28.1,3,0,0,4.9],[17.2,28.5,45,0,0,5.7],[17.6,28.4,45,0,0,8.8],[17,27.6,45,0,0,6.2],[15.4,27.8,2,0,0,5.1],[15.5,28,3,0,0,4.7],[14.7,28.1,45,0,0,5.2],[14.5,28.1,0,0,0,8.4],[16.5,28.6,0,0,0,9.2],[16.9,28.6,0,0,0,9.3],[16.2,28.7,0,0,0,8],[18.8,28.7,80,4.6,76,10.8],[18.5,28.3,51,0.4,90,9.6],[17.9,28.1,51,0.7,65,10.1],[18.5,28.1,53,2.2,13,14.3],[16.7,27.1,45,0,2,5.3],[14,26.5,51,0.6,23,6.2],[17.8,21.5,51,0.9,31,9.5],[16.4,24.4,3,0,2,6.3],[14.3,26,3,0,0,7.3],[14.4,26.9,45,0,0,3.8],[15.1,26.1,2,0,0,6.1],[14.4,26.7,1,0,0,5.1],[15.2,27.2,0,0,0,5.1],[15.6,26.1,2,0,0,10.9],[16.4,25,1,0,0,5]],"luang":[[16.2,26.4,45,0,0,5.3],[13.7,27,45,0,0,6.1],[15.7,26.6,3,0,0,3.1],[16.4,28.3,51,0.1,6,9.1],[15,28.2,45,0,0,13.6],[14.5,27.6,45,0,0,8.9],[13.5,27.4,45,0,0,7.3],[14.5,27.3,45,0,0,5.9],[14.6,27,45,0,0,4.3],[14.1,27.6,51,0.2,0,6.2],[14.8,28.5,45,0,2,13],[15.6,28.7,1,0,0,13.9],[15.2,28.5,0,0,0,8.9],[16.3,27.8,53,2,80,11.1],[16,27.7,80,2,82,11.2],[15.7,27.8,51,0.3,20,10.2],[15.5,26.6,53,1.5,33,12.3],[15.2,26.3,51,0.1,6,5.5],[13.3,23.3,51,0.7,37,7.2],[14.3,18.5,51,4.1,39,7.1],[12.4,24,3,0,6,3.5],[13.1,25.7,45,0,0,4.8],[13.7,25.4,45,0,0,3.1],[13.2,23.5,3,0,0,3.1],[12.2,24.8,1,0,0,6.1],[13.8,26.6,45,0,0,4.6],[13.1,22.6,3,0,0,5.6],[11.6,22.8,1,0,0,2.5]],"ay":[[25.5,32.9,53,0.9,65,15.3],[25.5,34.3,51,0.1,6,18.1],[26.1,32.9,51,0.6,67,15.6],[25.4,34.2,51,0.5,24,9.2],[25.7,33.7,51,0.6,61,8.6],[25.3,33.3,51,0.4,14,9.1],[25.4,33.7,51,0.3,27,5.4],[25.7,34.3,3,0,6,7.7],[24.7,32.5,53,2.4,98,13.4],[25.6,32.5,55,2.5,75,15.1],[23.4,34,81,4.1,48,12.5],[25.7,33.6,51,0.3,35,5],[26.1,34.5,51,0.3,10,6.2],[24.8,33.4,55,2.1,55,12.7],[25.2,33.6,51,1,49,5.5],[25.7,33.8,51,1.2,27,7.6],[25.1,33.5,51,0.3,20,9.6],[25.3,32.8,51,0.3,8,12.1],[24.7,32.5,51,0.6,29,15.7],[22.2,30.1,2,0,16,17.4],[21.1,30.8,0,0,0,11.9],[21,32.1,2,0,0,9.3],[22.3,33.1,3,0,0,13.5],[24.2,33.2,3,0,2,20.7],[22.6,31.9,1,0,0,18.4],[22.2,33.1,0,0,0,8.5],[23.6,33.1,0,0,0,21.3],[20.9,31.6,0,0,0,24.1]],"chach":[[25.3,34.3,51,0.5,47,14.9],[25,34.5,51,0.1,5,19.3],[25.9,33.4,51,0.4,53,15.7],[24.7,33.5,51,0.1,18,7.1],[25.4,33.8,51,0.1,16,9.6],[25.5,32.7,53,1.7,47,8.9],[26.1,33.4,53,1.1,63,6.8],[25.9,34.1,51,0.3,12,8.2],[24.3,31.5,95,24.7,100,9.6],[25.6,32.1,53,1.6,90,8.8],[25.5,33.7,53,1.1,51,10.5],[25.7,33.2,51,0.1,31,8.6],[25.6,34.1,51,0.1,14,12.1],[24.4,33.3,80,2.1,71,10.8],[26.5,33.2,53,0.8,63,11.4],[24.8,33.4,51,0.2,25,7.2],[25.3,33,3,0,20,8.7],[25.5,32.5,51,0.3,31,8.8],[25.1,31.8,51,1.5,33,16.1],[22.4,29,0,0,4,16.2],[21,29.2,3,0,0,14.2],[21.1,30.4,3,0,0,8.8],[21.3,31.5,3,0,0,9.4],[23.7,31.2,2,0,0,17.7],[22,30.7,3,0,2,18.1],[22.3,31.4,2,0,0,12.7],[22.4,31.5,1,0,2,16.7],[20.7,29.9,0,0,0,18.8]],"chon":[[25.6,34.8,51,0.5,53,17],[25.6,34.9,53,0.7,22,20.2],[26,33.8,51,0.6,53,18.5],[25.3,34.8,51,0.7,41,7.9],[26.4,34.6,51,0.7,43,8.6],[26,32.9,53,1.6,97,11.9],[26.4,33.1,55,3.3,100,8.8],[25.7,35.1,51,1.3,81,7.5],[24.2,32,95,16.7,99,9.1],[25.4,33.1,80,3.7,100,9],[25.6,34.1,51,0.7,71,11.5],[25.5,34.1,51,0.7,86,11.4],[25.5,34.9,51,0.4,63,14.7],[25,34.1,53,1.2,63,12.8],[26.6,33.9,51,0.6,69,13.4],[24.8,34.1,51,1,53,11],[25.5,33.8,53,0.9,69,10.4],[25.6,33.2,51,0.2,35,8.4],[25.6,32.6,51,0.3,49,15.3],[22.9,30.3,1,0,6,19.9],[21.1,30.2,3,0,0,14.3],[21,32,3,0,0,11.7],[22.1,33.1,3,0,0,13],[23.7,32.5,3,0,0,19.9],[21.6,32,3,0,2,15],[22.5,32.9,1,0,0,11.6],[22.9,32.6,0,0,0,22.6],[20.8,31.2,0,0,0,21.3]],"mengla":[[14.8,25.7,51,0.1,6,6.8],[12,26.1,45,0,0,5.9],[14.2,26.1,3,0,2,7.3],[14.4,26.2,45,0,0,9],[14.2,26.7,45,0,0,11.5],[13,25.5,45,0,0,6.7],[12.7,25.8,45,0,0,7.3],[13.1,26,3,0,0,5.3],[12.7,26,0,0,0,4],[12.7,26.7,1,0,2,7.6],[14.3,27.3,45,0,2,11],[13.3,27.2,45,0,0,10.5],[13.4,27.6,1,0,2,8.9],[15.7,26.6,51,1.8,88,14.6],[15.2,25.6,80,2.3,83,9.9],[14.7,26.1,45,0,6,6.5],[14.4,25.6,53,1.1,76,11.1],[13.7,25,45,0,2,5.9],[12.1,21.6,51,0.6,49,13.5],[12.2,17.6,53,4.8,55,10.4],[11.4,22.7,3,0,4,6.4],[12.3,23.7,45,0,0,5.8],[12.4,25.8,2,0,0,5.5],[12.7,21.9,3,0,0,7.1],[11.5,23.9,45,0,0,5.1],[12.9,25.8,45,0,0,5],[13,22,3,0,0,12.2],[11.8,23.4,3,0,0,5.3]],"kunming":[[3.9,18.8,45,0,0,8.4],[3.8,18.4,0,0,0,10.4],[4.5,19.1,45,0,0,15.8],[7.5,19,1,0,0,17.1],[7.9,19.4,45,0,0,21.5],[8.2,20.4,3,0,0,19.6],[6.6,19.6,0,0,0,17.2],[7.1,19,0,0,0,16],[7,18.5,51,0.4,2,18.8],[5.9,18.8,1,0,8,17.9],[9.7,16.7,55,3.7,99,21.1],[7.3,18.5,1,0,0,21.7],[8.1,19,1,0,0,21.5],[9.7,18.7,51,0.3,35,25.3],[5.5,17.7,0,0,2,17.2],[7.1,18.6,1,0,16,21.8],[7.5,17.8,53,1.2,33,22],[3.8,13.2,53,2.3,30,9.7],[1.5,16,3,0,4,15.9],[5.5,14.4,3,0,6,12.7],[5.6,17.9,45,0,0,15.1],[6.1,20.1,45,0,4,8.8],[7.7,17.6,3,0,15,8.9],[6.4,17.9,51,0.6,2,9.3],[6.8,22.4,45,0,1,14.9],[7.1,24.3,3,0,2,13.9],[4.6,18.4,3,0,2,13],[6.7,20.8,3,0,4,14.6]],"pingxiang":[[20.5,27.4,53,3,76,12.5],[19.7,27.8,45,0,65,8.1],[19.1,27.7,53,1.4,78,13.6],[19.7,27.9,51,0.1,33,18.9],[21.2,29.5,51,0.1,14,20.4],[21.8,29.6,3,0,4,17.3],[19.2,29.5,51,0.4,4,15.1],[15.5,25.5,51,0.8,69,18.8],[12.6,17.1,51,1.5,45,16.6],[12.7,15.6,53,2.5,59,13.7],[13,17.6,55,3.8,96,11],[15.6,20.5,51,0.9,35,13.3],[12,15.6,51,2.2,96,15.4],[10.7,12.5,80,5.5,90,13.6],[10,11.1,61,8.8,100,14.8],[9.2,13.3,53,3.4,80,11.7],[12,16.9,51,1.1,44,8.7],[9.9,15.3,53,4.5,97,19.8],[5.7,13.7,3,0,1,21.3],[5.8,14.8,2,0,0,15.1],[5.9,20.4,3,0,0,6.8],[14,17.5,51,2.4,27,9.7],[13.4,16.9,51,1.8,35,14.1],[9.1,17.2,3,0,12,14.6],[7.6,19,0,0,6,6.9],[9.4,16.5,51,0.3,15,14.1],[7.1,14.6,51,0.3,18,21.3],[5.4,16.8,0,0,23,6.8]],"nanning":[[20.2,27.3,51,1.1,75,15.7],[21.1,27.6,51,0.1,4,7.6],[20.4,27.2,51,0.9,22,15.6],[21.7,28.6,3,0,4,16.5],[20.6,30.3,3,0,0,20.3],[21.2,30,3,0,2,15.7],[21.2,29.3,45,0,0,13.2],[13,23.1,45,0,16,13.8],[12.6,17.9,3,0,35,11.6],[11.9,16,53,1.9,84,9.4],[13.5,16.3,82,34.7,100,11.4],[14.3,17.1,51,2.1,73,7.8],[10.8,14.8,51,0.4,26,11.8],[10.5,12.6,53,5.5,100,9.3],[9.1,11.2,81,15.6,100,13],[9.4,13.9,51,2.2,76,8.4],[12.3,17.6,51,1.5,49,10.1],[9.7,14.4,81,11.5,98,15.3],[4.5,14,3,0,2,14.2],[4.6,14.3,1,0,0,10.7],[7,17.9,3,0,0,8.9],[13.1,16.3,53,3.9,54,8.7],[12.5,16.2,51,2.1,59,10],[8.8,17.1,2,0,16,8.1],[7.3,17.6,1,0,11,7.5],[10.9,16.8,51,0.6,22,11.3],[7.5,15,3,0,16,13],[5.1,16.4,0,0,22,6.7]],"jing":[[13.5,24.6,3,0,5,4.1],[11.7,25.1,45,0,0,5],[12.9,25.4,3,0,0,5.7],[14.5,25.4,51,0.3,6,8.6],[14,26.1,45,0,2,10.7],[13.7,24.7,3,0,0,7.4],[12.7,25.1,45,0,0,8.1],[12.3,25.4,45,0,0,6.3],[12.6,25.3,45,0,0,4.9],[14.1,25.7,0,0,6,7.8],[14.8,26.1,51,0.1,12,8.5],[13.9,25.7,0,0,0,7.5],[14,25.7,0,0,4,6.3],[14.9,25.5,51,1.1,86,8.2],[14.2,25.4,51,0.2,37,4.4],[12.6,24.9,45,0,0,5.2],[14.6,25.8,2,0,88,7.7],[12.7,25.6,3,0,0,6.8],[11.8,23,51,0.6,27,9.5],[13.7,18.4,51,0.9,59,4.5],[12.5,21.8,45,0,2,7.9],[14,23.4,45,0,0,7.2],[13.7,25.5,2,0,0,2.2],[14.6,24.1,3,0,2,3.2],[13.1,24.3,45,0,0,5.2],[14.1,25.8,1,0,0,6.4],[15.6,22.7,3,0,0,7.1],[16.2,23.4,3,0,2,5.6]],"pu":[[9.7,21,3,0,0,5.7],[7.1,21.8,2,0,0,5.2],[8.8,22.2,3,0,0,9.6],[12.3,21.8,3,0,0,13.9],[12.1,22.5,0,0,0,15.5],[11.1,21.3,3,0,0,10.5],[9.8,21.9,45,0,0,12.8],[10.9,22.4,2,0,0,13],[9.6,22.7,0,0,0,14],[10.9,21.9,51,0.3,12,16.3],[14.1,22.8,1,0,4,14.1],[12.4,22.7,0,0,0,13.3],[12.7,22.9,0,0,0,16.4],[13.4,22.5,0,0,4,15.9],[9.7,22,1,0,4,14.1],[10.7,22.2,0,0,0,13.7],[12.2,22.2,51,0.1,20,20.1],[11.6,20.5,1,0,0,11.5],[9.9,18.8,51,1.2,49,15.1],[9.8,16.2,3,0,14,11.7],[9.8,19.3,51,0.3,8,14.2],[11.2,21.3,45,0,0,11],[11.2,22.1,45,0,6,10.6],[12.1,19.1,51,0.6,0,11.1],[11,22.1,45,0,0,11.9],[10.3,24,45,0,2,11.9],[13.4,17.3,3,0,4,12.9],[12.4,19.8,3,0,2,12.9]],"yu":[[6,19.8,45,0,0,9.8],[4.4,20,45,0,0,9.3],[6,20.1,0,0,0,17.1],[7.2,20.2,45,0,0,18.1],[7.4,20.5,0,0,0,20.4],[7.3,21,3,0,0,18.8],[6.4,20.5,45,0,0,17.3],[5.7,20.6,45,0,0,18.3],[5.6,20.6,45,0,0,19.4],[6.5,20.4,51,0.2,98,18.6],[10.8,19.2,53,2.8,100,23.8],[8,21,1,0,0,21.8],[7.6,20.7,0,0,0,23.6],[8.2,20.5,1,0,4,24.7],[5.3,19.4,45,0,0,17.7],[5.9,19.6,45,0,0,21.5],[5.8,19,51,0.5,65,22.9],[6.6,19.5,51,0.2,10,14.5],[5.3,18.1,45,0,2,13.6],[7.6,16.2,3,0,6,16.5],[7.6,16.9,45,0,2,16.3],[7.7,20.9,45,0,0,12.5],[8.2,20,45,0,6,7.8],[7.9,18.1,3,0,0,11],[7.6,22,45,0,2,15],[6.9,24.5,45,0,0,15],[7.8,16.8,3,0,0,10.8],[9,20.6,3,0,2,14.6]],"chong":[[19.5,28.1,51,1.3,85,10.6],[20.6,28.3,45,0,25,9.6],[19.5,27.5,51,0.7,39,9.9],[19.7,28.7,51,0.4,14,19.4],[20.6,30.2,51,0.1,20,22.9],[20.5,30.6,51,0.2,6,17.2],[19.6,29.2,45,0,8,11.7],[15.2,22.4,51,0.6,24,19.7],[12.8,17.1,51,0.6,38,14.4],[12.9,16.7,51,0.9,61,12.7],[13.7,19,53,1.4,100,13.6],[15.5,18.7,51,1.1,55,15.5],[12.1,15.7,51,1.7,98,13.4],[11.1,13.3,51,1.3,100,14.4],[10.1,11.6,80,6.6,100,16],[9.6,14.6,55,3.3,94,8.8],[12.4,17.1,51,2.3,39,10.6],[10.5,15.1,81,9.1,97,16.8],[5.4,14.5,3,0,0,15],[5.2,14.9,2,0,0,13.1],[6.1,18.6,3,0,0,7.9],[13.4,17.8,51,1.5,29,11.6],[13.6,17.1,53,3.9,42,14],[8.8,17.8,3,0,13,12.1],[7.2,18.2,0,0,6,9],[9.3,18.1,3,0,14,12.1],[7,15.4,3,0,13,18.2],[5.4,16.6,0,0,23,7.4]],"c0":[[17.9,26.2,45,0,0,6.6],[19.8,28.4,3,0,0,5.8],[21.6,27.9,51,0.5,59,13.9],[22.1,28.3,51,1.1,51,14.7],[23.1,29.8,51,0.1,4,17.3],[23.4,29,80,5.5,100,12.8],[22.8,28.4,95,18.8,100,13.5],[15.1,24.2,95,27.3,100,20.2],[13.5,18.9,51,0.4,56,15.7],[12.4,18,81,18.5,100,17],[13.7,21.7,80,1.8,49,10],[17.5,23.5,95,23.6,100,14.6],[14,18.8,3,0,6,14.8],[12.5,18.5,3,0,8,12.4],[11.9,14.7,81,11.1,100,14.1],[11.2,14.7,51,1.1,84,12.4],[13.9,19.6,53,1.1,78,16.4],[8.3,15.6,82,47.3,95,22.7],[5.9,12.6,3,0,42,20.6],[4.9,14.2,0,0,0,15.7],[7.2,17.3,53,2.7,6,8],[12.7,18,53,5.1,27,10.2],[11.8,16.1,51,3,33,17.2],[9.3,16.7,2,0,16,17.6],[7.6,16.2,3,0,4,12.9],[13.1,17.9,3,0,8,14.9],[7.4,16.6,3,0,6,19.4],[5.7,15.8,0,0,2,15]],"c1":[[14.1,23.3,51,0.2,24,14.6],[14.5,20.1,3,0,2,15.4],[13.4,24.6,3,0,2,16.1],[17.5,27.6,53,1.4,73,19.9],[19,28.5,51,0.2,37,14.7],[12.4,21.8,53,1.3,31,25.6],[7.7,12.4,55,6.1,100,19.4],[6.3,9.3,51,1.5,84,16.2],[5.7,7.7,53,1.3,76,16.5],[4.6,9.2,51,0.7,73,12.5],[7.6,13.5,80,6.9,100,21.7],[8.6,13,81,39.8,100,24.2],[4.2,8.6,51,2.2,100,22.5],[3,4.2,51,1.9,100,14.8],[1.7,5.7,85,4.3,100,13.7],[2.3,8.1,51,0.1,20,11.5],[4,8.8,61,7.1,96,16.7],[1.9,7.2,81,31.2,100,26.2],[-2.5,5.5,55,4.5,99,20],[-4.1,5.1,3,0,0,13.9],[-1.7,10.6,3,0,0,12.1],[4.3,14.7,3,0,4,18.9],[4.3,10.3,51,5.1,18,21.1],[-0.6,5.5,51,0.3,14,21.3],[-1.7,7.6,3,0,10,10.8],[0.5,9.8,3,0,6,21.2],[-3.7,5.7,1,0,5,20.9],[-4.6,8.3,1,0,6,9.7]],"c2":[[-1.3,8.8,3,0,2,9.9],[-0.2,7.6,0,0,0,12.3],[-1.8,8,3,0,0,11.6],[3,4.5,51,0.5,41,16.1],[-0.9,4.1,85,8.2,100,12],[-3.1,0.9,73,1.2,100,11.2],[-5.3,0.6,3,0,0,7.9],[-5.9,-1.3,3,0,0,9.7],[-6.3,-0.2,71,0.3,69,8.3],[-6.3,-2.5,3,0,0,9.4],[-7.5,-0.9,3,0,0,6.9],[-4.9,0.4,3,0,0,17.5],[-9.3,-2.2,3,0,0,17.1],[-10.1,-1.5,3,0,0,4.9],[-8.1,-0.3,3,0,0,10.7],[-7.9,2.9,3,0,0,9.9],[-7.8,-0.4,3,0,0,10.4],[-8.5,1,3,0,0,7.3],[-10,0.9,1,0,0,5.7],[-8.9,0.9,0,0,0,5],[-10.5,2.5,1,0,0,5.8],[-7.2,3.1,3,0,0,6],[-5.3,5,3,0,0,31.5],[-8.8,0.6,0,0,0,8.3],[-9.5,1.1,3,0,0,7.9],[-12.3,-4,3,0,1,11.8],[-13.7,-2.3,0,0,2,8.5],[-11.9,-3.2,0,0,0,11.2]],"c3":[[7.6,15.9,3,0,4,8.9],[6.6,12.4,3,0,0,12.9],[6.1,15.1,53,1.1,100,10.6],[7,11.2,53,1.2,100,16.4],[2.6,6.9,80,9.6,100,20],[0.8,2.9,73,3.5,100,13.8],[0.5,3.4,73,1.8,97,13.4],[-2.2,4.1,3,0,11,7.6],[-1.6,10.1,2,0,0,15.1],[0,4.7,3,0,4,10.7],[-0.3,1.7,73,4.6,100,11.2],[-0.6,1.8,71,1.5,85,14.9],[-2.4,1.2,71,0.9,90,16],[-4.7,-0.7,3,0,14,12.1],[-4.3,2.9,3,0,0,12.6],[-2.6,8.7,3,0,0,9.1],[-2.6,0.6,71,1,77,14.6],[-3,1.9,3,0,4,7.5],[-3.7,5.2,3,0,0,16.6],[-1.2,6.7,3,0,0,16],[-3.2,6.5,3,0,0,9.3],[-1.9,5.3,3,0,0,7.4],[-0.6,8.7,3,0,0,27.5],[-2.6,4.1,0,0,0,19.3],[-2.3,8.3,2,0,4,9.3],[-2.9,2.9,3,0,0,8.6],[-3.6,4.5,1,0,1,18.4],[-2.6,4,0,0,2,9.7]],"c4":[[10.6,16.2,51,0.3,14,18.6],[6.5,12.1,51,0.3,92,24.5],[5.4,13.9,53,4.3,97,19.8],[10,14.8,95,27.6,100,24.3],[6.9,10.2,3,0,55,18],[2.4,6.9,80,11.5,100,35.8],[0.4,4.1,85,1.3,71,34.1],[0,3.3,3,0,9,27.6],[0.1,4,3,0,0,20.7],[-1.9,1.9,3,0,0,18.8],[-2.5,3,71,0.5,42,19],[-0.9,3,73,5.4,100,29],[-2.4,-0.1,3,0,0,35.5],[-2,0.5,3,0,0,24.7],[-1.4,1.3,3,0,0,18.2],[-1.5,5.2,3,0,0,12.7],[-1.1,2.8,3,0,25,16.6],[-1.8,2.3,3,0,3,17.4],[-2.5,1.6,3,0,0,16.1],[-2.1,4.3,0,0,0,7.7],[-1.6,5.5,45,0,0,13.1],[-1.2,6.7,3,0,7,10.8],[-0.5,6.5,51,2.4,16,30.7],[-3.7,4.7,2,0,4,30.3],[-3.7,3.6,45,0,2,15.3],[-4.6,3.2,3,0,2,29.3],[-5.5,0,2,0,2,23.7],[-4.9,1.3,0,0,0,26.3]],"c5":[[-1.2,5.9,73,1.5,100,13.6],[-3.9,-0.2,73,1,100,15.5],[-3.9,8.2,3,0,0,22.4],[-5.1,-2.2,73,1.3,82,16.2],[-7.8,-2.3,71,0.2,43,20],[-13.3,-5.4,75,12.2,100,19.3],[-16.1,-9.7,3,0,0,15.3],[-15.8,-8.8,3,0,0,14.4],[-13.5,-10.1,71,1.1,84,13.7],[-17.1,-10.5,1,0,0,12.2],[-19.1,-9.3,2,0,0,7.3],[-15.3,-8.8,3,0,0,17],[-17.8,-11.4,0,0,0,15.9],[-17.6,-8.5,1,0,0,11.9],[-17.1,-7.8,3,0,0,7],[-11.1,-5,3,0,2,10],[-12.9,-4.5,3,0,0,8],[-15.9,-9.1,1,0,0,6.2],[-17.9,-5.2,0,0,0,7.7],[-13.9,-6.7,0,0,0,7.3],[-14.2,2.4,0,0,0,11.1],[-6.9,2.2,3,0,3,8.8],[-11.9,1.9,85,1.2,18,19.6],[-18,-2.7,2,0,5,19.2],[-18.9,-9.5,3,0,1,7.6],[-19.4,-12.8,2,0,2,15],[-20.3,-10.8,0,0,2,9.4],[-20.2,-13.7,0,0,4,15.6]],"c6":[[-2.5,11.9,1,0,0,16.9],[-3.5,7.8,3,0,0,4.6],[-0.5,7.8,45,0,0,4],[-2.6,10.7,3,0,0,11.3],[-2.3,1.9,85,1.6,98,10.3],[-2.6,0.9,71,2.3,100,5.6],[-4.7,0.5,71,0.7,92,5.8],[-6.1,2.6,45,0,0,5.6],[-3.1,2.8,3,0,0,9.2],[-4.8,2.3,3,0,0,5.2],[-3.7,2.4,3,0,24,4.9],[-2.9,0.9,71,1,98,8.7],[-2.2,0.2,73,2.8,100,12.9],[-4.8,-0.2,71,0.1,16,6.3],[-8.4,0.9,45,0,0,8.3],[-8,-2.9,71,0.2,98,15.2],[-12.8,-5.8,73,2,100,7],[-13.6,-6.9,45,0,2,3.8],[-15.2,-4.5,1,0,0,4.1],[-11.6,-1.3,2,0,0,1.8],[-10.6,-1.6,3,0,0,3.1],[-7.8,-1.3,3,0,0,6.2],[-11.6,-4.1,2,0,0,6.3],[-13.3,-1.7,0,0,0,0.9],[-12.7,-0.7,1,0,2,7.4],[-14.4,-6.1,3,0,2,11.1],[-16.9,-3.6,0,0,2,3.8],[-14,-1.3,0,0,4,6.6]],"c7":[[8.2,19.6,45,0,0,5.7],[10.2,18.3,3,0,0,6.8],[12.8,17.5,51,0.2,4,5.8],[9.6,19.5,2,0,0,6.2],[9.2,19.3,53,1.2,18,14.3],[10.7,14.9,3,0,20,17.8],[8.1,12.9,51,0.2,82,10.5],[5,11.6,51,0.1,8,10.2],[5.6,11,51,0.4,61,5.4],[7.9,9.8,51,2.4,39,10],[7.9,10.2,51,1.8,73,10.6],[6.9,8.2,51,0.5,44,10.3],[4.8,7.2,51,1.9,71,11.5],[3.4,5,51,3,88,12.4],[1.5,8.8,51,0.2,57,7.6],[2.6,8.8,51,0.5,69,6.4],[4.9,7.9,51,0.8,59,16.9],[1.3,7.9,3,0,2,9.5],[0.5,7.8,3,0,0,6.5],[-1,8.9,2,0,0,6.1],[-1.1,9,3,0,0,5.1],[2.7,11.7,3,0,0,6.7],[2.7,11.2,3,0,0,4.9],[0,10.5,2,0,0,5.4],[0,10.7,2,0,2,6.1],[1.7,8.6,3,0,1,21.8],[-1.6,7.6,2,0,2,6.9],[-1.7,8.5,2,0,0,3]],"c8":[[14.8,20.2,80,3.2,88,9],[13.6,20.5,45,0,5,10.7],[14.2,21.8,53,1.6,75,14.3],[15.1,25,80,10.7,88,18.9],[10.2,17.4,95,17.2,100,15.2],[4.7,10.1,81,15.5,100,19.1],[2.8,4.9,61,8.6,100,19.8],[2.5,5.5,53,1.6,98,16.1],[1.3,8.3,3,0,15,9.4],[5.9,11,3,0,16,10.1],[4.6,7,81,16.2,100,14],[2.6,4.6,80,14,100,18.9],[0.9,3.9,73,2.8,100,18.5],[-0.8,0.9,86,13.4,100,14],[-3.3,0.3,86,6.4,100,11.9],[-4.3,2,45,0,2,8.3],[1.2,3.5,85,3.2,92,17.7],[-0.9,1.2,86,24.6,100,20.8],[-7.2,0.6,45,0,3,13.7],[-7.2,-0.4,45,0,2,8.6],[-2.6,2.4,3,0,0,8.8],[1,2.3,3,0,4,9.7],[0.8,5,3,0,2,8],[-1.9,5.6,3,0,2,10.5],[-1.9,7.1,3,0,4,7],[-0.6,5.6,3,0,2,17.7],[-2.4,5.2,1,0,4,13.5],[-1,8.8,2,0,3,6.2]],"mohan":[[13.7,23.6,45,0,2,7.1],[12.3,24,2,0,0,7.8],[13.7,23.8,51,0.9,33,7.4],[14.5,24.4,3,0,2,10.9],[14.7,24.1,3,0,0,13.5],[13.6,23.5,3,0,0,8.5],[12.8,24.2,1,0,0,5.8],[13.1,24.4,2,0,0,7.3],[13.6,24.1,0,0,0,9.2],[14.1,23.7,51,0.1,16,12.7],[14.1,24.5,45,0,16,13.8],[14.9,24.7,0,0,0,14.3],[14.9,24.5,0,0,0,11.9],[14.6,23,51,1.4,100,13.8],[13.1,23.2,53,1.6,83,13.1],[14.5,23.2,53,1.2,43,11],[14.6,22.1,53,1.9,82,15.4],[14.9,22.8,51,0.2,24,8.9],[11.5,19,3,0,32,10.1],[9.8,14.7,53,3.9,39,8.8],[9.1,19.8,3,0,6,9.7],[10.7,21.9,45,0,2,8.1],[12.8,22.1,2,0,6,8.4],[11,18.8,3,0,2,5.8],[10.5,21.6,1,0,1,6.9],[11.1,23.4,45,0,0,5.5],[9.7,18.6,3,0,2,9.8],[8,20.3,3,0,2,5.4]],"youyi":[[20.2,27.4,51,1.4,76,13.6],[19.6,27.8,51,0.8,65,10.4],[18.2,27.2,53,1.5,78,15.1],[19.4,27.2,51,0.3,33,19.4],[20.9,29,51,0.2,14,21.5],[21.6,29.2,51,0.2,4,17.2],[19.6,29,51,0.1,4,15.4],[15.5,27.7,51,0.9,69,20.3],[12.1,16.3,51,1,45,18],[12.3,14.6,55,2.5,59,15.7],[12.6,18.2,53,2.6,96,11.8],[15.3,22.5,51,0.4,35,13.6],[11.5,15.5,51,0.7,96,17.1],[10,12.5,53,4.6,90,14],[9.3,10.9,80,8.2,100,16.6],[8.8,13.1,53,3.5,80,12.8],[11.5,16.4,51,1.3,44,8.7],[9.3,15,81,10.8,97,22.9],[5.4,13.2,2,0,1,22.4],[5.5,14.7,3,0,0,17.6],[5,19.6,3,0,0,12.5],[14.2,18,51,1.8,27,10.9],[12.7,16.6,51,0.6,35,17.5],[8.6,16.9,3,0,12,17.7],[6.9,19.3,0,0,6,7.9],[8.6,16.6,3,0,15,17.6],[7.8,14.2,3,0,18,21],[5.3,16.8,0,0,23,10.9]]}};
 
-    function activeRoutes(){
-      const active = [];
-      if(routeYunnan.checked) active.push("yunnan");
-      if(routeR9.checked) active.push("r9");
-      if(routeR12.checked) active.push("r12");
-      return active;
-    }
-    function visibleNodes(){
-      const active = activeRoutes();
-      return nodes.filter(node => node.routes.some(route => active.includes(route)));
-    }
-    function nodeRisk(node, day){
-      const rain = node.rain[day];
-      const pop = node.pop[day];
-      let score = node.base;
-      if(rain >= 30) score += 3;
-      else if(rain >= 15) score += 2;
-      else if(rain >= 6) score += 1;
-      if(pop >= 90) score += 1;
-      if(score >= 4) return "high";
-      if(score >= 2) return "mid";
-      return "low";
-    }
-    function riskMarker(node, day){
-      const risk = nodeRisk(node, day);
-      const rain = node.rain[day];
-      return L.divIcon({
-        className: "",
-        html: `<div style="width:${risk === "high" ? 24 : 20}px;height:${risk === "high" ? 24 : 20}px;border-radius:50%;background:${riskColor[risk]};border:3px solid #fff;box-shadow:0 3px 12px rgba(15,23,42,.35);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700">${Math.round(rain)}</div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14]
-      });
-    }
-    function popupHtml(node, day){
-      const risk = nodeRisk(node, day);
-      const rows = dates.map((date, index) => {
-        const dailyRisk = nodeRisk(node, index);
-        const mmdd = date.slice(5);
-        return `
-          <tr class="${index === day ? "active" : ""}">
-            <td>${mmdd}</td>
-            <td><span class="forecast-risk" style="background:${riskColor[dailyRisk]}">${riskText[dailyRisk]}</span></td>
-            <td>${node.rain[index].toFixed(1)}mm</td>
-            <td>${node.pop[index]}%</td>
-            <td>${node.tempMin[index].toFixed(0)}-${node.tempMax[index].toFixed(0)}C</td>
-          </tr>
-        `;
-      }).join("");
-      return `
-        <div class="popup-title">${node.name}</div>
-        <div class="popup-line">当前选中日风险：<b style="color:${riskColor[risk]}">${riskText[risk]}</b></div>
-        <div class="popup-line">降雨：${node.rain[day].toFixed(1)} mm，降雨概率：${node.pop[day]}%</div>
-        <div class="popup-line">温度：${node.tempMin[day].toFixed(1)}-${node.tempMax[day].toFixed(1)} C</div>
-        <div class="popup-line">敏感点：${node.sensitive}</div>
-        <table class="forecast-table">
-          <thead><tr><th>日期</th><th>风险</th><th>雨量</th><th>概率</th><th>温度</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      `;
-    }
-    function updateRoutes(day){
-      for(const [key, route] of Object.entries(routes)){
-        const show = activeRoutes().includes(key);
-        const points = route.roadPoints || route.nodes.map(id => [nodeById[id].lat, nodeById[id].lng]);
-        if(!routeLines.has(key)){
-          routeLines.set(key, L.polyline(points, {
-            color: route.color,
-            weight: 6,
-            opacity: .86,
-            lineJoin: "round"
-          }).addTo(map));
-          const middle = route.labelPoint || points[Math.floor(points.length / 2)];
-          routeLabels.set(key, L.marker(middle, {
-            icon: L.divIcon({ className:"", html:`<div class="route-label">${route.name}</div>`, iconSize:[88,28], iconAnchor:[44,14] }),
-            interactive: false
-          }).addTo(map));
-        }
-        const line = routeLines.get(key);
-        const label = routeLabels.get(key);
-        if(show){
-          line.addTo(map);
-          label.addTo(map);
-        }else{
-          map.removeLayer(line);
-          map.removeLayer(label);
-        }
-      }
-    }
-    function updateMarkers(day){
-      const visible = new Set(visibleNodes().map(node => node.id));
-      nodes.forEach(node => {
-        if(!markers.has(node.id)){
-          const marker = L.marker([node.lat, node.lng], { icon:riskMarker(node, day) }).addTo(map);
-          markers.set(node.id, marker);
-        }
-        const marker = markers.get(node.id);
-        marker.setIcon(riskMarker(node, day));
-        marker.bindPopup(popupHtml(node, day));
-        if(visible.has(node.id)){
-          marker.addTo(map);
-        }else{
-          map.removeLayer(marker);
-        }
-      });
-    }
-    function updatePanels(day){
-      const list = visibleNodes().map(node => ({
-        node,
-        risk: nodeRisk(node, day),
-        rain: node.rain[day],
-        pop: node.pop[day]
-      })).sort((a,b) => riskRank[b.risk] - riskRank[a.risk] || b.rain - a.rain);
-      const topRisk = list[0]?.risk || "low";
-      const topRain = list.reduce((max, item) => Math.max(max, item.rain), 0);
-      const high = list.filter(item => item.risk === "high").length;
-      maxRisk.textContent = riskText[topRisk];
-      maxRisk.className = topRisk === "high" ? "risk-high" : topRisk === "mid" ? "risk-mid" : "risk-low";
-      maxRain.textContent = `${topRain.toFixed(1)}mm`;
-      highCount.textContent = `${high}个`;
-      riskList.innerHTML = list.map(({node, risk, rain, pop}) => `
-        <div class="node">
-          <div class="node-top">
-            <div class="node-name">${node.name}</div>
-            <span class="badge ${risk}">${riskText[risk]}风险</span>
-          </div>
-          <div class="node-meta">降雨 ${rain.toFixed(1)}mm｜概率 ${pop}%｜${node.sensitive}</div>
-        </div>
-      `).join("");
-      const highNames = list.filter(item => item.risk === "high").map(item => item.node.name);
-      const advices = [];
-      if(highNames.length){
-        advices.push(`当天重点避让或预留时间：${highNames.join("、")}。`);
-      }else{
-        advices.push("当天没有高风险节点，但口岸和山路仍要按阵雨预案执行。");
-      }
-      if(list.some(item => item.node.id === "luangprabang" && item.risk === "high") || list.some(item => item.node.id === "mengla" && item.risk === "high")){
-        advices.push("云南线老挝北部到磨憨/勐腊段建议增加 0.5-1.5 天游动时间。");
-      }
-      if(list.some(item => ["savannakhet","nakhonphanom","thakhek","naphao","nanning"].includes(item.node.id) && item.risk === "high")){
-        advices.push("R9/R12 或南宁段雨量偏大，建议避开夜间强降雨窗口。");
-      }
-      advices.push("冷链车出发前复查制冷机组、排水、油量和温控记录设备。");
-      adviceList.innerHTML = advices.map(text => `<li>${text}</li>`).join("");
-    }
-    function routeRiskStats(route, day){
-      const routeNodes = route.nodes.map(id => nodeById[id]);
-      return routeNodes.reduce((stats, node) => {
-        const risk = nodeRisk(node, day);
-        stats.maxRain = Math.max(stats.maxRain, node.rain[day]);
-        stats.high += risk === "high" ? 1 : 0;
-        stats.mid += risk === "mid" ? 1 : 0;
-        return stats;
-      }, { high:0, mid:0, maxRain:0 });
-    }
-    function weatherBufferHours(stats){
-      return stats.high * 7 + stats.mid * 2 + (stats.maxRain >= 40 ? 5 : 0);
-    }
-    function formatEta(date){
-      return new Intl.DateTimeFormat("zh-CN", {
-        month:"2-digit",
-        day:"2-digit",
-        hour:"2-digit",
-        minute:"2-digit",
-        hour12:false
-      }).format(date);
-    }
-    function updateEta(day){
-      const depart = new Date(departTime.value || "2026-12-16T08:00");
-      const factor = Number(drivePlan.value);
-      const portDays = Number(borderMode.value);
-      const inspectionDays = Number(inspectionMode.value);
-      const portHours = portDays * 24;
-      const inspectionHours = inspectionDays * 24;
-      etaList.innerHTML = activeRoutes().map(key => {
-        const route = routes[key];
-        const stats = routeRiskStats(route, day);
-        const driving = route.osrmHours * factor;
-        const weather = weatherBufferHours(stats);
-        const minHours = driving + portHours + inspectionHours + Math.max(0, weather - 6);
-        const maxHours = driving + portHours + inspectionHours + weather + 8;
-        const earliest = new Date(depart.getTime() + minHours * 3600000);
-        const latest = new Date(depart.getTime() + maxHours * 3600000);
-        const minDays = minHours / 24;
-        const maxDays = maxHours / 24;
-        const highText = stats.high ? `${stats.high}个高风险节点` : "无高风险节点";
-        return `
-          <div class="eta-card">
-            <div class="eta-title">
-              <span>${route.name}</span>
-              <span class="eta-route">${route.distanceKm}km</span>
-            </div>
-            <div class="eta-time">总时长预测：约 ${minDays.toFixed(1)}-${maxDays.toFixed(1)} 天</div>
-            <div class="eta-meta">发车 ${formatEta(depart)}｜到岸 ${formatEta(earliest)} - ${formatEta(latest)}</div>
-            <div class="eta-meta">驾驶约 ${driving.toFixed(1)}h｜口岸排队 ${portDays}天｜查验 ${inspectionDays}天｜天气缓冲 ${weather}h｜${highText}</div>
-          </div>
-        `;
-      }).join("");
-    }
-    function fitActiveBounds(){
-      const points = visibleNodes().map(node => [node.lat, node.lng]);
-      if(points.length) map.fitBounds(points, { padding:[32,32], maxZoom:6 });
-    }
-    function updateAll(shouldFit = false){
-      const day = Number(dateRange.value);
-      dateLabel.textContent = dates[day];
-      forecastUpdatedAtLabel.textContent = forecastUpdatedAt.replace("T", " ").slice(0, 16);
-      updateRoutes(day);
-      updateMarkers(day);
-      updatePanels(day);
-      updateEta(day);
-      if(shouldFit) fitActiveBounds();
-    }
-    dateRange.addEventListener("input", () => updateAll(false));
-    routeYunnan.addEventListener("change", () => updateAll(true));
-    routeR9.addEventListener("change", () => updateAll(true));
-    routeR12.addEventListener("change", () => updateAll(true));
-    departTime.addEventListener("input", () => updateAll(false));
-    drivePlan.addEventListener("change", () => updateAll(false));
-    borderMode.addEventListener("change", () => updateAll(false));
-    inspectionMode.addEventListener("change", () => updateAll(false));
-    updateAll(true);
-  </script>
-</body>
-</html>
+const $=x=>document.getElementById(x),names=['广州江南','嘉兴海广兴','高碑店首衡','郑州万邦','青岛东方鼎信',"沈阳八家子","兰州高原夏菜","成都白家","武汉新华南","昆明金马正昌"];
+const {P,R,cn,fields,matrix}=config;
+const routeNames={r12:'R12 · 查罗',r9:'R9 · 老保',r3a:'R3A · 清孔',yunnan:'云南 · 廊开'},ports={muk:'thai',nakhonphanom:'thai',nongkhai:'thai',chiang:'thai',dan:'viet',naphao:'viet',youyi:'queue',mohan:'queue'},M=3600000;
+let current='r12',selected='naphao',cellDay='',trip,dates,data,d=0,m=8;
+const mid=j=>j===9?'kunming':'c'+j,local=(t,h=8)=>new Date(t+h*M).toISOString().slice(0,16).replace('T',' '),dateAt=(i)=>new Date(Date.parse(db.start)+i*86400000).toISOString().slice(0,10),num=id=>+$ (id).value;
+function desc(c){return c===0?'晴':c===1?'大部晴':c===2?'多云':c===3?'阴':c<=48?'雾':[56,57,66,67].includes(c)?'冻雨':c>=95?'雷暴雨':c>=71&&c<=77||c===85||c===86?'雪':'雨'}
+function sync(){dates=Array.from({length:14},(_,i)=>dateAt(i+14));data=names.map((n,j)=>db.series[mid(j)].slice(14).map(([l,h,c])=>[Math.round(l),Math.round(h),desc(c)]))}
+function level(v){if(!v)return 3;let [l,h,c,r,p,w]=v;return r>=30||w>=50||/雷|冻|雪/.test(desc(c))?2:r>=6||p>=80||l<=0||w>=35||c===45||c===48?1:0}
+const tag=['常规','关注','重点','缺报'],colors=['#258460','#d48b13','#d4463b','#78858c'],wx=(id,date)=>db.series[id][dates.indexOf(date)<0?99:dates.indexOf(date)+14];
+function calc(k){
+let o=$('origin').value+(k==='r3a'?'3':''),a=R[o],b=R[k],ids=a.ids.concat(b.ids.slice(1)),legs=a.legs.concat(b.legs),f=num('factor'),t=Date.parse($('start').value+'+07:00'),t0=t,km=0,rows=[],j=$('market').selectedIndex,hb=k==='r3a'||k==='yunnan'?1:0;
+function add(id,name,market=false){
+let z=cn.includes(id)?8:7,arr=local(t,z),port=ports[id],wait=port?num(port)+(port==='queue'?num('inspect'):0):0;
+t+=wait*M;let end=local(t+(market?num('margin')*M:0),z),days=dates.filter(x=>x>=arr.slice(0,10)&&x<=end.slice(0,10)),missing=arr.slice(0,10)<dates[0]||end.slice(0,10)>dates.at(-1),risk=Math.max(...days.map(x=>level(wx(id,x))),-1);
+rows.push({id,name,arr,end,days,missing,wait,port,risk:risk<0?3:risk,market,z})}
+ids.forEach((id,i)=>{if(i){t+=legs[i-1][0]*1000*f;km+=legs[i-1][1]/1000}add(id,P[id][0])});
+let hub=local(t),extra=$('extra').value===''?matrix.durations[hb][j]*f/3600:num('extra');t+=extra*M;km+=matrix.distances[hb][j]/1000;
+if(mid(j)===ids.at(-1)&&extra===0){rows.pop()}add(mid(j),names[j],true);
+return {rows,hub,extra,km:Math.round(km),hours:(t-t0)/M,arr:local(t),end:local(t+num('margin')*M),high:rows.filter(x=>x.risk===2),warn:rows.filter(x=>x.risk===1),miss:rows.filter(x=>x.missing)}}
+function routePick(k){current=k;selected=({r9:'bao',r12:'naphao',r3a:'chiang',yunnan:'nongkhai'})[k];$('filter').selectedIndex=0;recalc()}
+function recalc(){
+if(!$('start').value||!Number.isFinite(Date.parse($('start').value+'+07:00'))||['factor','thai','viet','queue','inspect','margin','extra'].some(i=>($(i).value===''&&i!=='extra')||num(i)<0||num(i)>+($(i).max||999)||!Number.isFinite(num(i)))){
+$('summary').textContent='请补齐发车时间并检查时长。';['compare','road','detail','history','arrival','where','histTitle','roadTitle'].forEach(i=>$(i).innerHTML='');trip=null;revision++;lastView='';if(roadBase){$('refine').disabled=false;pathsLayer.clearLayers();roadPins.clearLayers();removeTrack();$('roadInfo').textContent='请检查行程输入'}return}
+let options=Object.entries(routeNames).map(([k,n])=>{let a=calc(k);if(k===current)trip=a;return '<button class="'+(k===current?'active':'')+'" onclick="routePick(\''+k+'\')"><b>'+n+'</b>'+a.km+' km · '+a.hours.toFixed(1)+' h<br>到市 '+a.arr.slice(5)+'<br>重点 '+a.high.length+'　关注 '+a.warn.length+'　缺报 '+a.miss.length+'</button>'});
+$('compare').innerHTML=options.join('');let j=$('market').selectedIndex;
+$('summary').textContent=(['r3a','yunnan'].includes(current)?'昆明':'南宁')+' '+trip.hub.slice(5)+' → 国内约 '+trip.extra.toFixed(1)+' h → '+names[j]+'　'+trip.arr+' 至 '+trip.end.slice(5)+'（北京时间）　'+(trip.high.length?'重点复核 '+trip.high.map(x=>x.name).join('、'):'')+(trip.miss.length?' 部分行程超出预报范围，不能据此判断全程风险。':'');
+m=j;d=Math.max(0,dates.indexOf(trip.arr.slice(0,10)));cellDay='';draw();paint()}
+function inspectAt(i,j){selected=trip.rows[i].id;cellDay=dates[j]||'';paint()}
+function paint(){if(!trip)return;let rows=trip.rows,active=rows.find(x=>x.id===selected)||rows[0];selected=active.id;
+let day=cellDay||active.days[0],v=wx(selected,day),metric=$('mode').selectedIndex;
+$('roadTitle').textContent=routeNames[current]+'　·　'+rows.length+' 个节点（含目的地）';
+$('detail').textContent=active.name+'　'+(day||active.arr.slice(0,10))+'　'+(v?desc(v[2])+'　'+v[0]+'～'+v[1]+'°C　降水 '+v[3]+' mm　概率 '+v[4]+'%　最大风速 '+v[5]+' km/h　'+tag[level(v)]:'超出预报范围')+(active.port?'　计划等候 '+active.wait+' h':'');
+let html=rows.map((r,i)=>{let fl=$('filter').selectedIndex;if(fl===1&&!r.missing&&r.risk===0||fl===2&&!r.port)return '';
+return '<tr><th>'+(i+1)+' · '+r.name+'<small>'+r.arr.slice(5)+'　+'+r.z+(r.wait?' 等'+r.wait+'h':'')+(r.missing?' 缺报':'')+'</small></th>'+dates.map((x,j)=>{let a=wx(r.id,x),lv=level(a),val=[desc(a[2]),a[3],a[0]+'°',a[5]][metric];return '<td><button class="lv'+lv+(r.days.includes(x)?' hit':'')+(r===active&&x===day?' sel':'')+'" onclick="inspectAt('+i+','+j+')">'+val+'<span>'+tag[lv]+'</span></button></td>'}).join('')+'</tr>'}).join('');
+$('road').innerHTML='<thead><tr><th>节点 · 当地时间</th>'+dates.map(x=>'<th>'+x.slice(5)+'</th>').join('')+'</tr></thead><tbody>'+(html||'<tr><td colspan=15>当前筛选无匹配节点</td></tr>')+'</tbody>';diagram(rows);historyChart(active);
+$('arrival').innerHTML=Array.from({length:3},(_,i)=>{let x=new Date(Date.parse(trip.arr.slice(0,10))+86400000*i).toISOString().slice(0,10),v=wx(mid($('market').selectedIndex),x);return '<button class="lv'+level(v)+'" '+(v?'onclick="focusDay('+dates.indexOf(x)+')"':'disabled')+'>'+x.slice(5)+'<br>'+(v?desc(v[2])+' '+v[0]+'～'+v[1]+'°':'缺报')+'</button>'}).join('')}
+const outline={"langsuan":[[9.950179,99.080013],[10.270375,99.080864],[10.463468,99.130529],[10.490023,99.180001],[10.786813,99.190439],[10.995701,99.365213],[11.272738,99.437001],[11.757839,99.767352],[12.0614,99.859025],[12.374556,99.887183],[12.469133,99.971462],[12.570004,99.959973],[12.802059,99.972712],[12.980179,99.897799],[13.109909,99.950011],[13.164217,99.842696],[13.340138,99.829201],[13.358883,99.941883],[13.507541,100.130206],[13.59373,100.360992],[13.684573,100.48677],[13.74994,100.49999],[13.770014,100.55124],[13.954379,100.620492],[14.178579,100.619],[14.355738,100.874886],[14.529814,100.909804],[14.637183,101.117034],[14.670387,101.451248],[14.850553,101.57201],[14.869545,101.829813],[14.969843,102.100008]],"chan":[[12.610537,102.100113],[12.640542,102.1721],[12.794843,102.260627],[12.917316,102.262377],[12.977914,102.287074],[13.085546,102.2586],[13.199656,102.172752],[13.28141,102.192533],[13.326604,102.165242],[13.36395,102.192978],[13.463116,102.202949],[13.661555,102.080113],[13.803961,102.088277],[13.955057,101.894003],[13.990058,101.720024],[13.984074,101.762159],[14.050766,101.789774],[14.166766,101.895394],[14.280913,101.893875],[14.347316,101.820475],[14.373416,101.866326],[14.422283,101.862781],[14.522145,101.965237],[14.60312,102.008183],[14.720062,102.030006],[14.869666,102.072394],[14.961652,102.053149],[14.969843,102.100008]],"ray":[[12.679863,101.280161],[12.908717,101.027305],[13.020823,101.06801],[13.244569,101.243976],[13.400372,101.281604],[13.572228,101.270018],[13.633648,101.322142],[13.764328,101.516868],[13.885385,101.566806],[13.906193,101.662199],[13.960348,101.728477],[13.985999,101.74425],[13.990058,101.720024],[13.984074,101.762159],[14.050766,101.789774],[14.166766,101.895394],[14.280913,101.893875],[14.347316,101.820475],[14.373416,101.866326],[14.422283,101.862781],[14.522145,101.965237],[14.60312,102.008183],[14.720062,102.030006],[14.869666,102.072394],[14.961652,102.053149],[14.969843,102.100008]],"r12":[[14.969843,102.100008],[15.256316,102.414474],[16.041734,102.714336],[16.044857,103.123725],[16.143822,103.260818],[16.39902,103.360702],[16.445155,103.543488],[16.858702,103.933629],[16.96499,103.905541],[17.115264,104.003555],[17.160004,104.149802],[17.264217,104.12286],[17.390322,104.779745],[17.480637,104.716453],[17.410276,104.829773],[17.421116,105.198896],[17.559748,105.169717],[17.49112,105.409156],[17.587767,105.465486],[17.567192,105.716704],[17.700455,105.764945],[17.90624,105.812128],[17.820375,105.990187],[17.962991,106.024003],[17.955794,106.141244],[18.107873,106.268139],[18.339985,105.900004],[18.531398,105.705368],[18.680022,105.680057],[19.06303,105.582111],[19.484257,105.794252],[19.810128,105.779592],[20.122068,105.849128],[20.249993,105.970084],[21.03004,105.850059],[21.01068,105.918309],[21.282475,106.22602],[21.849981,106.76047],[21.976222,106.717473],[22.099771,106.74965],[22.153875,107.017792],[22.402336,107.358569],[22.360763,107.425815],[22.519527,107.669079],[22.62207,108.163657],[22.819835,108.319645]],"r9":[[14.969843,102.100008],[15.256316,102.414474],[16.041734,102.714336],[16.044857,103.123725],[16.164435,103.284429],[16.050047,103.649996],[16.111295,103.846778],[16.483791,104.050212],[16.508528,104.335616],[16.617338,104.463354],[16.539981,104.720003],[16.602252,104.719306],[16.550092,104.750008],[16.663942,104.850623],[16.681076,105.019731],[16.696239,105.53128],[16.566027,105.70551],[16.528399,106.001779],[16.715369,106.155613],[16.679867,106.239904],[16.621251,106.580286],[16.619716,106.611088],[16.635244,106.798235],[16.785722,106.873663],[16.819849,107.100206],[17.050177,107.024092],[17.470003,106.599999],[17.70465,106.440735],[17.986031,106.48034],[18.339985,105.900004],[18.531398,105.705368],[18.680022,105.680057],[19.06303,105.582111],[19.484257,105.794252],[19.810128,105.779592],[20.122068,105.849128],[20.249993,105.970084],[21.03004,105.850059],[21.01068,105.918309],[21.282475,106.22602],[21.849981,106.76047],[21.976222,106.717473],[22.099771,106.74965],[22.153875,107.017792],[22.402336,107.358569],[22.360763,107.425815],[22.519527,107.669079],[22.62207,108.163657],[22.819835,108.319645]],"yunnan":[[14.969843,102.100008],[15.262239,102.417521],[16.440111,102.829622],[16.748607,102.805151],[17.161308,102.951743],[17.409875,102.789928],[17.88003,102.740066],[17.970058,102.600028],[18.577328,102.327197],[18.919945,102.449905],[19.076864,102.430189],[19.132122,102.22152],[19.236967,102.253251],[19.281563,102.163653],[19.439877,102.135522],[19.524253,101.980904],[19.808745,102.200729],[19.890204,102.139118],[20.293301,102.424202],[20.379551,102.314901],[20.576291,102.411013],[20.575778,102.091517],[20.689949,101.990113],[20.971542,101.67637],[21.187663,101.678376],[21.196704,101.68864],[21.403007,101.676781],[21.479735,101.560014],[21.646079,101.375686],[21.915722,101.25335],[21.919194,101.075276],[22.076251,100.938014],[22.000044,100.80019],[22.054589,100.915108],[22.255497,100.889397],[22.474852,101.085519],[22.674412,100.929256],[22.780001,100.970461],[23.118455,101.178852],[23.255874,101.154895],[23.2985,101.491657],[23.644761,101.828746],[23.636801,101.95793],[24.037131,102.195034],[24.194825,102.460316],[24.349521,102.53961],[24.576771,102.583164],[24.844774,102.817118],[25.039658,102.720141]],"langsuan3":[[9.950179,99.080013],[10.270375,99.080864],[10.463468,99.130529],[10.490023,99.180001],[10.786813,99.190439],[10.995701,99.365213],[11.272738,99.437001],[11.757839,99.767352],[12.0614,99.859025],[12.374556,99.887183],[12.469133,99.971462],[12.570004,99.959973],[12.802059,99.972712],[12.980179,99.897799],[13.109909,99.950011],[13.164217,99.842696],[13.340138,99.829201],[13.358883,99.941883],[13.507541,100.130206],[13.59373,100.360992],[13.684573,100.48677],[13.74994,100.49999],[13.770014,100.55124],[13.955795,100.620814],[14.339705,100.612622],[14.350075,100.580245]],"chan3":[[12.610537,102.100113],[12.665917,102.092077],[12.650925,102.013724],[12.721373,101.971748],[12.780308,101.819993],[12.775522,101.715586],[12.806642,101.638071],[12.84979,101.617717],[12.900149,101.54154],[13.010343,101.478262],[13.025632,101.440585],[13.135213,101.348461],[13.193125,101.246317],[13.289596,101.173566],[13.360023,100.980008],[13.429131,101.002858],[13.552531,100.990483],[13.690282,101.079934],[13.69502,101.050744],[13.720162,101.044598],[13.809626,100.923976],[13.812641,100.690911],[13.82769,100.673376],[13.988254,100.713141],[14.088287,100.693627],[14.188037,100.63709],[14.177019,100.615904],[14.192665,100.610294],[14.340362,100.612466],[14.350075,100.580245]],"ray3":[[12.679863,101.280161],[12.696861,101.272846],[12.704086,101.24271],[12.726287,101.215609],[12.838922,101.12194],[12.87143,101.065794],[12.927925,101.003274],[12.963692,100.979069],[13.013824,100.996344],[13.151519,100.986041],[13.214861,101.005519],[13.261142,100.989661],[13.338918,100.992149],[13.360023,100.980008],[13.370434,100.992596],[13.41114,100.989442],[13.429131,101.002858],[13.464168,100.995654],[13.494079,101.005972],[13.511603,100.985416],[13.552531,100.990483],[13.666269,101.04981],[13.690282,101.079934],[13.69502,101.050744],[13.720162,101.044598],[13.809626,100.923976],[13.802439,100.883838],[13.819894,100.742101],[13.812641,100.690911],[13.82769,100.673376],[13.867681,100.677923],[13.948701,100.712244],[13.988254,100.713141],[14.023461,100.698338],[14.088287,100.693627],[14.188037,100.63709],[14.177019,100.615904],[14.192665,100.610294],[14.340362,100.612466],[14.354553,100.598088],[14.350075,100.580245]],"r3a":[[14.350075,100.580245],[14.870408,100.438417],[15.391946,100.147915],[15.700755,100.139119],[16.643549,100.149705],[16.819979,100.260089],[16.920056,100.356944],[17.498815,100.231903],[17.620132,100.099373],[17.774281,100.131353],[17.866164,100.039357],[18.140059,100.140075],[18.307013,100.292275],[18.72342,99.966955],[19.170056,99.900235],[19.728346,99.716931],[19.860813,99.841101],[19.889752,100.293315],[20.259804,100.409165],[20.213415,100.460675],[20.280073,100.419775],[20.387107,100.586449],[20.406316,100.851656],[20.950089,101.399943],[21.054968,101.636895],[21.187663,101.678376],[21.196704,101.68864],[21.403007,101.676781],[21.479735,101.560014],[21.646079,101.375686],[21.915722,101.25335],[21.919194,101.075276],[22.076251,100.938014],[22.000044,100.80019],[22.054589,100.915108],[22.255497,100.889397],[22.474852,101.085519],[22.674412,100.929256],[22.780001,100.970461],[23.118455,101.178852],[23.255874,101.154895],[23.2985,101.491657],[23.644761,101.828746],[23.636801,101.95793],[24.037131,102.195034],[24.194825,102.460316],[24.349521,102.53961],[24.576771,102.583164],[24.844774,102.817118],[25.039658,102.720141]],"nanning0":[[22.819835,108.319645],[22.811436,108.577035],[22.832604,108.760096],[22.887579,108.91292],[22.875345,108.983179],[22.89747,109.123111],[22.872371,109.303756],[22.910885,109.635125],[22.840934,109.796262],[22.759317,110.133708],[22.814257,110.439749],[22.89372,110.570712],[22.8498,110.735582],[22.904427,110.817295],[22.910795,110.883902],[22.886435,111.038144],[22.897668,111.267632],[22.83894,111.346605],[22.809821,111.426432],[22.781489,111.661389],[22.862652,111.770875],[22.957582,111.818818],[22.957565,111.866985],[23.005554,111.961372],[22.923761,112.229751],[22.98868,112.363373],[22.990854,112.511303],[23.095962,112.725976],[23.099401,112.895132],[23.154853,112.923477],[23.127202,113.128551],[23.166923,113.208705],[23.129997,113.260088]],"nanning1":[[22.819835,108.319645],[22.891195,108.917036],[24.157833,109.404983],[24.348086,109.534909],[24.511704,109.818423],[25.269675,110.143596],[25.625668,110.55586],[25.756388,110.878589],[26.037484,111.131203],[26.594837,112.313375],[26.811871,112.582963],[26.852537,112.821087],[27.209866,112.881578],[27.364443,113.024378],[27.617157,113.03839],[27.605899,113.481485],[27.693095,113.589541],[27.683612,113.95772],[27.838327,114.323963],[27.948329,115.291996],[27.90317,115.427658],[28.025592,115.680254],[28.057394,116.435377],[28.273086,116.56974],[28.371958,117.795848],[28.921469,118.471567],[29.046947,119.11571],[29.358868,119.173929],[29.519847,119.321415],[30.020063,120.034058],[30.37421,120.284686],[30.658476,120.744886],[30.749287,120.760003]],"nanning2":[[22.819835,108.319645],[22.891195,108.917036],[24.157833,109.404983],[24.500924,109.810925],[25.249298,110.125876],[25.658428,110.577157],[26.208787,110.726818],[27.637838,111.718201],[29.708656,111.821859],[30.060109,112.150645],[30.950524,112.265961],[31.019626,112.668802],[31.656454,112.61912],[32.090265,112.875405],[33.236226,112.91863],[33.965848,113.885563],[34.937532,113.817244],[35.993588,114.413989],[38.353568,114.755501],[38.78744,115.537758],[39.329986,115.868871]],"nanning3":[[22.819835,108.319645],[22.891195,108.917036],[24.157833,109.404983],[24.348086,109.534909],[24.500924,109.810925],[25.249298,110.125876],[25.658428,110.577157],[26.208787,110.726818],[26.809397,111.1557],[26.941669,111.334961],[27.318967,111.387676],[27.637838,111.718201],[27.99962,111.804583],[28.181252,111.654009],[28.379327,111.765765],[28.713747,111.674403],[29.057805,111.794241],[29.708656,111.821859],[29.851554,111.868239],[30.060109,112.150645],[30.373121,112.252624],[30.950524,112.265961],[31.019626,112.668802],[31.656454,112.61912],[32.088901,112.875123],[32.223825,112.832062],[32.37056,112.926929],[32.971742,112.992271],[33.400719,112.929398],[33.548232,113.096396],[33.708366,113.074326],[33.790789,112.972069],[34.109664,113.564323],[34.75,113.630046]],"nanning4":[[22.819835,108.319645],[22.891195,108.917036],[24.157833,109.404983],[24.502676,109.81225],[25.446959,110.319117],[26.233942,111.466217],[26.852757,112.821296],[28.116909,113.168463],[28.072802,113.369374],[28.654514,113.625981],[29.1316,114.74934],[29.72095,114.94484],[29.757581,115.454816],[30.013707,115.537565],[30.120829,116.089795],[30.787061,116.878703],[31.292381,117.215058],[31.649246,118.269539],[32.514198,118.473434],[32.621674,118.715655],[33.672709,118.983443],[33.926208,119.248809],[34.918804,119.118666],[35.594513,119.55959],[36.070062,120.379967]],"nanning5":[[22.819835,108.319645],[22.891195,108.917036],[24.157833,109.404983],[24.500924,109.810925],[25.249298,110.125876],[25.658428,110.577157],[26.208787,110.726818],[27.637838,111.718201],[29.449009,111.759858],[29.849103,111.866322],[30.060109,112.150645],[30.950524,112.265961],[31.019626,112.668802],[31.656454,112.61912],[32.090265,112.875405],[33.236226,112.91863],[33.372604,113.222435],[33.86719,113.596441],[34.069485,114.082376],[34.560214,114.499089],[35.326836,114.633533],[36.088948,115.13079],[36.873186,115.235939],[37.718281,115.799939],[37.823345,116.554105],[38.778048,116.941159],[38.968394,117.538434],[39.192398,117.581146],[39.609891,118.280438],[39.789934,118.245244],[40.042259,119.801229],[40.988963,121.103987],[41.800012,123.429754]],"nanning6":[[22.819835,108.319645],[24.020062,108.028617],[24.500527,108.09612],[25.253105,107.425145],[27.658252,107.540735],[28.066714,106.964831],[28.787071,106.648918],[29.826306,106.483676],[31.024391,105.939828],[32.235565,105.881095],[32.575669,105.425607],[33.299637,105.219905],[33.591594,104.575009],[33.90889,104.547315],[34.426569,104.053985],[34.853898,104.297402],[34.977109,103.98596],[35.259662,103.851102],[35.715059,103.689448],[36.060003,103.830309]],"nanning7":[[22.819835,108.319645],[24.020062,108.028617],[24.500527,108.09612],[24.659295,108.017772],[24.765983,107.771681],[25.252729,107.425228],[25.948264,107.566847],[26.050397,107.45716],[26.225706,107.497389],[26.582261,106.576049],[27.311869,106.460173],[27.640158,105.934896],[27.727768,105.986382],[28.05246,105.916671],[28.063764,105.542262],[28.18704,105.429616],[28.453175,105.319018],[29.030597,105.36103],[29.247016,104.990433],[29.437731,104.838136],[29.504535,104.614118],[29.80537,104.335376],[30.569992,104.069843]],"nanning8":[[22.819835,108.319645],[22.891195,108.917036],[24.157833,109.404983],[24.348086,109.534909],[24.502676,109.81225],[25.055376,110.007335],[25.446959,110.319117],[25.755069,110.876807],[26.037484,111.131203],[26.75512,112.523823],[27.17833,112.47001],[27.83475,112.808236],[28.333199,112.736708],[28.499535,112.89306],[29.191861,113.205279],[29.354045,113.418877],[29.464,113.447144],[29.553797,113.66979],[30.079095,114.101499],[30.587169,114.315458]],"nanning9":[[22.819835,108.319645],[22.904292,108.280836],[22.84315,108.198031],[22.862077,108.074763],[23.086499,107.857288],[23.197228,107.702092],[23.25986,107.567738],[23.417379,107.399592],[23.455463,107.384912],[23.554638,107.259842],[23.59544,107.04951],[23.661405,106.94179],[23.711184,106.901698],[23.753723,106.751647],[23.815746,106.697827],[23.907624,106.693124],[23.947841,106.625659],[24.040566,106.554839],[24.183665,106.335313],[24.42219,106.087153],[24.428599,105.924578],[24.337477,105.850865],[24.277789,105.711865],[24.329141,105.583638],[24.386207,105.290444],[24.481822,105.076589],[24.486838,105.021926],[24.460697,104.969963],[24.4869,104.833998],[24.475994,104.774422],[24.638159,104.576424],[24.639168,104.534344],[24.670601,104.482178],[24.866101,104.41121],[24.935737,104.357379],[24.936362,104.301717],[24.857237,104.228377],[24.841506,104.185398],[24.838013,104.073176],[24.861022,103.9861],[24.842883,103.908257],[24.883509,103.842297],[24.843799,103.701073],[24.872957,103.679932],[24.933691,103.691354],[24.999904,103.658163],[25.003985,103.630764],[24.885036,103.481185],[24.893145,103.420617],[24.85046,103.303755],[24.886784,103.234226],[24.908532,103.237735],[24.933396,103.141844],[24.850589,102.993947],[24.955211,102.874877],[24.990369,102.782013],[25.039658,102.720141]],"kunming0":[[25.039658,102.720141],[24.850451,102.994108],[24.933354,103.143714],[24.849482,103.303126],[24.884958,103.481213],[25.00389,103.631721],[24.933613,103.691303],[24.842357,103.698115],[24.883412,103.842008],[24.842796,103.908244],[24.841151,104.185458],[24.937605,104.304269],[24.934863,104.35784],[24.67052,104.482088],[24.475913,104.774368],[24.48173,105.076568],[24.386119,105.290402],[24.277546,105.712652],[24.337399,105.850923],[24.428514,105.924625],[24.420437,106.087141],[23.907431,106.693],[23.81508,106.69618],[23.756376,106.747743],[23.711086,106.901638],[23.595336,107.049462],[23.554562,107.259781],[23.259884,107.567523],[23.087673,107.855732],[22.910169,108.010316],[22.847367,108.118262],[22.843441,108.199431],[22.938457,108.352676],[22.944773,108.471606],[22.813888,108.585236],[22.887579,108.91292],[22.872371,109.303756],[22.910885,109.635125],[22.759317,110.133708],[22.814257,110.439749],[22.89372,110.570712],[22.8498,110.735582],[22.910795,110.883902],[22.897668,111.267632],[22.809821,111.426432],[22.781489,111.661389],[22.862652,111.770875],[22.957582,111.818818],[23.005554,111.961372],[22.923761,112.229751],[22.98868,112.363373],[22.990854,112.511303],[23.095962,112.725976],[23.099401,112.895132],[23.154853,112.923477],[23.127202,113.128551],[23.166923,113.208705],[23.129997,113.260088]],"kunming1":[[25.039658,102.720141],[25.341871,103.009209],[25.476326,103.79256],[25.666151,103.880596],[25.692866,104.156248],[25.625195,104.313042],[25.824318,104.639096],[25.746095,105.050283],[25.938929,105.362529],[25.903696,105.514486],[26.59288,106.576157],[26.699281,106.614148],[26.709748,106.809907],[27.045816,107.208427],[27.248806,107.905937],[27.747746,108.719726],[27.734725,109.167082],[27.899666,109.285505],[27.991154,109.610823],[28.265543,109.728401],[28.277152,110.299648],[28.420397,110.456316],[28.652018,111.263383],[28.917454,111.608713],[29.128809,111.62748],[29.238522,111.997988],[29.386032,112.202207],[29.411273,112.451651],[29.54418,112.516491],[29.545668,112.798963],[29.298712,113.51796],[29.306501,113.741637],[29.560063,114.145668],[29.722862,114.685188],[29.757581,115.454816],[30.013386,115.537077],[30.036906,115.931612],[30.120181,116.088808],[30.441516,116.331812],[30.786236,116.878811],[30.691012,116.966502],[30.715745,117.136311],[30.879662,117.332126],[30.815872,117.772954],[30.985854,118.063995],[31.003533,118.748546],[30.903081,119.316726],[30.962535,119.954273],[30.826368,120.05899],[30.672725,120.546651],[30.749287,120.760003]],"kunming2":[[25.039658,102.720141],[25.339682,103.102967],[25.970713,103.46745],[26.39139,103.25037],[27.340119,103.779921],[27.805413,103.720918],[28.045657,104.143574],[28.53192,104.189405],[28.859354,104.649709],[29.412531,104.83505],[30.43324,105.652564],[30.803627,105.666636],[31.165126,105.944978],[31.419776,106.417473],[31.891394,106.738647],[32.599781,106.969694],[32.995388,106.924084],[33.39745,108.226019],[34.057492,108.56066],[34.222294,109.053942],[34.773867,109.285365],[35.017647,109.953937],[35.595547,110.562995],[35.689344,111.275345],[36.223367,111.512448],[36.365113,111.751851],[37.005376,111.932212],[37.408593,112.283052],[37.566203,112.745341],[38.036863,112.907985],[38.115837,113.182546],[38.009076,113.571167],[38.208432,114.637926],[38.78744,115.537758],[39.329986,115.868871]],"kunming3":[[25.039658,102.720141],[25.341871,103.009209],[25.476326,103.79256],[25.666151,103.880596],[25.692866,104.156248],[25.625195,104.313042],[25.824318,104.639096],[25.746095,105.050283],[25.938929,105.362529],[25.903696,105.514486],[26.59288,106.576157],[26.699281,106.614148],[26.709748,106.809907],[27.045816,107.208427],[27.248806,107.905937],[27.74712,108.718081],[27.734028,109.165248],[27.899666,109.285505],[27.991154,109.610823],[28.266073,109.727235],[28.319687,109.679582],[28.663436,109.987929],[28.937328,110.019255],[29.150095,110.32225],[29.143879,110.55891],[29.416792,111.063951],[29.506942,111.011637],[29.799092,111.115551],[30.132713,111.099667],[30.215885,111.37028],[30.751081,111.654819],[31.019367,112.668678],[31.656454,112.61912],[32.088901,112.875123],[32.223825,112.832062],[32.37056,112.926929],[32.971742,112.992271],[33.400719,112.929398],[33.547498,113.096314],[33.708366,113.074326],[33.790789,112.972069],[34.109664,113.564323],[34.75,113.630046]],"kunming4":[[25.039658,102.720141],[25.341871,103.009209],[25.476326,103.79256],[25.666151,103.880596],[25.692866,104.156248],[25.625195,104.313042],[25.824318,104.639096],[25.746095,105.050283],[25.938929,105.362529],[25.903696,105.514486],[26.59288,106.576157],[26.699281,106.614148],[26.709748,106.809907],[27.045816,107.208427],[27.248806,107.905937],[27.74712,108.718081],[27.734028,109.165248],[27.899666,109.285505],[27.990849,109.61048],[28.266073,109.727235],[28.319687,109.679582],[28.663436,109.987929],[28.937328,110.019255],[29.150095,110.32225],[29.143879,110.55891],[29.416792,111.063951],[29.506942,111.011637],[29.799092,111.115551],[30.132713,111.099667],[30.215885,111.37028],[30.751081,111.654819],[31.019367,112.668678],[31.656454,112.61912],[32.088901,112.875123],[32.222592,112.83191],[32.400104,112.932479],[33.077833,112.982575],[33.07444,113.203608],[33.224251,113.524977],[33.229516,114.023575],[33.363753,114.304329],[33.655966,114.53133],[33.786934,114.877562],[34.178766,115.366223],[34.489916,115.561725],[34.519066,115.704088],[34.623188,115.693935],[34.711201,115.885988],[34.995781,116.132716],[34.984209,116.347601],[35.175515,116.987664],[35.233099,118.45234],[35.440266,118.712425],[35.486999,118.943574],[35.494317,119.248012],[35.410945,119.403332],[35.887813,119.928557],[35.895003,120.08458],[36.070062,120.379967]],"kunming5":[[25.039658,102.720141],[25.341871,103.009209],[25.476326,103.79256],[25.666151,103.880596],[25.625195,104.313042],[25.824318,104.639096],[25.746095,105.050283],[25.903696,105.514486],[27.045816,107.208427],[27.990849,109.61048],[28.937328,110.019255],[29.416792,111.063951],[30.132713,111.099667],[30.215885,111.37028],[30.751081,111.654819],[31.019367,112.668678],[31.656454,112.61912],[32.090265,112.875405],[33.236226,112.91863],[33.372604,113.222435],[33.86719,113.596441],[34.069485,114.082376],[34.560214,114.499089],[35.326836,114.633533],[36.088948,115.13079],[36.873186,115.235939],[37.718281,115.799939],[37.823345,116.554105],[38.778048,116.941159],[38.968394,117.538434],[39.192398,117.581146],[39.609891,118.280438],[39.789934,118.245244],[40.042259,119.801229],[40.988963,121.103987],[41.800012,123.429754]],"kunming6":[[25.039658,102.720141],[25.304012,102.956045],[25.339682,103.102967],[25.755091,103.273387],[25.970713,103.46745],[26.097687,103.474799],[26.39139,103.25037],[27.340119,103.779921],[27.805216,103.720817],[28.045168,104.143217],[28.134205,104.072704],[28.53192,104.189405],[28.684839,104.524162],[29.668851,104.267883],[30.191739,104.424305],[30.384614,104.341267],[30.608872,104.447769],[30.923859,104.263741],[31.09076,104.412894],[31.295724,104.459376],[31.838596,104.911781],[32.143694,105.259681],[32.350343,105.641595],[32.601594,105.410874],[32.807423,105.412696],[32.983158,105.243627],[33.166376,105.311358],[33.298978,105.220436],[33.412253,104.817133],[33.591594,104.575009],[33.694227,104.484551],[33.90889,104.547315],[34.077679,104.280832],[34.229634,104.239912],[34.364175,104.084178],[34.530425,104.073433],[34.853898,104.297402],[34.977109,103.98596],[35.190272,103.955544],[35.259662,103.851102],[35.500631,103.867142],[35.715059,103.689448],[36.056858,103.768414],[36.060003,103.830309]],"kunming7":[[25.039658,102.720141],[25.189,102.912431],[25.304012,102.956045],[25.358348,103.045914],[25.339682,103.102967],[25.428264,103.119769],[25.630408,103.260258],[25.755091,103.273387],[25.771057,103.350804],[25.970713,103.46745],[26.097687,103.474799],[26.39139,103.25037],[26.739035,103.4895],[26.93891,103.542291],[27.029562,103.644107],[27.257587,103.679222],[27.340119,103.779921],[27.768087,103.760084],[27.805216,103.720817],[27.846866,103.812607],[27.824712,103.854471],[27.96562,103.938433],[28.045168,104.143217],[28.134205,104.072704],[28.207555,104.140092],[28.53192,104.189405],[28.599795,104.445031],[28.684839,104.524162],[28.779172,104.456739],[28.918257,104.497823],[29.225249,104.360255],[29.59362,104.274258],[29.72666,104.271787],[29.826262,104.327606],[30.257805,104.124417],[30.570332,104.110584],[30.569992,104.069843]],"kunming8":[[25.039658,102.720141],[25.341871,103.009209],[25.476326,103.79256],[25.666151,103.880596],[25.692866,104.156248],[25.625195,104.313042],[25.824318,104.639096],[25.746095,105.050283],[25.938929,105.362529],[25.903696,105.514486],[26.59288,106.576157],[26.699281,106.614148],[26.709748,106.809907],[27.045816,107.208427],[27.248806,107.905937],[27.747746,108.719726],[27.734725,109.167082],[27.899666,109.285505],[27.991154,109.610823],[28.265543,109.728401],[28.277152,110.299648],[28.420397,110.456316],[28.652018,111.263383],[28.917454,111.608713],[29.128809,111.62748],[29.238522,111.997988],[29.386032,112.202207],[29.411273,112.451651],[29.543413,112.514393],[29.545668,112.798963],[29.412872,113.159322],[29.845663,113.446546],[30.113374,113.811387],[30.297342,113.894481],[30.37274,114.108323],[30.587169,114.315458]]};
+let roadBase,cityBase,roadPins,cityPins,pathsLayer,lastView='',trail=null,cache={},revision=0;
+function geoReady(){return typeof window.L!=='undefined'&&typeof L.map==='function'}
+function createBase(id,msg){
+const map=L.map(id,{scrollWheelZoom:false,zoomSnap:0.25,preferCanvas:true,attributionControl:true});
+const streets=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}),sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics & GIS Community'});
+for(let layer of [streets,sat]){let fail=false;layer.on('loading',()=>{fail=false;$(msg).textContent='底图加载中…'});layer.on('tileerror',()=>{fail=true});layer.on('load',()=>{if(map.hasLayer(layer))$(msg).textContent=fail?'部分底图加载失败，请切换图层或检查网络。':'底图已加载 · WGS84 经纬度'})}
+streets.addTo(map);L.control.layers({'街道':streets,'卫星':sat},null,{collapsed:false}).addTo(map);L.control.scale({imperial:false}).addTo(map);
+return map}
+function ll(i){return P[i].slice(1,3)}
+function osm(i){let [a,b]=ll(i);return '<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+a+'&mlon='+b+'#map=13/'+a+'/'+b+'">'+a+'° N, '+b+'° E ↗</a>'}
+function routeParts(){
+let origin=$('origin').value+(current==='r3a'?'3':''),hub=R[current].ids.at(-1),j=$('market').selectedIndex;
+return [origin,current,...(mid(j)===hub?[]:[hub+j])]}
+function routeIds(k){if(R[k])return R[k].ids;return [k.slice(0,-1),mid(+k.at(-1))]}
+function fitRoad(mode){if(!roadBase||!trip)return;let keys=routeParts().filter((k,i)=>mode===1?i<2:mode===2?i===2:true);let pts=keys.flatMap(k=>cache[k]||outline[k]||routeIds(k).map(ll));if(!pts.length)pts=[ll('kunming')];roadBase.fitBounds(pts,{padding:[38,45],maxZoom:11,animate:false})}
+function drawPaths(){
+pathsLayer.clearLayers();let missing=0,detail=0;
+routeParts().forEach((k,j)=>{let pts=cache[k]||outline[k];if(!pts){missing++;return}if(cache[k])detail++;
+L.polyline(pts,{color:'#fff',weight:7,opacity:.85,interactive:false}).addTo(pathsLayer);L.polyline(pts,{color:j===2?'#007963':'#245aba',weight:4,opacity:.92,interactive:false,smoothFactor:.25}).addTo(pathsLayer)});
+$('roadInfo').textContent=routeNames[current]+' · '+names[$('market').selectedIndex]+'　'+(missing?'缺少 '+missing+' 段道路数据，未以直线补齐。':detail===routeParts().length?'详细道路已加载':'OSRM 道路概览 · 2026-12-16，详细段 '+detail+'/'+routeParts().length)}
+function diagram(rows){if(!geoReady()){$('roadInfo').textContent='地图库未加载，请联网后重新打开。下方天气表仍可使用。';return}
+if(!roadBase){roadBase=createBase('roadGPS','roadTile');pathsLayer=L.layerGroup().addTo(roadBase);roadPins=L.layerGroup().addTo(roadBase)}
+let key=routeParts().join('-');if(key!==lastView){lastView=key;revision++;drawPaths();fitRoad(0);$('refine').disabled=false;if(trail)removeTrack()}
+roadPins.clearLayers();let chosen=rows.find(r=>r.id===selected)||rows[0];
+rows.forEach((r,i)=>{let icon=L.divIcon({className:'gpsDot',iconSize:[24,24],iconAnchor:[12,12],html:'<span style="background:'+colors[r.risk]+'">'+(i+1)+'</span>'}),marker=L.marker(ll(r.id),{icon,title:r.name,zIndexOffset:r===chosen?2000:r.port?500:0}).addTo(roadPins);
+marker.bindTooltip(r.name+' · '+r.arr.slice(5)+' · '+tag[r.risk],{direction:'top',offset:[0,-10]});marker.on('click',()=>{inspectAt(i,-1);roadBase.setView(ll(r.id),Math.max(roadBase.getZoom(),8),{animate:false})})});
+$('where').innerHTML='<b>'+chosen.name+'</b>　'+osm(chosen.id)+'　'+$('detail').textContent+'　<button id="zoomNode">居中查看</button>';$('zoomNode').onclick=()=>roadBase.setView(ll(chosen.id),12)}
+function mapDraw(){$('md').textContent=dates[d];if(!geoReady()){$('legend').textContent='地图库未加载，请联网后重试。';return}
+if(!cityBase){cityBase=createBase('cityGPS','cityTile');cityPins=L.layerGroup().addTo(cityBase);$('cityFit').onclick=()=>cityBase.fitBounds(names.map((_,i)=>ll(mid(i))),{padding:[62,54],animate:false});$('cityFit').onclick()}
+$('md').textContent=dates[d];cityPins.clearLayers();names.forEach((n,j)=>{let [l,h,w]=data[j][d],color=colors[level(db.series[mid(j)][14+d])];let mark=L.circleMarker(ll(mid(j)),{radius:m===j?9:6,weight:2,color:'#fff',fillColor:color,fillOpacity:1}).addTo(cityPins);mark.bindTooltip(cities[j]+' '+l+'° '+label(w),{permanent:true,direction:j===6||j===7||j===3||j===2?'left':'right',offset:[0,0],className:'cityTag',interactive:true});mark.on('click',()=>choose(j,d));mark.getTooltip().on('click',()=>choose(j,d))});$('legend').innerHTML=names[m]+' · 城市天气参考点　'+osm(mid(m))+'　非市场入口定位'}
+$('allroad').onclick=()=>fitRoad(0);$('borderfit').onclick=()=>fitRoad(1);$('chinafit').onclick=()=>fitRoad(2);
+$('refine').onclick=async function(){if(!roadBase||!trip)return;let rev=revision;this.disabled=true;let failures=0;
+try{for(let k of routeParts()){if(rev!==revision)return;if(cache[k])continue;let ids=routeIds(k),url='https://router.project-osrm.org/route/v1/driving/'+ids.map(id=>ll(id).reverse().join(',')).join(';')+'?overview=full&geometries=geojson&steps=false';
+$('roadInfo').textContent='读取详细道路… '+P[ids[0]][0]+' → '+P[ids.at(-1)][0];
+try{let res=await fetch(url,{signal:AbortSignal.timeout(30000)});if(!res.ok)throw Error();let r=await res.json();if(r.code!=='Ok'||r.waypoints.length!==ids.length)throw Error();let pts=r.routes[0].geometry.coordinates.map(([x,y])=>[y,x]);if(pts.length<=ids.length||!pts.every(([a,b])=>a>0&&a<60&&b>80&&b<140)||!ids.every(id=>pts.some(([a,b])=>Math.abs(a-P[id][1])<.08&&Math.abs(b-P[id][2])<.08)))throw Error();cache[k]=pts}catch{failures++}
+await new Promise(done=>setTimeout(done,1050))}
+if(rev===revision){drawPaths();if(failures)$('roadInfo').textContent+=' · '+failures+' 段详细道路未能加载，保留可用概览。'}}finally{if(rev===revision)this.disabled=false}};
+function removeTrack(){if(trail){trail.remove();trail=null}$('gpx').value='';$('trackMsg').textContent='未接入车辆实时定位'}
+$('clearTrack').onclick=removeTrack;
+$('gpx').onchange=async function(){let file=this.files[0];if(!file||!roadBase)return;let rev=revision;try{if(file.size>15000000)throw Error();let raw=await file.text();if(/<!DOCTYPE/i.test(raw))throw Error();let doc=new DOMParser().parseFromString(raw,'application/xml');if(doc.querySelector('parsererror'))throw Error();
+let lines=Array.from(doc.getElementsByTagNameNS('*','trkseg'),seg=>Array.from(seg.getElementsByTagNameNS('*','trkpt'),p=>{if(!p.hasAttribute('lat')||!p.hasAttribute('lon'))throw Error();let x=Number(p.getAttribute('lat')),y=Number(p.getAttribute('lon'));if(!(Math.abs(x)<=90&&Math.abs(y)<=180))throw Error();return [x,y]})).filter(a=>a.length>1);if(!lines.length)throw Error();if(rev!==revision)return;if(trail)trail.remove();trail=L.polyline(lines,{color:'#9c31aa',weight:4}).addTo(roadBase);roadBase.fitBounds(trail.getBounds(),{padding:[30,30]});$('trackMsg').textContent='已叠加 '+lines.flat().length+' 个轨迹点 · 切换行程后自动清除'}catch{$('trackMsg').textContent='无法读取此文件，请选择包含轨迹点的 GPX，最大 15 MB。'}};
+function historyChart(r){let a=db.series[r.id].slice(0,14),mx=Math.max(1,...a.map(v=>v[3])),low=Math.min(...a.map(v=>v[0])),high=Math.max(...a.map(v=>v[0])),points=[];
+$('histTitle').textContent=r.name+' · 过去14天';let svg=a.map((v,i)=>{let x=22+i*38,y=170-v[3]/mx*120,z=122-(v[0]-low)/Math.max(1,high-low)*89;points.push(x+','+z);return '<g><title>'+dateAt(i)+'　'+v[0]+'°C　'+v[3]+' mm</title><rect x="'+(x-10)+'" width="20" y="'+y+'" height="'+(170-y)+'" fill="#87bdd5"/><text x="'+x+'" y="'+(z-9)+'">'+v[0]+'°</text><text x="'+x+'" y="186">'+v[3]+'</text><text x="'+x+'" y="204">'+dateAt(i).slice(5)+'</text></g>'}).join('');$('history').innerHTML='<svg viewBox="0 0 540 214" text-anchor="middle" font-size="11" fill="#274552">'+svg+'<polyline points="'+points.join(' ')+'" fill="none" stroke="#dc8130" stroke-width="2"/></svg>'}
+function focusDay(i){choose($('market').selectedIndex,i);$('markets').scrollIntoView({behavior:'smooth'})}
+$('focusMarket').onclick=()=>{if(trip&&dates.includes(trip.arr.slice(0,10)))focusDay(dates.indexOf(trip.arr.slice(0,10)));else $('detail').textContent='到货日缺报，请检查发车时间或刷新数据。'};
+$('inputs').oninput=recalc;$('mode').onchange=paint;$('filter').onchange=paint;
+
+const cities=["广州","嘉兴","高碑店","郑州","青岛","沈阳","兰州","成都","武汉","昆明"],regions=["华南","华东 · 江南","华北","华中 · 中原","华东 · 山东","东北","西北","西南 · 盆地","华中 · 长江","西南 · 高原"],order=[5,2,6,4,3,8,1,7,9,0];
+const kind=w=>/雪|冻雨/.test(w)?'snow':/雨/.test(w)?'rain':'',label=w=>({snow:w.includes('冻雨')?'冻雨':'雪',rain:'有雨'})[kind(w)]||(/空气/.test(w)?'空气差':/云|阴/.test(w)?'多云':/晴/.test(w)?'晴':'其他');
+const sales=[["广州江南","广州","47.4","24.3","23.1","51"],["嘉兴海广兴","嘉兴","70.6","32.4","38.2","46"],["高碑店首衡","高碑店","81.5","25.0","56.5","31"],["郑州万邦","郑州","58.3","26.8","31.5","46"],["青岛东方鼎信","青岛","18.6","8.3","10.3","45"]];
+$('sales').innerHTML=sales.map(([n,,t,s,u,p])=>'<article>'+n+'<br><b>'+p+'% 成交</b><meter min=0 max=100 value="'+p+'"></meter><small>在市 '+t+' · 售 '+s+' · 余 '+u+' 柜</small></article>').join('');
+$('market').innerHTML=names.map(n=>'<option>'+n+'</option>').join('');$('market').selectedIndex=m;
+function heat(l,h,w){let k=$('metric').selectedIndex,v=k===1?l:h;return k===1||k===2?'background:hsl('+Math.max(10,215-(v+12)*5.6)+' 64% '+(v<=0?84:90)+'%);color:#142e3c':''}
+function draw(){mapDraw();
+$('day').innerHTML=dates.map((x,i)=>'<option value="'+i+'" '+(d===i?'selected':'')+'>'+x+'</option>').join('');
+let list=f=>cities.filter((_,j)=>f(...data[j][d])).join('、')||'无';
+$('alert').textContent=dates[d].slice(5)+'　最低温 ≤ 0°C　'+list(l=>l<=0)+'　｜　降雪或冻雨　'+list((l,h,w)=>kind(w)==='snow')+'　｜　降雨　'+list((l,h,w)=>kind(w)==='rain');
+$('grid').innerHTML='<tr><th>目的市场</th>'+dates.map((x,i)=>'<th><button class="'+(d===i?'on':'')+'" onclick="choose(m,'+i+')">'+x.slice(5).replace('-','/')+'</button></th>').join('')+'</tr>'+order.map(j=>'<tr><th>'+names[j]+'<small>'+regions[j]+'</small></th>'+data[j].map(([l,h,w],i)=>'<td><button style="'+heat(l,h,w)+'" onclick="choose('+j+','+i+')" class="'+(kind(w)||($('metric').selectedIndex!==3&&l<=0?'cold':''))+(i===d?' on':'')+(j===m&&i===d?' pick':'')+'"><b>'+([l+' / '+h,l+'°',h+'°',kind(w)?label(w):'—'][$('metric').selectedIndex])+'</b><span>'+($('metric').selectedIndex===3?l+' / '+h:label(w))+'</span></button></td>').join('')+'</tr>').join('');
+let [l,h,w]=data[m][d];$('note').textContent=names[m]+'　'+dates[d]+'　'+w+'，'+l+' 至 '+h+'°C。'+(l<=0?'提前协调月台，缩短露天等待。':'')+(kind(w)?'确认有遮挡的卸货位。':'')+'到货前复核小时预报。';
+$('title').textContent=names[m]+' · 每日最低温';let max=Math.max(1,...data[m].map(r=>-r[0]));$('bars').innerHTML=data[m].map(([v],i)=>'<button class="'+(i===d?'on':'')+'" onclick="choose(m,'+i+')">'+v+'°<i style="height:'+Math.max(1,-v*72/max)+'px"></i>'+dates[i].slice(5).replace('-','/')+'</button>').join('')
+}
+function choose(j,i){if(j!==$('market').selectedIndex){$('market').selectedIndex=j;recalc()}m=j;d=i;draw();let cell=document.querySelector('.pick');if(cell)$('wrap').scrollLeft=cell.offsetLeft-$('wrap').offsetLeft-$('wrap').clientWidth/2+40}
+$('day').onchange=e=>choose(m,+e.target.value);
+const groups=[Object.keys(P).filter(i=>!cn.includes(i)),cn];
+function urlFor(g){return 'https://api.open-meteo.com/v1/forecast?latitude='+g.map(i=>P[i][1]).join(',')+'&longitude='+g.map(i=>P[i][2]).join(',')+'&daily='+fields.join(',')+'&timezone='+(g===cn?'Asia%2FShanghai':'Asia%2FBangkok')+'&forecast_days=14&past_days=14'}
+$('links').innerHTML=Object.entries(R).map(([k,r])=>'<a target=_blank href="'+r.url+'">'+(routeNames[k]||P[r.ids[0]][0]+'至'+P[r.ids.at(-1)][0])+'</a>').join('')+groups.map((g,i)=>'<a href="'+urlFor(g)+'" target=_blank>天气原接口 · '+(i?'中国':'泰老越')+'</a>').join('');
+function statusLine(){return 'Open-Meteo　'+db.asof+' 至 '+dates.at(-1)+'　·　'+(db.updated||'内置快照')+'　·　70 个点位'+(dates[0]!==local(Date.now(),7).slice(0,10)?'　⚠ 非当日预报':'')}
+$('refresh').onclick=async function(){this.disabled=true;$('status').textContent='正在核验天气…';try{let next={series:{},updated:'本次刷新 '+local(Date.now())+' 北京时间'};for(let g of groups){let res=await fetch(urlFor(g),{signal:AbortSignal.timeout(24000)});if(!res.ok)throw Error('HTTP '+res.status);let rows=await res.json();if(rows.length!==g.length)throw Error('点位数量不符');rows.forEach((r,j)=>{let i=g[j],a=r.daily,t=a.time;
+if(Math.abs(r.latitude-P[i][1])>0.35||Math.abs(r.longitude-P[i][2])>0.35||!Number.isFinite(r.latitude+r.longitude)||r.utc_offset_seconds!==(g===cn?28800:25200)||t.length!==28||t[14]!==local(Date.now(),g===cn?8:7).slice(0,10)||next.start&&next.start!==t[0]||!t.every((s,n)=>Date.parse(s)===Date.parse(t[0])+n*86400000))throw Error('日期、坐标或时区不符');
+next.start=t[0];next.asof=t[14];next.series[i]=t.map((s,n)=>{let v=fields.map(f=>a[f][n]);if(!v.every(Number.isFinite)||v[0]>v[1]||v[3]<0||v[4]<0||v[4]>100||v[5]<0)throw Error('天气字段不完整');return v})})}
+db=next;sync();recalc();$('status').textContent=statusLine()}catch(err){$('status').textContent='刷新失败，保留上次数据（'+err.message+'）　'+statusLine()}finally{this.disabled=false}};
+$('metric').onchange=draw;sync();$('status').textContent=statusLine();$('start').value=local(Date.now()+86400000,7).slice(0,10)+'T08:00';recalc();
+</script><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onload="mapDraw();if(trip)diagram(trip.rows)" onerror="let lib=document.createElement('script');lib.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';lib.onload=()=>{mapDraw();if(trip)diagram(trip.rows)};document.body.append(lib)"></script></main></html>
