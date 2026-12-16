@@ -1,304 +1,72 @@
 #!/usr/bin/env python3
-import datetime as dt
-import json
-import re
-import time
-import urllib.parse
-import urllib.request
+"""Refresh the V4.2 page at the existing V3 URL and preserve the daily snapshot contract."""
+import datetime as dt, json, math, time, urllib.parse, urllib.request
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-HTML_PATHS = [
-    ROOT / "land-route-weather-v3.html",
-]
-SNAPSHOT_PATH = ROOT / "data" / "processed" / "land_route_weather_forecast_v3.json"
-
-TIMEZONE = "Asia/Bangkok"
-FORECAST_DAYS = 7
-
-POINTS = [
-    {
-        "id": "langsuan",
-        "name": "Lang Suan 春蓬",
-        "lat": 9.95,
-        "lng": 99.08,
-        "routes": ["yunnan", "r9", "r12"],
-        "sensitive": "果源出发/泰南主干道入口",
-        "base": 0,
-    },
-    {
-        "id": "bangkok",
-        "name": "曼谷",
-        "lat": 13.75,
-        "lng": 100.50,
-        "routes": ["yunnan", "r9", "r12"],
-        "sensitive": "泰国中部绕城/北上分流",
-        "base": 0,
-    },
-    {
-        "id": "korat",
-        "name": "呵叻",
-        "lat": 14.97,
-        "lng": 102.10,
-        "routes": ["yunnan", "r9", "r12"],
-        "sensitive": "泰国东北干线",
-        "base": 0,
-    },
-    {
-        "id": "nongkhai",
-        "name": "廊开口岸",
-        "lat": 17.88,
-        "lng": 102.74,
-        "routes": ["yunnan"],
-        "sensitive": "口岸/桥梁通行",
-        "base": 1,
-    },
-    {
-        "id": "vientiane",
-        "name": "万象",
-        "lat": 17.97,
-        "lng": 102.60,
-        "routes": ["yunnan"],
-        "sensitive": "老挝入境/城市段",
-        "base": 1,
-    },
-    {
-        "id": "luangprabang",
-        "name": "琅勃拉邦",
-        "lat": 19.89,
-        "lng": 102.14,
-        "routes": ["yunnan"],
-        "sensitive": "老挝北部山路",
-        "base": 2,
-    },
-    {
-        "id": "mengla",
-        "name": "磨憨/勐腊",
-        "lat": 21.48,
-        "lng": 101.56,
-        "routes": ["yunnan"],
-        "sensitive": "口岸+山地道路",
-        "base": 2,
-    },
-    {
-        "id": "kunming",
-        "name": "昆明",
-        "lat": 25.04,
-        "lng": 102.72,
-        "routes": ["yunnan"],
-        "sensitive": "云南集散/高原路段",
-        "base": 1,
-    },
-    {
-        "id": "savannakhet",
-        "name": "沙湾拿吉",
-        "lat": 16.55,
-        "lng": 104.75,
-        "routes": ["r9"],
-        "sensitive": "中老/越方向通道",
-        "base": 1,
-    },
-    {
-        "id": "nakhonphanom",
-        "name": "那空帕农口岸",
-        "lat": 17.39,
-        "lng": 104.78,
-        "routes": ["r12"],
-        "sensitive": "R12 泰老口岸/湄公河桥",
-        "base": 1,
-    },
-    {
-        "id": "thakhek",
-        "name": "他曲",
-        "lat": 17.41,
-        "lng": 104.83,
-        "routes": ["r12"],
-        "sensitive": "R12 老挝城市段",
-        "base": 1,
-    },
-    {
-        "id": "naphao",
-        "name": "Na Phao/Cha Lo",
-        "lat": 17.70,
-        "lng": 105.75,
-        "routes": ["r12"],
-        "sensitive": "R12 老越山地口岸",
-        "base": 2,
-    },
-    {
-        "id": "hanoi",
-        "name": "河内",
-        "lat": 21.03,
-        "lng": 105.85,
-        "routes": ["r9", "r12"],
-        "sensitive": "越南北部城市段",
-        "base": 1,
-    },
-    {
-        "id": "pingxiang",
-        "name": "友谊关/凭祥",
-        "lat": 22.10,
-        "lng": 106.75,
-        "routes": ["r9", "r12"],
-        "sensitive": "中越口岸",
-        "base": 1,
-    },
-    {
-        "id": "nanning",
-        "name": "南宁",
-        "lat": 22.82,
-        "lng": 108.32,
-        "routes": ["r9", "r12"],
-        "sensitive": "广西集散/城市配送",
-        "base": 1,
-    },
-]
-
-
-def fetch_point(point):
-    params = {
-        "latitude": point["lat"],
-        "longitude": point["lng"],
-        "daily": ",".join(
-            [
-                "weather_code",
-                "temperature_2m_max",
-                "temperature_2m_min",
-                "precipitation_sum",
-                "precipitation_probability_max",
-                "wind_speed_10m_max",
-            ]
-        ),
-        "timezone": TIMEZONE,
-        "forecast_days": FORECAST_DAYS,
-    }
-    url = "https://api.open-meteo.com/v1/forecast?" + urllib.parse.urlencode(params)
-    last_error = None
-    for attempt in range(1, 5):
+ROOT=Path(__file__).resolve().parents[1]
+PAGE=ROOT/'land-route-weather-v3.html'
+SNAP=ROOT/'data/processed/land_route_weather_forecast_v3.json'
+def dump(x):
+    return json.dumps(x,ensure_ascii=False,separators=(',',':'),allow_nan=False)
+def parse(html,key):
+    return json.JSONDecoder().raw_decode(html.split('\n'+key+'=',1)[1])[0]
+def fetch(url):
+    for attempt in range(3):
         try:
-            request = urllib.request.Request(url, headers={"User-Agent": "durian-route-weather/1.0"})
-            with urllib.request.urlopen(request, timeout=60) as response:
-                payload = json.loads(response.read().decode("utf-8"))
-            break
-        except Exception as exc:
-            last_error = exc
-            if attempt == 4:
-                raise
-            time.sleep(5 * attempt)
-    else:
-        raise RuntimeError(f"failed to fetch {point['id']}: {last_error}")
-    daily = payload["daily"]
-    return {
-        **point,
-        "weatherCode": daily["weather_code"],
-        "rain": [round(float(value), 1) for value in daily["precipitation_sum"]],
-        "pop": [int(value) for value in daily["precipitation_probability_max"]],
-        "tempMax": [round(float(value), 1) for value in daily["temperature_2m_max"]],
-        "tempMin": [round(float(value), 1) for value in daily["temperature_2m_min"]],
-        "windMax": [round(float(value), 1) for value in daily["wind_speed_10m_max"]],
-    }, daily["time"]
-
-
-def js_value(value):
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
-
-
-def js_node(node):
-    parts = [
-        f'id:{js_value(node["id"])}',
-        f'name:{js_value(node["name"])}',
-        f'lat:{node["lat"]:.2f}',
-        f'lng:{node["lng"]:.2f}',
-        f'routes:{js_value(node["routes"])}',
-        f'sensitive:{js_value(node["sensitive"])}',
-        f'rain:{js_value(node["rain"])}',
-        f'pop:{js_value(node["pop"])}',
-        f'tempMax:{js_value(node["tempMax"])}',
-        f'tempMin:{js_value(node["tempMin"])}',
-        f'weatherCode:{js_value(node["weatherCode"])}',
-        f'windMax:{js_value(node["windMax"])}',
-        f'base:{node["base"]}',
-    ]
-    return "      { " + ", ".join(parts) + " }"
-
-
-def main():
-    nodes = []
-    dates = None
-    for point in POINTS:
-        node, point_dates = fetch_point(point)
-        if dates is None:
-            dates = point_dates
-        elif dates != point_dates:
-            raise RuntimeError(f"date mismatch for {point['id']}: {point_dates} != {dates}")
-        nodes.append(node)
-
-    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).isoformat(timespec="seconds")
-    block = "\n".join(
-        [
-            "    // WEATHER_DATA_START",
-            f"    const forecastUpdatedAt = {js_value(now)};",
-            f"    const dates = {js_value(dates)};",
-            "    const nodes = [",
-            ",\n".join(js_node(node) for node in nodes),
-            "    ];",
-            "    // WEATHER_DATA_END",
-        ]
-    )
-
-    for html_path in HTML_PATHS:
-        if not html_path.exists():
-            continue
-        html = html_path.read_text(encoding="utf-8")
-        html = re.sub(
-            r"    // WEATHER_DATA_START[\s\S]*?    // WEATHER_DATA_END",
-            block,
-            html,
-            count=1,
-        )
-        html = re.sub(
-            r"预测区间：\d{4}-\d{2}-\d{2} 至 \d{4}-\d{2}-\d{2}",
-            f"预测区间：{dates[0]} 至 {dates[-1]}",
-            html,
-            count=1,
-        )
-        html = re.sub(
-            r'(<span class="date-label" id="dateLabel">)\d{4}-\d{2}-\d{2}(</span>)',
-            rf"\g<1>{dates[0]}\2",
-            html,
-            count=1,
-        )
-        html = re.sub(
-            r'(<input id="departTime" type="datetime-local" value=")\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(">)',
-            rf"\g<1>{dates[0]}T08:00\2",
-            html,
-            count=1,
-        )
-        html = re.sub(
-            r'new Date\(departTime\.value \|\| "\d{4}-\d{2}-\d{2}T\d{2}:\d{2}"\)',
-            f'new Date(departTime.value || "{dates[0]}T08:00")',
-            html,
-            count=1,
-        )
-        html_path.write_text(html, encoding="utf-8")
-
-    SNAPSHOT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    SNAPSHOT_PATH.write_text(
-        json.dumps(
-            {
-                "updated_at": now,
-                "timezone": TIMEZONE,
-                "dates": dates,
-                "nodes": nodes,
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
-    print(f"updated {len(nodes)} route weather points through {dates[-1]}")
-
-
-if __name__ == "__main__":
-    main()
+            with urllib.request.urlopen(url,timeout=45) as resp:
+                return json.load(resp)
+        except (OSError,ValueError):
+            if attempt==2: raise
+            time.sleep(3*2**attempt)
+def validate(ok,reason):
+    if not ok: raise ValueError(reason)
+def run(get=fetch,now=None):
+    now=now or dt.datetime.now(dt.timezone.utc)
+    html=PAGE.read_text(encoding='utf-8')
+    cfg=parse(html,'const config')
+    old=parse(html,'let db')
+    points=cfg['P']
+    fields=cfg['fields']
+    cn=cfg['cn']
+    today=(now+dt.timedelta(hours=7)).date()
+    dates=[(today+dt.timedelta(days=i)).isoformat() for i in range(-14,14)]
+    validate(old['asof']<=dates[14],'refusing rollback')
+    data={}
+    for zone,ids,offset in [('Asia/Bangkok',[i for i in points if i not in cn],7),('Asia/Shanghai',cn,8)]:
+        q={'latitude':','.join(str(points[i][1]) for i in ids),'longitude':','.join(str(points[i][2]) for i in ids),'daily':','.join(fields),'timezone':zone,'forecast_days':14,'past_days':14}
+        arr=get('https://api.open-meteo.com/v1/forecast?'+urllib.parse.urlencode(q,safe=','))
+        validate(len(arr)==len(ids),'point count')
+        for i,v in zip(ids,arr):
+            name,lat,lon=points[i][:3]
+            a=v['daily']
+            validate(abs(v['latitude']-lat)<.35 and abs(v['longitude']-lon)<.35 and v['utc_offset_seconds']==offset*3600 and a['time']==dates,i+' location or dates')
+            rows=[[a[f][j] for f in fields] for j in range(28)]
+            for row in rows:
+                validate(all(type(x) in (int,float) and math.isfinite(x) for x in row) and -95<=row[0]<=row[1]<=65 and 0<=row[2]<=99 and row[3]>=0 and 0<=row[4]<=100 and row[5]>=0,i+' invalid weather')
+            data[i]=rows
+    validate(set(data)==set(points),'incomplete data')
+    updated=now.astimezone(dt.timezone(dt.timedelta(hours=7))).isoformat(timespec='seconds')
+    db=dict(asof=dates[14],start=dates[0],series=data,updated=updated)
+    routes={k:[] for k in points}
+    for k in ('r12','r9','r3a','yunnan'):
+        for src in ('langsuan','chan','ray'):
+            for i in cfg['R'][src+('3' if k=='r3a' else '')]['ids']+cfg['R'][k]['ids']:
+                if k not in routes[i]: routes[i].append(k)
+    nodes=[]
+    for i,p in points.items():
+        row=dict(id=i,name=p[0],lat=p[1],lng=p[2],base=p[3] if len(p)>3 else 0,routes=routes[i],sensitive=p[0],timezone='Asia/Shanghai' if i in cn else 'Asia/Bangkok')
+        for j,key in enumerate(('tempMin','tempMax','weatherCode','rain','pop','windMax')):
+            row[key]=[a[j] for a in data[i][14:]]
+        nodes.append(row)
+    snapshot=dict(updated_at=updated,timezone='per node',dates=dates[14:],nodes=nodes)
+    head,rest=html.split('\nlet db=',1)
+    cut=json.JSONDecoder().raw_decode(rest)[1]
+    new=head+'\nlet db='+dump(db)+rest[cut:]
+    validate(parse(new,'let db')==db,'failed to embed weather')
+    SNAP.parent.mkdir(parents=True,exist_ok=True)
+    for path,s in [(SNAP,dump(snapshot)+'\n'),(PAGE,new)]:
+        tmp=path.with_suffix('.tmp')
+        tmp.write_text(s,encoding='utf-8')
+        tmp.replace(path)
+    print('Checked',len(data),'locations through',dates[-1])
+if __name__=='__main__':
+    run()
