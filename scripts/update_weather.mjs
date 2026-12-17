@@ -74,125 +74,106 @@ function riskFromObserved(day) {
   return risk;
 }
 
-function splitPastAndForecastDays(days) {
-  return {
-    yesterday: days[0] || null,
-    forecastDays: days.slice(1, 15)
-  };
+const source=fs.readFileSync(indexPath,'utf8');
+const areas=extractJsonArray(source,'areas');
+const weatherPoints=areas.concat(extractJsArray(source,'chinaMarkets'),extractJsArray(source,'portPoints'));
+const log=JSON.parse(fs.readFileSync(dailyLogPath,'utf8'));
+const old=JSON.parse(fs.readFileSync(outputPath,'utf8'));
+const now=new Date(), stamp=now.toISOString(),points={},errors=[];
+const shift=(date,i)=>new Date(Date.parse(date)+86400000*i).toISOString().slice(0,10);
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const ok=(v,why)=>{if(!v)throw Error(why)};
+const valid=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max;
+const complete=r=>r&&valid(r.rain_mm,0,2500)&&valid(r.tmin_c,-95,65)&&valid(r.tmax_c,r.tmin_c,65);
+ok(areas.length>=198&&weatherPoints.length>=236&&new Set(weatherPoints.map(areaId)).size===weatherPoints.length,'Point inventory changed or duplicate key');
+ok(log.points&&Object.keys(log.points).length>0&&old.points,'Missing baseline');
+const daily='temperature_2m_max,temperature_2m_min,precipitation_sum';
+async function request(group,range){
+  const past=!!range;
+  const args=new URLSearchParams({latitude:group.map(p=>p.lat).join(','),longitude:group.map(p=>p.lon).join(','),timezone:'auto',...(past?{daily,start_date:range[0],end_date:range[1],models:'era5'}:{daily:daily+',precipitation_probability_max',hourly:'relative_humidity_2m',past_days:'14',forecast_days:'14'})});
+  for(let attempt=0;attempt<3;attempt++){
+    try{
+      const res=await fetch((past?'https://archive-api.open-meteo.com/v1/archive':'https://api.open-meteo.com/v1/forecast')+'?'+args,{signal:AbortSignal.timeout(60000)});
+      ok(res.ok,'Open-Meteo HTTP '+res.status);
+      const raw=await res.json(),items=Array.isArray(raw)?raw:[raw];
+      ok(items.length===group.length,'Incomplete batch');
+      return items.map((f,i)=>{
+        const a=group[i],id=areaId(a),d=f.daily;
+        ok(Math.abs(f.latitude-a.lat)<0.45&&Math.abs(f.longitude-a.lon)<0.45,'Coordinate mismatch '+id);
+        const today=new Date(now.getTime()+f.utc_offset_seconds*1000).toISOString().slice(0,10);
+        const begin=past?range[0]:shift(today,-14),end=past?range[1]:shift(today,13);
+        ok(d.time.length===(Date.parse(end)-Date.parse(begin))/86400000+1&&d.time.every((x,j)=>x===shift(begin,j)),'Unexpected dates '+id);
+        const rh={};
+        if(!past)f.hourly?.time?.forEach((t,k)=>{const v=f.hourly.relative_humidity_2m?.[k];if(valid(v,0,100))(rh[t.slice(0,10)]??=new Map()).set(t,v)});
+        return d.time.map((date,j)=>{
+          const values=[...(rh[date]?.values()||[])],humidity_pct=values.length===24?Math.round(values.reduce((s,n)=>s+n,0)/24):null;
+          const prob=d.precipitation_probability_max?.[j];
+          const row={date,rain_mm:d.precipitation_sum[j],tmax_c:d.temperature_2m_max[j],tmin_c:d.temperature_2m_min[j],rain_probability_pct:valid(prob,0,100)?prob:null,humidity_pct};
+          if(!past&&j>=13)ok(complete(row)&&(j===13||row.rain_probability_pct!==null),'Missing forecast '+id+' '+date);
+          return row;
+        });
+      });
+    }catch(e){if(attempt===2)throw e;console.warn('Retry',attempt+1,e.message);await pause(3000*(attempt+1))}
+  }
 }
-
-async function fetchForecast(chunk) {
-  const params = new URLSearchParams({
-    latitude: chunk.map((area) => area.lat).join(","),
-    longitude: chunk.map((area) => area.lon).join(","),
-    daily: "temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max",
-    forecast_days: "14",
-    past_days: "1",
-    timezone: "auto"
+let filled=0,humid=0,missing=0;
+const pending=new Map(),index=new Map();
+function append(id,row,src){
+  if(!complete(row))return;
+  const records=index.get(id),prior=records.get(row.date);
+  if(complete(prior)){
+    if(prior.humidity_pct==null&&row.humidity_pct!=null){prior.humidity_pct=row.humidity_pct;prior.humidity_source=src;prior.humidity_added_at=stamp;humid++}
+    return;
+  }
+  const risk=riskFromObserved(row);
+  records.set(row.date,{...row,risk,risk_level:risk,source:src,recorded_at:stamp,...(prior?{previous:prior}:{})});
+  if(src.includes('补录'))filled++;
+}
+for(let b=0;b<weatherPoints.length;b+=24){
+  const group=weatherPoints.slice(b,b+24),batch=await request(group);
+  group.forEach((a,i)=>{
+    const id=areaId(a),{country_en,province_en,district_en,lat,lon}=a,meta={country_en,province_en,district_en,lat,lon};
+    const rows=batch[i],days=rows.slice(14),yesterday=rows[13];
+    ok(!old.points[id]||old.points[id].days[0].date<=days[0].date,'Stale forecast '+id);
+    points[id]={...meta,...riskFromForecast(days),days,yesterday};
+    const entry=log.points[id]??={...meta,records:[]},records=new Map(entry.records.map(r=>[r.date,r]));
+    ok(records.size===entry.records.length,'Duplicate records '+id);
+    index.set(id,records);
+    rows.slice(0,14).forEach((r,j)=>append(id,r,j===13?'Open-Meteo past_days=14':'Open-Meteo past_days=14 补录'));
+    const first=[...records.keys()].sort()[0],start=[first,shift(yesterday.date,-729)].sort().at(-1);
+    for(let t=start;t<rows[0].date;t=shift(t,1)){
+      if(complete(records.get(t)))continue;
+      const month=t.slice(0,7);
+      if(!pending.has(month))pending.set(month,new Map());
+      const group=pending.get(month);
+      if(!group.has(id))group.set(id,{a,dates:[]});
+      group.get(id).dates.push(t);
+    }
   });
-  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`);
-  if (!response.ok) throw new Error(`Open-Meteo ${response.status}`);
-  const data = await response.json();
-  return Array.isArray(data) ? data : [data];
+  await pause(800);
 }
-
-const source = fs.readFileSync(indexPath, "utf8");
-const areas = extractJsonArray(source, "areas");
-const marketPoints = extractJsArray(source, "chinaMarkets");
-const portPoints = extractJsArray(source, "portPoints");
-const weatherPoints = areas.concat(marketPoints, portPoints);
-const points = {};
-const errors = [];
-
-for (let i = 0; i < weatherPoints.length; i += 40) {
-  const chunk = weatherPoints.slice(i, i + 40);
-  try {
-    const forecasts = await fetchForecast(chunk);
-    forecasts.forEach((forecast, offset) => {
-      const area = chunk[offset];
-      if (!area || !forecast?.daily) return;
-      const allDays = forecast.daily.time.map((date, idx) => ({
-        date,
-        rain_mm: Number(forecast.daily.precipitation_sum[idx] ?? 0),
-        rain_probability_pct: Number(forecast.daily.precipitation_probability_max[idx] ?? 0),
-        tmax_c: Number(forecast.daily.temperature_2m_max[idx] ?? 0),
-        tmin_c: Number(forecast.daily.temperature_2m_min[idx] ?? 0)
-      }));
-      const { yesterday, forecastDays } = splitPastAndForecastDays(allDays);
-      points[areaId(area)] = {
-        country_en: area.country_en,
-        province_en: area.province_en,
-        district_en: area.district_en,
-        lat: area.lat,
-        lon: area.lon,
-        ...riskFromForecast(forecastDays),
-        days: forecastDays,
-        yesterday
-      };
-    });
-  } catch (error) {
-    errors.push({ chunk_start: i, message: String(error.message || error) });
+ok(Object.keys(points).length===weatherPoints.length,'Incomplete forecast');
+for(const [month,group] of pending){
+  const list=[...group.values()];
+  for(let i=0;i<list.length;i+=32){
+    const slice=list.slice(i,i+32),dates=slice.flatMap(x=>x.dates).sort();
+    try{
+      const batch=await request(slice.map(x=>x.a),[dates[0],dates.at(-1)]);
+      slice.forEach(({a,dates},j)=>batch[j].filter(r=>dates.includes(r.date)).forEach(r=>append(areaId(a),r,'Open-Meteo ERA5 补录')));
+    }catch(e){errors.push({month,first:areaId(slice[0].a),message:e.message});console.warn('::warning::History unavailable '+month+' '+e.message)}
+    await pause(1000);
   }
 }
-
-if (!Object.keys(points).length) {
-  throw new Error(`No weather points were updated. Errors: ${JSON.stringify(errors)}`);
+for(const [id,records] of index){
+  const entry=log.points[id];entry.records=[...records.values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-730);
+  const gaps=[];for(let t=entry.records[0].date;t<=points[id].yesterday.date;t=shift(t,1))if(!complete(records.get(t)))gaps.push(t);
+  entry.gaps=gaps;missing+=gaps.length;
 }
-
-const payload = {
-  generated_at: new Date().toISOString(),
-  source: "Open-Meteo daily forecast",
-  coverage_note: "未来14天天气预报按地图点位坐标自动更新；采收风险为经营提示，不替代当地实测。",
-  points,
-  errors
-};
-
-fs.writeFileSync(outputPath, JSON.stringify(payload, null, 2) + "\n");
-
-function readDailyLog() {
-  if (!fs.existsSync(dailyLogPath)) {
-    return {
-      generated_at: new Date().toISOString(),
-      source: "Daily snapshots accumulated from Open-Meteo forecast runs",
-      points: {}
-    };
-  }
-  return JSON.parse(fs.readFileSync(dailyLogPath, "utf8"));
-}
-
-const dailyLog = readDailyLog();
-dailyLog.generated_at = new Date().toISOString();
-for (const [id, point] of Object.entries(points)) {
-  const yesterday = point.yesterday;
-  if (!yesterday) continue;
-  if (!dailyLog.points[id]) {
-    dailyLog.points[id] = {
-      country_en: point.country_en,
-      province_en: point.province_en,
-      district_en: point.district_en,
-      lat: point.lat,
-      lon: point.lon,
-      records: []
-    };
-  }
-  const records = dailyLog.points[id].records;
-  const observedRisk = riskFromObserved(yesterday);
-  const snapshot = {
-    date: yesterday.date,
-    rain_mm: yesterday.rain_mm,
-    rain_probability_pct: yesterday.rain_probability_pct,
-    tmax_c: yesterday.tmax_c,
-    tmin_c: yesterday.tmin_c,
-    risk: observedRisk,
-    risk_level: observedRisk,
-    source: "Open-Meteo past_days=1",
-    recorded_at: dailyLog.generated_at
-  };
-  const existingIndex = records.findIndex((record) => record.date === snapshot.date);
-  if (existingIndex >= 0) records[existingIndex] = snapshot;
-  else records.push(snapshot);
-  records.sort((a, b) => a.date.localeCompare(b.date));
-  if (records.length > 730) records.splice(0, records.length - 730);
-}
-
-fs.writeFileSync(dailyLogPath, JSON.stringify(dailyLog, null, 2) + "\n");
+const missingRH=Object.values(points).flatMap(p=>p.days).filter(d=>d.humidity_pct==null).length;
+log.generated_at=stamp;
+const audit={filled,humid,missing,missingRH,history_errors:errors};
+const payload={generated_at:stamp,source:'Open-Meteo Forecast',coverage_note:'14天格点预报。历史补录采用 Open-Meteo 近期模型或 ERA5 再分析，非果园实测。',points,errors:[],audit};
+for(const [file,data] of [[outputPath,payload],[dailyLogPath,log]])fs.writeFileSync(file+'.tmp',JSON.stringify(data,null,2)+'\n');
+for(const file of [outputPath,dailyLogPath])fs.renameSync(file+'.tmp',file);
+console.log('Validated',Object.keys(points).length,'locations',JSON.stringify(audit));
+if(missing||missingRH)console.warn('::warning::History gaps '+missing+' / missing humidity forecasts '+missingRH);
