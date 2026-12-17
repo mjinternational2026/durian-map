@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T03:54:54.804Z",
+  "generated_at": "2026-12-17T03:57:51.460Z",
   "source": "Open-Meteo Forecast",
   "coverage_note": "14天格点预报。历史补录采用 Open-Meteo 近期模型或 ERA5 再分析，非果园实测。",
   "points": {
@@ -31630,21 +31630,10 @@
   },
   "errors": [],
   "audit": {
-    "filled": 1830,
-    "humid": 3222,
-    "missing": 64,
+    "filled": 64,
+    "humid": 0,
+    "missing": 0,
     "missingRH": 0,
-    "history_errors": [
-      {
-        "month": "2026-12",
-        "first": "indonesia-east-java-banyuwangi-regency",
-        "message": "Open-Meteo HTTP 429"
-      },
-      {
-        "month": "2026-12",
-        "first": "philippines-south-cotabato-tupi-municipality",
-        "message": "fetch failed"
-      }
-    ]
+    "history_errors": []
   }
 }

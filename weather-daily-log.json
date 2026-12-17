@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T03:54:54.804Z",
+  "generated_at": "2026-12-17T03:57:51.460Z",
   "source": "Daily snapshots accumulated from Open-Meteo forecast runs",
   "points": {
     "thailand-yala-betong": {
@@ -247303,6 +247303,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 1.2,
+          "tmax_c": 32.7,
+          "tmin_c": 25.3,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 0,
           "rain_probability_pct": 51,
@@ -247510,9 +247522,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-east-java-jember-regency": {
       "country_en": "Indonesia",
@@ -249211,6 +249221,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 5.1,
+          "tmax_c": 31.9,
+          "tmin_c": 24.2,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 1.5,
           "rain_probability_pct": 100,
@@ -249418,9 +249440,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-east-java-pasuruan-regency": {
       "country_en": "Indonesia",
@@ -251119,6 +251139,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 7.2,
+          "tmax_c": 34.1,
+          "tmin_c": 27.6,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 1,
           "rain_probability_pct": 100,
@@ -251326,9 +251358,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-east-java-trenggalek-regency": {
       "country_en": "Indonesia",
@@ -253027,6 +253057,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 22.1,
+          "tmax_c": 32.1,
+          "tmin_c": 25,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 3.4,
           "rain_probability_pct": 56,
@@ -253234,9 +253276,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-north-sumatra-langkat-regency": {
       "country_en": "Indonesia",
@@ -254935,6 +254975,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 27.1,
+          "tmax_c": 30.4,
+          "tmin_c": 23.7,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 17.8,
           "rain_probability_pct": 100,
@@ -255142,9 +255194,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-north-sumatra-deli-serdang-regency": {
       "country_en": "Indonesia",
@@ -256843,6 +256893,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 21.3,
+          "tmax_c": 30,
+          "tmin_c": 22.1,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 17.8,
           "rain_probability_pct": 100,
@@ -257050,9 +257112,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-north-sumatra-simalungun-regency": {
       "country_en": "Indonesia",
@@ -258751,6 +258811,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 14.1,
+          "tmax_c": 30.1,
+          "tmin_c": 21.4,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 19.5,
           "rain_probability_pct": 100,
@@ -258958,9 +259030,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-north-sumatra-mandailing-natal-regency": {
       "country_en": "Indonesia",
@@ -260659,6 +260729,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 13.2,
+          "tmax_c": 31.7,
+          "tmin_c": 22.9,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 17.9,
           "rain_probability_pct": 100,
@@ -260866,9 +260948,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-north-sumatra-south-tapanuli-regency": {
       "country_en": "Indonesia",
@@ -262567,6 +262647,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 9.6,
+          "tmax_c": 26.7,
+          "tmin_c": 15.8,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 22.9,
           "rain_probability_pct": 100,
@@ -262774,9 +262866,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-south-sulawesi-gowa-regency": {
       "country_en": "Indonesia",
@@ -264475,6 +264565,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 7.7,
+          "tmax_c": 29.9,
+          "tmin_c": 20.8,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 5.4,
           "rain_probability_pct": 100,
@@ -264680,9 +264782,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-south-sulawesi-luwu-regency": {
       "country_en": "Indonesia",
@@ -266381,6 +266481,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 14,
+          "tmax_c": 31.3,
+          "tmin_c": 26.8,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 0,
           "rain_probability_pct": 71,
@@ -266586,9 +266698,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-south-sulawesi-sinjai-regency": {
       "country_en": "Indonesia",
@@ -268287,6 +268397,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 8.8,
+          "tmax_c": 32.9,
+          "tmin_c": 25.6,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 11,
           "rain_probability_pct": 99,
@@ -268492,9 +268614,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-south-sulawesi-bulukumba-regency": {
       "country_en": "Indonesia",
@@ -270193,6 +270313,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 9.7,
+          "tmax_c": 36.6,
+          "tmin_c": 26.4,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中高",
+          "risk_level": "中高",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 1.5,
           "rain_probability_pct": 96,
@@ -270398,9 +270530,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-south-sulawesi-enrekang-regency": {
       "country_en": "Indonesia",
@@ -272099,6 +272229,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0.9,
+          "tmax_c": 34.3,
+          "tmin_c": 25,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 1.4,
           "rain_probability_pct": 87,
@@ -272304,9 +272446,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-lampung-pesawaran-regency": {
       "country_en": "Indonesia",
@@ -274005,6 +274145,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 13.5,
+          "tmax_c": 27.3,
+          "tmin_c": 19.7,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 4.1,
           "rain_probability_pct": 94,
@@ -274212,9 +274364,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-lampung-tanggamus-regency": {
       "country_en": "Indonesia",
@@ -275913,6 +276063,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 7.4,
+          "tmax_c": 28.5,
+          "tmin_c": 20.7,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 8.7,
           "rain_probability_pct": 100,
@@ -276120,9 +276282,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-lampung-west-lampung-regency": {
       "country_en": "Indonesia",
@@ -277821,6 +277981,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 6.9,
+          "tmax_c": 30.1,
+          "tmin_c": 21,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 16.1,
           "rain_probability_pct": 100,
@@ -278028,9 +278200,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-lampung-east-lampung-regency": {
       "country_en": "Indonesia",
@@ -279729,6 +279899,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 8.9,
+          "tmax_c": 32.4,
+          "tmin_c": 25.2,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 1.1,
           "rain_probability_pct": 93,
@@ -279936,9 +280118,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-west-kalimantan-singkawang-city": {
       "country_en": "Indonesia",
@@ -281637,6 +281817,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 1.9,
+          "tmax_c": 30.2,
+          "tmin_c": 26.1,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 13.7,
           "rain_probability_pct": 100,
@@ -281844,9 +282036,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-west-kalimantan-bengkayang-regency": {
       "country_en": "Indonesia",
@@ -283545,6 +283735,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 1.5,
+          "tmax_c": 31.3,
+          "tmin_c": 24.1,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 3.7,
           "rain_probability_pct": 90,
@@ -283752,9 +283954,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-west-kalimantan-sambas-regency": {
       "country_en": "Indonesia",
@@ -285453,6 +285653,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0.5,
+          "tmax_c": 31.1,
+          "tmin_c": 24.5,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 1.8,
           "rain_probability_pct": 96,
@@ -285660,9 +285872,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-west-kalimantan-landak-regency": {
       "country_en": "Indonesia",
@@ -287361,6 +287571,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 11.4,
+          "tmax_c": 30.6,
+          "tmin_c": 24.4,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 8.2,
           "rain_probability_pct": 75,
@@ -287568,9 +287790,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-west-kalimantan-sanggau-regency": {
       "country_en": "Indonesia",
@@ -289269,6 +289489,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 1.6,
+          "tmax_c": 31.1,
+          "tmin_c": 25.1,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 3.1,
           "rain_probability_pct": 86,
@@ -289476,9 +289708,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-west-sumatra-agam-regency": {
       "country_en": "Indonesia",
@@ -291177,6 +291407,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 15.7,
+          "tmax_c": 24.3,
+          "tmin_c": 16.2,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 8.3,
           "rain_probability_pct": 88,
@@ -291384,9 +291626,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-west-sumatra-padang-pariaman-regency": {
       "country_en": "Indonesia",
@@ -293085,6 +293325,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 10.4,
+          "tmax_c": 31.9,
+          "tmin_c": 24.4,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 5.4,
           "rain_probability_pct": 100,
@@ -293292,9 +293544,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-west-sumatra-solok-regency": {
       "country_en": "Indonesia",
@@ -294993,6 +295243,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 25.5,
+          "tmax_c": 28.9,
+          "tmin_c": 22.5,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 11.7,
           "rain_probability_pct": 96,
@@ -295200,9 +295462,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-west-sumatra-lima-puluh-kota-regency": {
       "country_en": "Indonesia",
@@ -296901,6 +297161,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 28.1,
+          "tmax_c": 26.9,
+          "tmin_c": 20.1,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 9.8,
           "rain_probability_pct": 96,
@@ -297108,9 +297380,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "indonesia-west-sumatra-sijunjung-regency": {
       "country_en": "Indonesia",
@@ -298809,6 +299079,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 23.1,
+          "tmax_c": 29.6,
+          "tmin_c": 23.5,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 10.9,
           "rain_probability_pct": 95,
@@ -299016,9 +299298,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-north-cotabato-kidapawan-city": {
       "country_en": "Philippines",
@@ -300717,6 +300997,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 4.4,
+          "tmax_c": 31.8,
+          "tmin_c": 24.5,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 13.4,
           "rain_probability_pct": 91,
@@ -300922,9 +301214,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-north-cotabato-makilala-municipality": {
       "country_en": "Philippines",
@@ -302623,6 +302913,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 4.4,
+          "tmax_c": 32.2,
+          "tmin_c": 24.9,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 13.4,
           "rain_probability_pct": 91,
@@ -302828,9 +303130,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-north-cotabato-matalam-municipality": {
       "country_en": "Philippines",
@@ -304529,6 +304829,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 4.4,
+          "tmax_c": 33.3,
+          "tmin_c": 26,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 4.6,
           "rain_probability_pct": 91,
@@ -304734,9 +305046,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-south-cotabato-polomolok-municipality": {
       "country_en": "Philippines",
@@ -306435,6 +306745,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0.8,
+          "tmax_c": 34.4,
+          "tmin_c": 24.4,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 7.6,
           "rain_probability_pct": 100,
@@ -306640,9 +306962,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-south-cotabato-tupi-municipality": {
       "country_en": "Philippines",
@@ -308341,6 +308661,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0.8,
+          "tmax_c": 34.3,
+          "tmin_c": 24.4,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 11.2,
           "rain_probability_pct": 100,
@@ -308546,9 +308878,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-sultan-kudarat-isulan-municipality": {
       "country_en": "Philippines",
@@ -310247,6 +310577,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 1.8,
+          "tmax_c": 35.5,
+          "tmin_c": 26.6,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 1.8,
           "rain_probability_pct": 78,
@@ -310452,9 +310794,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-sultan-kudarat-lebak-municipality": {
       "country_en": "Philippines",
@@ -312153,6 +312493,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 7.7,
+          "tmax_c": 30.4,
+          "tmin_c": 27.7,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 3.8,
           "rain_probability_pct": 85,
@@ -312358,9 +312710,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-sultan-kudarat-senator-ninoy-aquino-municipality": {
       "country_en": "Philippines",
@@ -314059,6 +314409,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 9.5,
+          "tmax_c": 27.4,
+          "tmin_c": 22.3,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 4.9,
           "rain_probability_pct": 100,
@@ -314264,9 +314626,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-sultan-kudarat-tacurong-city": {
       "country_en": "Philippines",
@@ -315965,6 +316325,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 3.6,
+          "tmax_c": 34.4,
+          "tmin_c": 26.8,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 2.8,
           "rain_probability_pct": 88,
@@ -316170,9 +316542,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-del-norte-tagum-city": {
       "country_en": "Philippines",
@@ -317871,6 +318241,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 2.5,
+          "tmax_c": 32.3,
+          "tmin_c": 25.3,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 13.6,
           "rain_probability_pct": 100,
@@ -318076,9 +318458,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-del-norte-carmen-municipality": {
       "country_en": "Philippines",
@@ -319777,6 +320157,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 2.7,
+          "tmax_c": 30.1,
+          "tmin_c": 25.6,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 10,
           "rain_probability_pct": 100,
@@ -319982,9 +320374,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-del-norte-panabo-city": {
       "country_en": "Philippines",
@@ -321683,6 +322073,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 2.7,
+          "tmax_c": 30.1,
+          "tmin_c": 25.6,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 8.6,
           "rain_probability_pct": 100,
@@ -321888,9 +322290,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-del-sur-digos-city": {
       "country_en": "Philippines",
@@ -323589,6 +323989,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 1.9,
+          "tmax_c": 34.6,
+          "tmin_c": 26,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 2.1,
           "rain_probability_pct": 99,
@@ -323794,9 +324206,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-del-sur-bansalan-municipality": {
       "country_en": "Philippines",
@@ -325495,6 +325905,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 1.9,
+          "tmax_c": 33.7,
+          "tmin_c": 25.1,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 5.3,
           "rain_probability_pct": 99,
@@ -325700,9 +326122,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-del-sur-santa-cruz-municipality": {
       "country_en": "Philippines",
@@ -327401,6 +327821,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0.6,
+          "tmax_c": 32.8,
+          "tmin_c": 26.3,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 2.1,
           "rain_probability_pct": 99,
@@ -327606,9 +328038,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-del-sur-matanao-municipality": {
       "country_en": "Philippines",
@@ -329307,6 +329737,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 1.9,
+          "tmax_c": 34.5,
+          "tmin_c": 25.9,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 3.2,
           "rain_probability_pct": 99,
@@ -329512,9 +329954,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-city-baguio-district": {
       "country_en": "Philippines",
@@ -331213,6 +331653,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 2.3,
+          "tmax_c": 28.9,
+          "tmin_c": 23.5,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 9,
           "rain_probability_pct": 98,
@@ -331418,9 +331870,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-city-calinan-district": {
       "country_en": "Philippines",
@@ -333119,6 +333569,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 2.3,
+          "tmax_c": 30.4,
+          "tmin_c": 24.9,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 8.3,
           "rain_probability_pct": 98,
@@ -333324,9 +333786,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-city-toril-district": {
       "country_en": "Philippines",
@@ -335025,6 +335485,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0.6,
+          "tmax_c": 32.7,
+          "tmin_c": 26.2,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 4.9,
           "rain_probability_pct": 98,
@@ -335230,9 +335702,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-city-marilog-district": {
       "country_en": "Philippines",
@@ -336931,6 +337401,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 3.4,
+          "tmax_c": 24.7,
+          "tmin_c": 18.4,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 6.6,
           "rain_probability_pct": 96,
@@ -337136,9 +337618,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-city-tugbok-district": {
       "country_en": "Philippines",
@@ -338837,6 +339317,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 2.3,
+          "tmax_c": 30.8,
+          "tmin_c": 25.4,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 7.1,
           "rain_probability_pct": 98,
@@ -339042,9 +339534,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-city-paquibato-district": {
       "country_en": "Philippines",
@@ -340743,6 +341233,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 2.3,
+          "tmax_c": 31.3,
+          "tmin_c": 25.8,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 10.2,
           "rain_probability_pct": 98,
@@ -340948,9 +341450,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-de-oro-compostela-municipality": {
       "country_en": "Philippines",
@@ -342649,6 +343149,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 10.9,
+          "tmax_c": 32,
+          "tmin_c": 24.4,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 19.2,
           "rain_probability_pct": 100,
@@ -342854,9 +343366,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-de-oro-nabunturan-municipality": {
       "country_en": "Philippines",
@@ -344555,6 +345065,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 7.5,
+          "tmax_c": 32.3,
+          "tmin_c": 25.4,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 18.8,
           "rain_probability_pct": 100,
@@ -344760,9 +345282,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-de-oro-mawab-municipality": {
       "country_en": "Philippines",
@@ -346461,6 +346981,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 7.5,
+          "tmax_c": 32.4,
+          "tmin_c": 25.5,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 12.5,
           "rain_probability_pct": 100,
@@ -346666,9 +347198,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "philippines-davao-de-oro-monkayo-municipality": {
       "country_en": "Philippines",
@@ -348367,6 +348897,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 10.9,
+          "tmax_c": 32.1,
+          "tmin_c": 24.5,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 27,
           "rain_probability_pct": 100,
@@ -348572,9 +349114,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "myanmar-yangon-region-hlegu-township": {
       "country_en": "Myanmar",
@@ -350273,6 +350813,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0,
+          "tmax_c": 33.1,
+          "tmin_c": 22.6,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 0,
           "rain_probability_pct": 0,
@@ -350480,9 +351032,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "myanmar-yangon-region-hmawbi-township": {
       "country_en": "Myanmar",
@@ -352181,6 +352731,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0,
+          "tmax_c": 32.5,
+          "tmin_c": 22.4,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 0,
           "rain_probability_pct": 0,
@@ -352388,9 +352950,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "myanmar-kayin-state-hpa-an-township": {
       "country_en": "Myanmar",
@@ -354089,6 +354649,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0,
+          "tmax_c": 34.8,
+          "tmin_c": 23.1,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 0,
           "rain_probability_pct": 41,
@@ -354296,9 +354868,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "myanmar-kayin-state-kawkareik-township": {
       "country_en": "Myanmar",
@@ -355997,6 +356567,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0.4,
+          "tmax_c": 33.1,
+          "tmin_c": 23.4,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 0.3,
           "rain_probability_pct": 65,
@@ -356204,9 +356786,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "myanmar-kayin-state-myawaddy-township": {
       "country_en": "Myanmar",
@@ -357905,6 +358485,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0.1,
+          "tmax_c": 32.8,
+          "tmin_c": 21.4,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 0.6,
           "rain_probability_pct": 45,
@@ -358112,9 +358704,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "myanmar-bago-region-taungoo-township": {
       "country_en": "Myanmar",
@@ -359813,6 +360403,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0,
+          "tmax_c": 33,
+          "tmin_c": 20.1,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 0,
           "rain_probability_pct": 0,
@@ -360020,9 +360622,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "myanmar-mon-state-mawlamyine-township": {
       "country_en": "Myanmar",
@@ -361721,6 +362321,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0,
+          "tmax_c": 34.3,
+          "tmin_c": 24,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 0.2,
           "rain_probability_pct": 4,
@@ -361928,9 +362540,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "myanmar-mon-state-thanbyuzayat-township": {
       "country_en": "Myanmar",
@@ -363629,6 +364239,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0.1,
+          "tmax_c": 34,
+          "tmin_c": 23.9,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 0.6,
           "rain_probability_pct": 57,
@@ -363836,9 +364458,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "myanmar-mon-state-ye-township": {
       "country_en": "Myanmar",
@@ -365537,6 +366157,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0,
+          "tmax_c": 31.7,
+          "tmin_c": 25.5,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 0.5,
           "rain_probability_pct": 43,
@@ -365744,9 +366376,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "myanmar-tanintharyi-region-dawei-township": {
       "country_en": "Myanmar",
@@ -367445,6 +368075,18 @@
           "recorded_at": "2026-12-01T12:04:08.993Z"
         },
         {
+          "date": "2026-12-01",
+          "rain_mm": 0,
+          "tmax_c": 33.8,
+          "tmin_c": 25.1,
+          "rain_probability_pct": null,
+          "humidity_pct": null,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo ERA5 补录",
+          "recorded_at": "2026-12-17T03:57:51.460Z"
+        },
+        {
           "date": "2026-12-02",
           "rain_mm": 0.2,
           "rain_probability_pct": 80,
@@ -367652,9 +368294,7 @@
           "humidity_added_at": "2026-12-17T03:54:54.804Z"
         }
       ],
-      "gaps": [
-        "2026-12-01"
-      ]
+      "gaps": []
     },
     "myanmar-tanintharyi-region-kawthaung-township": {
       "country_en": "Myanmar",
