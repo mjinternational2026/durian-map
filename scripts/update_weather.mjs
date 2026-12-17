@@ -113,7 +113,7 @@ async function request(group,range){
           return row;
         });
       });
-    }catch(e){if(attempt===2)throw e;console.warn('Retry',attempt+1,e.message);await pause(3000*(attempt+1))}
+    }catch(e){if(attempt===2)throw e;console.warn('Retry',attempt+1,e.message);await pause(e.message.includes('429')?65000:7000*(attempt+1))}
   }
 }
 let filled=0,humid=0,missing=0;
