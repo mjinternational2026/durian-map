@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T03:18:51.575Z",
+  "generated_at": "2026-12-26T03:16:27.827Z",
   "source": "Daily snapshots accumulated from Open-Meteo forecast runs",
   "points": {
     "thailand-yala-betong": {
@@ -2013,6 +2013,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.9,
+          "tmax_c": 31.2,
+          "tmin_c": 22.3,
+          "rain_probability_pct": 84,
+          "humidity_pct": 84,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -4028,6 +4040,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.8,
+          "tmax_c": 30,
+          "tmin_c": 23.6,
+          "rain_probability_pct": 98,
+          "humidity_pct": 89,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -6043,6 +6067,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.9,
+          "tmax_c": 29.6,
+          "tmin_c": 23,
+          "rain_probability_pct": 98,
+          "humidity_pct": 86,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -8058,6 +8094,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.8,
+          "tmax_c": 29.4,
+          "tmin_c": 22.2,
+          "rain_probability_pct": 92,
+          "humidity_pct": 86,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -10073,6 +10121,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.3,
+          "tmax_c": 31.5,
+          "tmin_c": 22.2,
+          "rain_probability_pct": 24,
+          "humidity_pct": 67,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -12088,6 +12148,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.1,
+          "tmax_c": 31.6,
+          "tmin_c": 22.2,
+          "rain_probability_pct": 20,
+          "humidity_pct": 68,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -14103,6 +14175,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.3,
+          "tmax_c": 31.6,
+          "tmin_c": 21.8,
+          "rain_probability_pct": 12,
+          "humidity_pct": 67,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -16118,6 +16202,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.7,
+          "tmin_c": 25.3,
+          "rain_probability_pct": 0,
+          "humidity_pct": 67,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -18133,6 +18229,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.5,
+          "tmin_c": 24.9,
+          "rain_probability_pct": 0,
+          "humidity_pct": 68,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -20148,6 +20256,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.5,
+          "tmin_c": 24.7,
+          "rain_probability_pct": 0,
+          "humidity_pct": 70,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -22163,6 +22283,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.6,
+          "tmin_c": 23.4,
+          "rain_probability_pct": 0,
+          "humidity_pct": 71,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -24178,6 +24310,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.4,
+          "tmin_c": 24.4,
+          "rain_probability_pct": 0,
+          "humidity_pct": 66,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -26193,6 +26337,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 33.2,
+          "tmin_c": 25.4,
+          "rain_probability_pct": 25,
+          "humidity_pct": 66,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -28208,6 +28364,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.1,
+          "tmax_c": 29.8,
+          "tmin_c": 22.6,
+          "rain_probability_pct": 41,
+          "humidity_pct": 73,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -30223,6 +30391,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.5,
+          "tmax_c": 30.4,
+          "tmin_c": 22.9,
+          "rain_probability_pct": 4,
+          "humidity_pct": 70,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -32238,6 +32418,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.6,
+          "tmax_c": 30.9,
+          "tmin_c": 24.3,
+          "rain_probability_pct": 100,
+          "humidity_pct": 77,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -34253,6 +34445,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 9,
+          "tmax_c": 31.1,
+          "tmin_c": 23.9,
+          "rain_probability_pct": 100,
+          "humidity_pct": 81,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -36268,6 +36472,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.7,
+          "tmax_c": 31,
+          "tmin_c": 24.1,
+          "rain_probability_pct": 92,
+          "humidity_pct": 76,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -38283,6 +38499,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.9,
+          "tmax_c": 31.1,
+          "tmin_c": 22.1,
+          "rain_probability_pct": 57,
+          "humidity_pct": 76,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -40298,6 +40526,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2,
+          "tmax_c": 30.9,
+          "tmin_c": 23.7,
+          "rain_probability_pct": 57,
+          "humidity_pct": 70,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -42313,6 +42553,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.2,
+          "tmax_c": 32.1,
+          "tmin_c": 24.2,
+          "rain_probability_pct": 65,
+          "humidity_pct": 78,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -44328,6 +44580,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.7,
+          "tmax_c": 33,
+          "tmin_c": 23.3,
+          "rain_probability_pct": 65,
+          "humidity_pct": 79,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -46343,6 +46607,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.1,
+          "tmax_c": 31.4,
+          "tmin_c": 25.4,
+          "rain_probability_pct": 98,
+          "humidity_pct": 77,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -48358,6 +48634,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.5,
+          "tmax_c": 31.9,
+          "tmin_c": 24.9,
+          "rain_probability_pct": 65,
+          "humidity_pct": 78,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -50373,6 +50661,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.4,
+          "tmax_c": 31.7,
+          "tmin_c": 24.4,
+          "rain_probability_pct": 84,
+          "humidity_pct": 78,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -52388,6 +52688,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.7,
+          "tmax_c": 31,
+          "tmin_c": 25.1,
+          "rain_probability_pct": 100,
+          "humidity_pct": 75,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -54403,6 +54715,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.6,
+          "tmax_c": 33.4,
+          "tmin_c": 24.7,
+          "rain_probability_pct": 25,
+          "humidity_pct": 65,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -56418,6 +56742,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.5,
+          "tmin_c": 24.2,
+          "rain_probability_pct": 0,
+          "humidity_pct": 69,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -58433,6 +58769,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.6,
+          "tmin_c": 24.1,
+          "rain_probability_pct": 10,
+          "humidity_pct": 70,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -60448,6 +60796,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.3,
+          "tmin_c": 23.8,
+          "rain_probability_pct": 0,
+          "humidity_pct": 69,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -62463,6 +62823,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.5,
+          "tmax_c": 33,
+          "tmin_c": 24.6,
+          "rain_probability_pct": 10,
+          "humidity_pct": 67,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -64478,6 +64850,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.8,
+          "tmin_c": 24.8,
+          "rain_probability_pct": 2,
+          "humidity_pct": 69,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -66493,6 +66877,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.6,
+          "tmin_c": 24.4,
+          "rain_probability_pct": 0,
+          "humidity_pct": 66,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -68508,6 +68904,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.1,
+          "tmax_c": 33.5,
+          "tmin_c": 25.4,
+          "rain_probability_pct": 2,
+          "humidity_pct": 67,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -70523,6 +70931,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 33.8,
+          "tmin_c": 24.2,
+          "rain_probability_pct": 2,
+          "humidity_pct": 69,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -72538,6 +72958,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 33.6,
+          "tmin_c": 26.3,
+          "rain_probability_pct": 27,
+          "humidity_pct": 63,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -74553,6 +74985,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.4,
+          "tmax_c": 32.8,
+          "tmin_c": 23.7,
+          "rain_probability_pct": 94,
+          "humidity_pct": 81,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -76568,6 +77012,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 6.7,
+          "tmax_c": 29.8,
+          "tmin_c": 23.7,
+          "rain_probability_pct": 100,
+          "humidity_pct": 86,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -78583,6 +79039,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 11.7,
+          "tmax_c": 30.1,
+          "tmin_c": 23.5,
+          "rain_probability_pct": 98,
+          "humidity_pct": 90,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -80598,6 +81066,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 8.7,
+          "tmax_c": 30.5,
+          "tmin_c": 24.1,
+          "rain_probability_pct": 100,
+          "humidity_pct": 88,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -82614,6 +83094,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 10.2,
+          "tmax_c": 30.5,
+          "tmin_c": 24.6,
+          "rain_probability_pct": 100,
+          "humidity_pct": 84,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -84630,6 +85122,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 4.3,
+          "tmax_c": 30.3,
+          "tmin_c": 25.4,
+          "rain_probability_pct": 94,
+          "humidity_pct": 80,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -86646,6 +87150,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.3,
+          "tmax_c": 31.9,
+          "tmin_c": 25,
+          "rain_probability_pct": 98,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -88662,6 +89178,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.6,
+          "tmax_c": 32.3,
+          "tmin_c": 24.4,
+          "rain_probability_pct": 68,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -90678,6 +91206,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.7,
+          "tmax_c": 32,
+          "tmin_c": 24.8,
+          "rain_probability_pct": 93,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -92694,6 +93234,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.4,
+          "tmax_c": 32.2,
+          "tmin_c": 24.4,
+          "rain_probability_pct": 68,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -94710,6 +95262,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.3,
+          "tmax_c": 32.8,
+          "tmin_c": 24.6,
+          "rain_probability_pct": 59,
+          "humidity_pct": 77,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -96726,6 +97290,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.7,
+          "tmax_c": 29.7,
+          "tmin_c": 23,
+          "rain_probability_pct": 65,
+          "humidity_pct": 77,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -98742,6 +99318,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.4,
+          "tmax_c": 30.5,
+          "tmin_c": 23.2,
+          "rain_probability_pct": 80,
+          "humidity_pct": 79,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -100758,6 +101346,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.8,
+          "tmax_c": 29.1,
+          "tmin_c": 22.9,
+          "rain_probability_pct": 92,
+          "humidity_pct": 85,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -102774,6 +103374,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.4,
+          "tmax_c": 29.5,
+          "tmin_c": 22.4,
+          "rain_probability_pct": 86,
+          "humidity_pct": 86,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -104790,6 +105402,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.7,
+          "tmax_c": 28.8,
+          "tmin_c": 22,
+          "rain_probability_pct": 81,
+          "humidity_pct": 77,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -106806,6 +107430,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.1,
+          "tmax_c": 25.5,
+          "tmin_c": 21.6,
+          "rain_probability_pct": 100,
+          "humidity_pct": 90,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -108822,6 +109458,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.7,
+          "tmax_c": 28.4,
+          "tmin_c": 22.3,
+          "rain_probability_pct": 81,
+          "humidity_pct": 79,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -110838,6 +111486,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.7,
+          "tmax_c": 26.1,
+          "tmin_c": 20.8,
+          "rain_probability_pct": 100,
+          "humidity_pct": 85,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -112854,6 +113514,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.7,
+          "tmax_c": 26.6,
+          "tmin_c": 20.3,
+          "rain_probability_pct": 100,
+          "humidity_pct": 83,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -114870,6 +115542,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.9,
+          "tmax_c": 25.4,
+          "tmin_c": 19.9,
+          "rain_probability_pct": 100,
+          "humidity_pct": 88,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -116886,6 +117570,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 5.8,
+          "tmax_c": 29.6,
+          "tmin_c": 22.8,
+          "rain_probability_pct": 86,
+          "humidity_pct": 76,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -118902,6 +119598,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.1,
+          "tmax_c": 27.2,
+          "tmin_c": 20.9,
+          "rain_probability_pct": 76,
+          "humidity_pct": 71,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -120918,6 +121626,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.6,
+          "tmax_c": 31.4,
+          "tmin_c": 23.7,
+          "rain_probability_pct": 51,
+          "humidity_pct": 70,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -122934,6 +123654,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.1,
+          "tmax_c": 26,
+          "tmin_c": 20.1,
+          "rain_probability_pct": 100,
+          "humidity_pct": 86,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -124950,6 +125682,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.8,
+          "tmax_c": 25.1,
+          "tmin_c": 19.8,
+          "rain_probability_pct": 43,
+          "humidity_pct": 87,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -126966,6 +127710,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.2,
+          "tmax_c": 29.7,
+          "tmin_c": 22.8,
+          "rain_probability_pct": 81,
+          "humidity_pct": 77,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -128982,6 +129738,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.2,
+          "tmax_c": 27.2,
+          "tmin_c": 20.4,
+          "rain_probability_pct": 39,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -130998,6 +131766,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 27.5,
+          "tmin_c": 21,
+          "rain_probability_pct": 22,
+          "humidity_pct": 85,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -133014,6 +133794,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.7,
+          "tmax_c": 26.7,
+          "tmin_c": 20.3,
+          "rain_probability_pct": 100,
+          "humidity_pct": 93,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -135030,6 +135822,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 4.4,
+          "tmax_c": 24.2,
+          "tmin_c": 17.9,
+          "rain_probability_pct": 89,
+          "humidity_pct": 94,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -137046,6 +137850,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.8,
+          "tmax_c": 30.1,
+          "tmin_c": 22.3,
+          "rain_probability_pct": 86,
+          "humidity_pct": 87,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -139062,6 +139878,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.7,
+          "tmax_c": 25.6,
+          "tmin_c": 17.9,
+          "rain_probability_pct": 100,
+          "humidity_pct": 92,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -141078,6 +141906,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.7,
+          "tmax_c": 31.4,
+          "tmin_c": 25.2,
+          "rain_probability_pct": 98,
+          "humidity_pct": 84,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -143094,6 +143934,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.2,
+          "tmax_c": 31.7,
+          "tmin_c": 24.9,
+          "rain_probability_pct": 93,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -145110,6 +145962,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.8,
+          "tmax_c": 31.6,
+          "tmin_c": 25.2,
+          "rain_probability_pct": 93,
+          "humidity_pct": 80,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -147126,6 +147990,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.2,
+          "tmax_c": 32,
+          "tmin_c": 25.1,
+          "rain_probability_pct": 98,
+          "humidity_pct": 81,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -149142,6 +150018,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.7,
+          "tmax_c": 31.3,
+          "tmin_c": 25.3,
+          "rain_probability_pct": 99,
+          "humidity_pct": 79,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -151158,6 +152046,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.2,
+          "tmax_c": 31.1,
+          "tmin_c": 25.4,
+          "rain_probability_pct": 100,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -153174,6 +154074,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.3,
+          "tmax_c": 31,
+          "tmin_c": 25.5,
+          "rain_probability_pct": 100,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -155190,6 +156102,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.8,
+          "tmax_c": 31.3,
+          "tmin_c": 25.4,
+          "rain_probability_pct": 98,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -157206,6 +158130,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.2,
+          "tmax_c": 32.7,
+          "tmin_c": 25.3,
+          "rain_probability_pct": 30,
+          "humidity_pct": 73,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -159222,6 +160158,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.7,
+          "tmax_c": 32.6,
+          "tmin_c": 24.3,
+          "rain_probability_pct": 29,
+          "humidity_pct": 74,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -161236,6 +162184,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 7.5,
+          "tmax_c": 29.3,
+          "tmin_c": 24,
+          "rain_probability_pct": 98,
+          "humidity_pct": 91,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -163249,6 +164209,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 11.4,
+          "tmax_c": 28.4,
+          "tmin_c": 23.8,
+          "rain_probability_pct": 100,
+          "humidity_pct": 93,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -165262,6 +166234,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 22.9,
+          "tmax_c": 29.4,
+          "tmin_c": 24.1,
+          "rain_probability_pct": 100,
+          "humidity_pct": 96,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -167275,6 +168259,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 17.3,
+          "tmax_c": 31.3,
+          "tmin_c": 24.6,
+          "rain_probability_pct": 100,
+          "humidity_pct": 92,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -169288,6 +170284,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 22.2,
+          "tmax_c": 29.9,
+          "tmin_c": 24.2,
+          "rain_probability_pct": 100,
+          "humidity_pct": 93,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -171301,6 +172309,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 27.8,
+          "tmax_c": 29.2,
+          "tmin_c": 24,
+          "rain_probability_pct": 100,
+          "humidity_pct": 94,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -173314,6 +174334,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 11.6,
+          "tmax_c": 30.6,
+          "tmin_c": 24,
+          "rain_probability_pct": 100,
+          "humidity_pct": 92,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -175327,6 +176359,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 14.7,
+          "tmax_c": 30.9,
+          "tmin_c": 24.2,
+          "rain_probability_pct": 100,
+          "humidity_pct": 91,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -177340,6 +178384,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 5.3,
+          "tmax_c": 30.2,
+          "tmin_c": 24.3,
+          "rain_probability_pct": 100,
+          "humidity_pct": 89,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -179353,6 +180409,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 15.1,
+          "tmax_c": 29.8,
+          "tmin_c": 24.5,
+          "rain_probability_pct": 98,
+          "humidity_pct": 89,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -181366,6 +182434,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 11.1,
+          "tmax_c": 31.3,
+          "tmin_c": 24.8,
+          "rain_probability_pct": 100,
+          "humidity_pct": 88,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -183379,6 +184459,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.8,
+          "tmax_c": 29.9,
+          "tmin_c": 24.6,
+          "rain_probability_pct": 100,
+          "humidity_pct": 88,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -185392,6 +186484,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 4.2,
+          "tmax_c": 31.7,
+          "tmin_c": 26.6,
+          "rain_probability_pct": 100,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -187405,6 +188509,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 5.6,
+          "tmax_c": 32.6,
+          "tmin_c": 26.2,
+          "rain_probability_pct": 98,
+          "humidity_pct": 83,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -189418,6 +190534,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.6,
+          "tmax_c": 33,
+          "tmin_c": 25.7,
+          "rain_probability_pct": 98,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -191431,6 +192559,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.8,
+          "tmax_c": 33,
+          "tmin_c": 23.8,
+          "rain_probability_pct": 84,
+          "humidity_pct": 74,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -193444,6 +194584,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.8,
+          "tmax_c": 32.6,
+          "tmin_c": 23.6,
+          "rain_probability_pct": 76,
+          "humidity_pct": 84,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -195457,6 +196609,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.5,
+          "tmax_c": 32,
+          "tmin_c": 24.2,
+          "rain_probability_pct": 100,
+          "humidity_pct": 83,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -197470,6 +198634,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.2,
+          "tmax_c": 27.8,
+          "tmin_c": 21.2,
+          "rain_probability_pct": 98,
+          "humidity_pct": 89,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -199483,6 +200659,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.4,
+          "tmax_c": 32.5,
+          "tmin_c": 25.3,
+          "rain_probability_pct": 94,
+          "humidity_pct": 76,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -201496,6 +202684,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 9.2,
+          "tmax_c": 29.7,
+          "tmin_c": 24.5,
+          "rain_probability_pct": 94,
+          "humidity_pct": 92,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -203509,6 +204709,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 6.7,
+          "tmax_c": 30.2,
+          "tmin_c": 24.4,
+          "rain_probability_pct": 94,
+          "humidity_pct": 89,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -205522,6 +206734,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 13.4,
+          "tmax_c": 30,
+          "tmin_c": 24.1,
+          "rain_probability_pct": 98,
+          "humidity_pct": 93,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -207535,6 +208759,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 8.1,
+          "tmax_c": 29.5,
+          "tmin_c": 24.2,
+          "rain_probability_pct": 88,
+          "humidity_pct": 95,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -209548,6 +210784,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.1,
+          "tmax_c": 30.1,
+          "tmin_c": 25.2,
+          "rain_probability_pct": 86,
+          "humidity_pct": 91,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -211561,6 +212809,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 5.3,
+          "tmax_c": 31.5,
+          "tmin_c": 25.9,
+          "rain_probability_pct": 86,
+          "humidity_pct": 90,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -213574,6 +214834,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 5.4,
+          "tmax_c": 32.1,
+          "tmin_c": 25.2,
+          "rain_probability_pct": 100,
+          "humidity_pct": 85,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -215587,6 +216859,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.5,
+          "tmax_c": 32.5,
+          "tmin_c": 24.4,
+          "rain_probability_pct": 88,
+          "humidity_pct": 77,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -217600,6 +218884,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 4.3,
+          "tmax_c": 31.7,
+          "tmin_c": 24.8,
+          "rain_probability_pct": 100,
+          "humidity_pct": 86,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -219613,6 +220909,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 16.6,
+          "tmax_c": 31.1,
+          "tmin_c": 25.1,
+          "rain_probability_pct": 100,
+          "humidity_pct": 89,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -221628,6 +222936,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.5,
+          "tmin_c": 22,
+          "rain_probability_pct": 4,
+          "humidity_pct": 71,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -223643,6 +224963,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.9,
+          "tmax_c": 32.9,
+          "tmin_c": 23.9,
+          "rain_probability_pct": 40,
+          "humidity_pct": 72,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -225658,6 +226990,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.8,
+          "tmax_c": 32.8,
+          "tmin_c": 24.2,
+          "rain_probability_pct": 55,
+          "humidity_pct": 72,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -227673,6 +229017,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.9,
+          "tmax_c": 32.7,
+          "tmin_c": 24.1,
+          "rain_probability_pct": 74,
+          "humidity_pct": 71,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -229688,6 +231044,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.8,
+          "tmax_c": 33.2,
+          "tmin_c": 24.6,
+          "rain_probability_pct": 67,
+          "humidity_pct": 74,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -231703,6 +233071,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.8,
+          "tmax_c": 33.2,
+          "tmin_c": 24.7,
+          "rain_probability_pct": 67,
+          "humidity_pct": 74,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -233718,6 +235098,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.2,
+          "tmax_c": 32.1,
+          "tmin_c": 24.3,
+          "rain_probability_pct": 14,
+          "humidity_pct": 68,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -235733,6 +237125,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.1,
+          "tmax_c": 32,
+          "tmin_c": 24.8,
+          "rain_probability_pct": 8,
+          "humidity_pct": 69,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -237748,6 +239152,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.2,
+          "tmax_c": 32.6,
+          "tmin_c": 25,
+          "rain_probability_pct": 51,
+          "humidity_pct": 68,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -239763,6 +241179,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 27.9,
+          "tmin_c": 21,
+          "rain_probability_pct": 18,
+          "humidity_pct": 77,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -241778,6 +243206,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 7.4,
+          "tmax_c": 32.5,
+          "tmin_c": 23.9,
+          "rain_probability_pct": 84,
+          "humidity_pct": 77,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -243792,6 +245232,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.6,
+          "tmax_c": 32.4,
+          "tmin_c": 24.4,
+          "rain_probability_pct": 98,
+          "humidity_pct": 78,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -245806,6 +247258,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.9,
+          "tmax_c": 33.3,
+          "tmin_c": 24.6,
+          "rain_probability_pct": 98,
+          "humidity_pct": 74,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -247820,6 +249284,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.3,
+          "tmax_c": 33.1,
+          "tmin_c": 24.9,
+          "rain_probability_pct": 67,
+          "humidity_pct": 76,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -249834,6 +251310,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.1,
+          "tmax_c": 30.4,
+          "tmin_c": 22.7,
+          "rain_probability_pct": 69,
+          "humidity_pct": 71,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -251848,6 +253336,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.7,
+          "tmin_c": 23.7,
+          "rain_probability_pct": 12,
+          "humidity_pct": 70,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -253862,6 +255362,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.1,
+          "tmax_c": 32.1,
+          "tmin_c": 23.7,
+          "rain_probability_pct": 39,
+          "humidity_pct": 70,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -255876,6 +257388,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 11.7,
+          "tmax_c": 31.5,
+          "tmin_c": 22.5,
+          "rain_probability_pct": 100,
+          "humidity_pct": 85,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -257890,6 +259414,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 9.6,
+          "tmax_c": 27,
+          "tmin_c": 17.6,
+          "rain_probability_pct": 100,
+          "humidity_pct": 91,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -259904,6 +261440,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.8,
+          "tmax_c": 32.6,
+          "tmin_c": 24.3,
+          "rain_probability_pct": 100,
+          "humidity_pct": 78,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -261918,6 +263466,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.6,
+          "tmax_c": 31.7,
+          "tmin_c": 23.6,
+          "rain_probability_pct": 96,
+          "humidity_pct": 84,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -263932,6 +265492,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 9.8,
+          "tmax_c": 32.7,
+          "tmin_c": 24.5,
+          "rain_probability_pct": 100,
+          "humidity_pct": 85,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -265946,6 +267518,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 12.4,
+          "tmax_c": 31.6,
+          "tmin_c": 23.3,
+          "rain_probability_pct": 100,
+          "humidity_pct": 87,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -267960,6 +269544,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 6.6,
+          "tmax_c": 30.4,
+          "tmin_c": 24.3,
+          "rain_probability_pct": 76,
+          "humidity_pct": 85,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -269974,6 +271570,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.3,
+          "tmax_c": 28.9,
+          "tmin_c": 23.8,
+          "rain_probability_pct": 93,
+          "humidity_pct": 89,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -271988,6 +273596,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1,
+          "tmax_c": 27.7,
+          "tmin_c": 23.4,
+          "rain_probability_pct": 84,
+          "humidity_pct": 83,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -274002,6 +275622,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 8.5,
+          "tmax_c": 31,
+          "tmin_c": 23.3,
+          "rain_probability_pct": 100,
+          "humidity_pct": 90,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -276016,6 +277648,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 25.2,
+          "tmax_c": 21.9,
+          "tmin_c": 16.8,
+          "rain_probability_pct": 100,
+          "humidity_pct": 97,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -278028,6 +279672,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 28.8,
+          "tmax_c": 25.8,
+          "tmin_c": 20.7,
+          "rain_probability_pct": 100,
+          "humidity_pct": 93,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -280040,6 +281696,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 11.6,
+          "tmax_c": 32.5,
+          "tmin_c": 25.4,
+          "rain_probability_pct": 99,
+          "humidity_pct": 90,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -282052,6 +283720,18 @@
           "risk_level": "中高",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 47.6,
+          "tmax_c": 28.5,
+          "tmin_c": 24.8,
+          "rain_probability_pct": 100,
+          "humidity_pct": 93,
+          "risk": "中高",
+          "risk_level": "中高",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -284064,6 +285744,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 22.8,
+          "tmax_c": 30.8,
+          "tmin_c": 25.2,
+          "rain_probability_pct": 100,
+          "humidity_pct": 91,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -286076,6 +287768,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 12.7,
+          "tmax_c": 31.1,
+          "tmin_c": 26.3,
+          "rain_probability_pct": 100,
+          "humidity_pct": 90,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -288090,6 +289794,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 10.8,
+          "tmax_c": 23,
+          "tmin_c": 19.5,
+          "rain_probability_pct": 100,
+          "humidity_pct": 96,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -290104,6 +291820,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 31.9,
+          "tmax_c": 22.9,
+          "tmin_c": 19.7,
+          "rain_probability_pct": 100,
+          "humidity_pct": 96,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -292118,6 +293846,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 28.2,
+          "tmax_c": 26,
+          "tmin_c": 20.4,
+          "rain_probability_pct": 100,
+          "humidity_pct": 96,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -294132,6 +295872,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 18.7,
+          "tmax_c": 30.1,
+          "tmin_c": 25,
+          "rain_probability_pct": 100,
+          "humidity_pct": 94,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -296146,6 +297898,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 8.4,
+          "tmax_c": 32.6,
+          "tmin_c": 24.3,
+          "rain_probability_pct": 100,
+          "humidity_pct": 87,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -298160,6 +299924,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 17,
+          "tmax_c": 31.5,
+          "tmin_c": 24.1,
+          "rain_probability_pct": 100,
+          "humidity_pct": 91,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -300174,6 +301950,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 6.4,
+          "tmax_c": 31.3,
+          "tmin_c": 24.4,
+          "rain_probability_pct": 99,
+          "humidity_pct": 89,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -302188,6 +303976,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 15,
+          "tmax_c": 31.5,
+          "tmin_c": 24.6,
+          "rain_probability_pct": 100,
+          "humidity_pct": 91,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -304202,6 +306002,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 15.2,
+          "tmax_c": 31,
+          "tmin_c": 25.1,
+          "rain_probability_pct": 100,
+          "humidity_pct": 91,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -306216,6 +308028,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 24.9,
+          "tmax_c": 23.5,
+          "tmin_c": 17.6,
+          "rain_probability_pct": 100,
+          "humidity_pct": 93,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -308230,6 +310054,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 46,
+          "tmax_c": 29.3,
+          "tmin_c": 23.4,
+          "rain_probability_pct": 100,
+          "humidity_pct": 95,
+          "risk": "中高",
+          "risk_level": "中高",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -310244,6 +312080,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 28.2,
+          "tmax_c": 28.8,
+          "tmin_c": 22.8,
+          "rain_probability_pct": 100,
+          "humidity_pct": 90,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -312258,6 +314106,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 11.9,
+          "tmax_c": 27.8,
+          "tmin_c": 20.8,
+          "rain_probability_pct": 100,
+          "humidity_pct": 91,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -314272,6 +316132,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 21.9,
+          "tmax_c": 31.2,
+          "tmin_c": 23.3,
+          "rain_probability_pct": 100,
+          "humidity_pct": 93,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -316284,6 +318156,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.7,
+          "tmax_c": 30.3,
+          "tmin_c": 22.9,
+          "rain_probability_pct": 16,
+          "humidity_pct": 75,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -318296,6 +320180,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.7,
+          "tmax_c": 30.7,
+          "tmin_c": 23.3,
+          "rain_probability_pct": 16,
+          "humidity_pct": 75,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -320308,6 +322204,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.5,
+          "tmax_c": 33.4,
+          "tmin_c": 23.3,
+          "rain_probability_pct": 16,
+          "humidity_pct": 77,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -322320,6 +324228,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.2,
+          "tmax_c": 34.1,
+          "tmin_c": 21.1,
+          "rain_probability_pct": 59,
+          "humidity_pct": 70,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -324332,6 +326252,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1,
+          "tmax_c": 29.6,
+          "tmin_c": 20.9,
+          "rain_probability_pct": 59,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -326344,6 +328276,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.9,
+          "tmax_c": 33.1,
+          "tmin_c": 24.1,
+          "rain_probability_pct": 75,
+          "humidity_pct": 74,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -328356,6 +330300,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.1,
+          "tmax_c": 32,
+          "tmin_c": 24,
+          "rain_probability_pct": 45,
+          "humidity_pct": 77,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -330368,6 +332324,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 28,
+          "tmin_c": 20,
+          "rain_probability_pct": 22,
+          "humidity_pct": 81,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -332380,6 +334348,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.7,
+          "tmax_c": 33,
+          "tmin_c": 24.1,
+          "rain_probability_pct": 43,
+          "humidity_pct": 76,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -334392,6 +336372,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 4.5,
+          "tmax_c": 31.7,
+          "tmin_c": 23.7,
+          "rain_probability_pct": 100,
+          "humidity_pct": 84,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -336404,6 +338396,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.4,
+          "tmax_c": 31.2,
+          "tmin_c": 24.8,
+          "rain_probability_pct": 100,
+          "humidity_pct": 79,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -338416,6 +340420,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.7,
+          "tmax_c": 31.5,
+          "tmin_c": 24.7,
+          "rain_probability_pct": 100,
+          "humidity_pct": 79,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -340428,6 +342444,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.1,
+          "tmax_c": 34.3,
+          "tmin_c": 25.1,
+          "rain_probability_pct": 88,
+          "humidity_pct": 61,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -342440,6 +344468,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 8.2,
+          "tmax_c": 34.5,
+          "tmin_c": 23.6,
+          "rain_probability_pct": 88,
+          "humidity_pct": 70,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -344452,6 +346492,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.1,
+          "tmax_c": 34.4,
+          "tmin_c": 25.2,
+          "rain_probability_pct": 88,
+          "humidity_pct": 61,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -346464,6 +348516,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.3,
+          "tmax_c": 34.7,
+          "tmin_c": 25.5,
+          "rain_probability_pct": 88,
+          "humidity_pct": 62,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -348476,6 +350540,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.2,
+          "tmax_c": 29.3,
+          "tmin_c": 22,
+          "rain_probability_pct": 96,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -350488,6 +352564,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.9,
+          "tmax_c": 30.8,
+          "tmin_c": 23.2,
+          "rain_probability_pct": 96,
+          "humidity_pct": 75,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -352500,6 +354588,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.8,
+          "tmax_c": 32,
+          "tmin_c": 25.8,
+          "rain_probability_pct": 77,
+          "humidity_pct": 72,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -354512,6 +356612,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.1,
+          "tmax_c": 24.3,
+          "tmin_c": 16.1,
+          "rain_probability_pct": 94,
+          "humidity_pct": 87,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -356524,6 +358636,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3,
+          "tmax_c": 30.9,
+          "tmin_c": 22.4,
+          "rain_probability_pct": 96,
+          "humidity_pct": 81,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -358536,6 +360660,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.4,
+          "tmax_c": 30.9,
+          "tmin_c": 24,
+          "rain_probability_pct": 96,
+          "humidity_pct": 81,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -360548,6 +362684,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.9,
+          "tmax_c": 31.6,
+          "tmin_c": 22.3,
+          "rain_probability_pct": 100,
+          "humidity_pct": 81,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -362560,6 +364708,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.2,
+          "tmax_c": 30.8,
+          "tmin_c": 22.8,
+          "rain_probability_pct": 94,
+          "humidity_pct": 83,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -364572,6 +366732,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.6,
+          "tmax_c": 31.1,
+          "tmin_c": 23.4,
+          "rain_probability_pct": 94,
+          "humidity_pct": 84,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -366584,6 +368756,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.2,
+          "tmax_c": 30.3,
+          "tmin_c": 23.9,
+          "rain_probability_pct": 100,
+          "humidity_pct": 86,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -368598,6 +370782,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 31.1,
+          "tmin_c": 19.9,
+          "rain_probability_pct": 0,
+          "humidity_pct": 70,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -370612,6 +372808,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 30.8,
+          "tmin_c": 19.9,
+          "rain_probability_pct": 0,
+          "humidity_pct": 70,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -372626,6 +374834,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.2,
+          "tmin_c": 21.6,
+          "rain_probability_pct": 0,
+          "humidity_pct": 65,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -374640,6 +376860,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.6,
+          "tmin_c": 20.6,
+          "rain_probability_pct": 0,
+          "humidity_pct": 62,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -376654,6 +378886,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 31.6,
+          "tmin_c": 18.8,
+          "rain_probability_pct": 0,
+          "humidity_pct": 66,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -378668,6 +380912,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 29.6,
+          "tmin_c": 18.1,
+          "rain_probability_pct": 0,
+          "humidity_pct": 69,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -380682,6 +382938,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 33.3,
+          "tmin_c": 21.6,
+          "rain_probability_pct": 0,
+          "humidity_pct": 61,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -382696,6 +384964,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.2,
+          "tmin_c": 22.4,
+          "rain_probability_pct": 0,
+          "humidity_pct": 65,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -384710,6 +386990,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 33.3,
+          "tmin_c": 20.3,
+          "rain_probability_pct": 0,
+          "humidity_pct": 74,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -386724,6 +389016,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 34.1,
+          "tmin_c": 20.9,
+          "rain_probability_pct": 0,
+          "humidity_pct": 65,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -388738,6 +391042,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.6,
+          "tmax_c": 31.2,
+          "tmin_c": 25.1,
+          "rain_probability_pct": 88,
+          "humidity_pct": 76,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -390752,6 +393068,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 32.6,
+          "tmin_c": 22.8,
+          "rain_probability_pct": 4,
+          "humidity_pct": 68,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -392766,6 +395094,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 31.7,
+          "tmin_c": 22.4,
+          "rain_probability_pct": 2,
+          "humidity_pct": 67,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -394780,6 +397120,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.1,
+          "tmax_c": 24,
+          "tmin_c": 14,
+          "rain_probability_pct": 4,
+          "humidity_pct": 83,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -396794,6 +399146,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 29.3,
+          "tmin_c": 18.1,
+          "rain_probability_pct": 4,
+          "humidity_pct": 77,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -398808,6 +401172,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 33.6,
+          "tmin_c": 23.2,
+          "rain_probability_pct": 22,
+          "humidity_pct": 59,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -400798,6 +403174,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.4,
+          "tmax_c": 15.1,
+          "tmin_c": 9.8,
+          "rain_probability_pct": 77,
+          "humidity_pct": 77,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -402788,6 +405176,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.7,
+          "tmax_c": 18.7,
+          "tmin_c": 10.5,
+          "rain_probability_pct": 82,
+          "humidity_pct": 79,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -404778,6 +407178,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 2.8,
+          "tmax_c": 8.5,
+          "tmin_c": 1.4,
+          "rain_probability_pct": 100,
+          "humidity_pct": 69,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -406768,6 +409180,18 @@
           "risk_level": "中",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.1,
+          "tmax_c": 8.5,
+          "tmin_c": 1.5,
+          "rain_probability_pct": 98,
+          "humidity_pct": 70,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -408758,6 +411182,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": -0.6,
+          "tmin_c": -9,
+          "rain_probability_pct": 0,
+          "humidity_pct": 27,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -410748,6 +413184,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 4.8,
+          "tmin_c": -4.6,
+          "rain_probability_pct": 0,
+          "humidity_pct": 31,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -412738,6 +415186,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 8.4,
+          "tmin_c": 2.1,
+          "rain_probability_pct": 0,
+          "humidity_pct": 61,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -414728,6 +417188,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 9.6,
+          "tmin_c": 1.4,
+          "rain_probability_pct": 0,
+          "humidity_pct": 53,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -416718,6 +419190,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.2,
+          "tmax_c": 10.9,
+          "tmin_c": 6.9,
+          "rain_probability_pct": 30,
+          "humidity_pct": 74,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -418708,6 +421192,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 3.3,
+          "tmin_c": -2.4,
+          "rain_probability_pct": 0,
+          "humidity_pct": 39,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -420698,6 +423194,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.3,
+          "tmax_c": 16.3,
+          "tmin_c": 9.6,
+          "rain_probability_pct": 2,
+          "humidity_pct": 67,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -422688,6 +425196,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.2,
+          "tmax_c": 10.7,
+          "tmin_c": 5.9,
+          "rain_probability_pct": 16,
+          "humidity_pct": 78,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -424678,6 +427198,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.1,
+          "tmax_c": 11,
+          "tmin_c": 3.6,
+          "rain_probability_pct": 45,
+          "humidity_pct": 65,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -426657,6 +429189,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 8.9,
+          "tmax_c": 20.3,
+          "tmin_c": 11.7,
+          "rain_probability_pct": 100,
+          "humidity_pct": 89,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -428636,6 +431180,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.7,
+          "tmax_c": 0.7,
+          "tmin_c": -5.4,
+          "rain_probability_pct": 69,
+          "humidity_pct": 66,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -430615,6 +433171,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.2,
+          "tmax_c": -1.7,
+          "tmin_c": -8.7,
+          "rain_probability_pct": 45,
+          "humidity_pct": 33,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -432596,6 +435164,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 22.8,
+          "tmin_c": 13.5,
+          "rain_probability_pct": 71,
+          "humidity_pct": 83,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -434575,6 +437155,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.1,
+          "tmax_c": 20.4,
+          "tmin_c": 11.6,
+          "rain_probability_pct": 71,
+          "humidity_pct": 82,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -436554,6 +439146,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.5,
+          "tmax_c": 16.1,
+          "tmin_c": 9.7,
+          "rain_probability_pct": 43,
+          "humidity_pct": 61,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -438535,6 +441139,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 18.7,
+          "tmin_c": 11.1,
+          "rain_probability_pct": 0,
+          "humidity_pct": 62,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -440514,6 +443130,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 5.5,
+          "tmax_c": 16.3,
+          "tmin_c": 14.5,
+          "rain_probability_pct": 100,
+          "humidity_pct": 91,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -442493,6 +445121,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 3.2,
+          "tmax_c": 16.8,
+          "tmin_c": 10.7,
+          "rain_probability_pct": 72,
+          "humidity_pct": 78,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -444472,6 +447112,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 1.3,
+          "tmax_c": 19,
+          "tmin_c": 10.9,
+          "rain_probability_pct": 75,
+          "humidity_pct": 75,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -446453,6 +449105,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 29.4,
+          "tmin_c": 18.9,
+          "rain_probability_pct": 0,
+          "humidity_pct": 68,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -448434,6 +451098,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 27.4,
+          "tmin_c": 16,
+          "rain_probability_pct": 0,
+          "humidity_pct": 80,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -450415,6 +453091,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 30.4,
+          "tmin_c": 18.9,
+          "rain_probability_pct": 0,
+          "humidity_pct": 65,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -452396,6 +455084,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 29,
+          "tmin_c": 19.4,
+          "rain_probability_pct": 0,
+          "humidity_pct": 70,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -454377,6 +457077,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.2,
+          "tmax_c": 23.2,
+          "tmin_c": 13.7,
+          "rain_probability_pct": 71,
+          "humidity_pct": 81,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -456358,6 +459070,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 29.5,
+          "tmin_c": 18.9,
+          "rain_probability_pct": 0,
+          "humidity_pct": 69,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -458339,6 +461063,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 30.1,
+          "tmin_c": 19.3,
+          "rain_probability_pct": 0,
+          "humidity_pct": 63,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -460320,6 +463056,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 9.4,
+          "tmax_c": 16.4,
+          "tmin_c": 12.6,
+          "rain_probability_pct": 100,
+          "humidity_pct": 92,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -462301,6 +465049,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 28.9,
+          "tmin_c": 19.3,
+          "rain_probability_pct": 0,
+          "humidity_pct": 70,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -464282,6 +467042,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 24.7,
+          "tmin_c": 19.4,
+          "rain_probability_pct": 0,
+          "humidity_pct": 81,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -466263,6 +469035,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0.4,
+          "tmax_c": 16.7,
+          "tmin_c": 10.3,
+          "rain_probability_pct": 43,
+          "humidity_pct": 61,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -468244,6 +471028,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 5.5,
+          "tmax_c": 16.4,
+          "tmin_c": 14.4,
+          "rain_probability_pct": 100,
+          "humidity_pct": 91,
+          "risk": "中",
+          "risk_level": "中",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -470225,6 +473021,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 18.7,
+          "tmin_c": 11.1,
+          "rain_probability_pct": 0,
+          "humidity_pct": 62,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -472206,6 +475014,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 4.7,
+          "tmax_c": 17.3,
+          "tmin_c": 13.4,
+          "rain_probability_pct": 100,
+          "humidity_pct": 94,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
@@ -474187,6 +477007,18 @@
           "risk_level": "低",
           "source": "Open-Meteo past_days=14",
           "recorded_at": "2026-12-25T03:18:51.575Z"
+        },
+        {
+          "date": "2026-12-25",
+          "rain_mm": 0,
+          "tmax_c": 24.5,
+          "tmin_c": 19.3,
+          "rain_probability_pct": 78,
+          "humidity_pct": 81,
+          "risk": "低",
+          "risk_level": "低",
+          "source": "Open-Meteo past_days=14",
+          "recorded_at": "2026-12-26T03:16:27.827Z"
         }
       ],
       "gaps": []
